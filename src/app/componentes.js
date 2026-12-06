@@ -53,7 +53,8 @@ ACOES.ajuda = (arg) => {
   const s = telaPorNumero.get(Number(n)).secoes.find((x) => x.id === id);
   abrirJanela({
     titulo: s.titulo, largura: 'estreita', sobre: true,
-    html: `<dl class="ajuda">
+    html: `<dl class="ajuda">${s.ajuda.para_que ? `
+      <dt>Para que a plataforma usa</dt><dd>${esc(s.ajuda.para_que)}</dd>` : ''}
       <dt>O que é</dt><dd>${esc(s.ajuda.o_que_e)}</dd>
       <dt>Como preencher</dt><dd>${esc(s.ajuda.como_preencher)}</dd>
       <dt>Exemplo</dt><dd>${esc(s.ajuda.exemplo)}</dd></dl>`

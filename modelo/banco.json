@@ -80,14 +80,6 @@
    "grava": "Administrador"
   },
   {
-   "nome": "rede_social",
-   "grupo": "referencia",
-   "para_que": "Lista de redes com o prefixo",
-   "campos": "nome, prefixo do identificador, regra de formato",
-   "le": "Todos",
-   "grava": "Administrador"
-  },
-  {
    "nome": "sistema_processual",
    "grupo": "referencia",
    "para_que": "Sistemas dos tribunais e situação do leitor",
@@ -301,14 +293,6 @@
    "para_que": "Endereços normalizados",
    "campos": "CEP, logradouro, número, complemento, bairro, município",
    "le": "Perito, gerador de documentos",
-   "grava": "Perito"
-  },
-  {
-   "nome": "perfil_rede_social",
-   "grupo": "perito",
-   "para_que": "Redes sociais do perito",
-   "campos": "rede, identificador sem prefixo",
-   "le": "Perito",
    "grava": "Perito"
   },
   {

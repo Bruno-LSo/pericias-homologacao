@@ -77,7 +77,7 @@ def test_contagens(capsys):
     fl = M['fluxo']
     with capsys.disabled():
         print(f"\ntelas {len(TELAS)}, passos {len(PASSOS)}, ligações {len(fl['ligacoes'])}, tabelas {len(TABELAS)}")
-    assert (len(TELAS), len(PASSOS), len(fl['ligacoes']), len(TABELAS)) == (18, 65, 73, 80)
+    assert (len(TELAS), len(PASSOS), len(fl['ligacoes']), len(TABELAS)) == (18, 65, 73, 78)
 
 
 def test_toda_tela_tem_passo_e_ajuda_em_cada_secao():

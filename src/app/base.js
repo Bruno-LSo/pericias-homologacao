@@ -46,7 +46,7 @@ function estadoInicialApp() {
       passo: 0, erros: {}, concluido: false,
       dados: { nome: '', cpf: '', conselho: 'CREA', uf_registro: 'SC', registro: '', cnpj: '', regime: '', municipio_iss: 'criciuma', inss_outra_fonte: '',
         rbt12: '', folha12: '', caixa: '', pais: 'BR', tipo_tel: 'celular', ddd: '', telefone: '', email: '',
-        cep: '', uf: '', municipio: '', bairro: '', logradouro: '', numero: '', complemento: '', rede: 'instagram', rede_id: '' },
+        cep: '', uf: '', municipio: '', bairro: '', logradouro: '', numero: '', complemento: '' },
       cep: { situacao: '', msg: '' }, simularFalhaCep: false,
       modelos: { m01: true, m02: true, m05: true, m10: true },
       avisos: { prazo: ['celular', 'email'], intimacao: ['celular'], codigo: ['celular', 'email'], resumo: '7h' }

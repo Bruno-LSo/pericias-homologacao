@@ -63,24 +63,6 @@
     return { ok: true, valor: d };
   }
 
-  // Tira o endereço e o @ que a pessoa colar; guarda só o identificador.
-  function normalizarRede(redeId, entrada, redes) {
-    const rede = redes.find((r) => r.id === redeId);
-    if (!rede) return { ok: false, msg: 'Escolha a rede na lista.' };
-    let s = String(entrada || '').trim();
-    const comProtocolo = /^https?:\/\//i.test(s);
-    s = s.replace(/^https?:\/\//i, '').replace(/^www\./i, '');
-    const prefixo = rede.prefixo.replace(/^www\./i, '');
-    const comPrefixo = s.toLowerCase().startsWith(prefixo.toLowerCase());
-    if (comPrefixo) s = s.slice(prefixo.length);
-    s = s.replace(/^@/, '');
-    // O resto do endereço (barra final, ?, #) só sai quando a pessoa colou um endereço.
-    if (comProtocolo || comPrefixo) s = s.replace(/[/?#].*$/, '');
-    if (!s) return { ok: false, msg: `Digite o identificador do ${rede.nome}. Exemplo: ${rede.exemplo}.` };
-    if (!new RegExp(rede.formato).test(s)) return { ok: false, msg: rede.mensagem };
-    return { ok: true, valor: s };
-  }
-
   function validarEmail(entrada) {
     const s = String(entrada || '').trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) return { ok: false, msg: 'Digite o e-mail no formato nome@dominio.com.br.' };
@@ -120,7 +102,7 @@
   }
 
   const Regras = {
-    soDigitos, validarCPF, validarCNPJ, validarTelefone, validarCEP, normalizarRede, validarEmail,
+    soDigitos, validarCPF, validarCNPJ, validarTelefone, validarCEP, validarEmail,
     estadoPrazo, diasAte, moeda, data, dataCurta, mascaraCPF, mascaraCNPJ, mascaraCEP, mascaraTelefone
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = Regras;

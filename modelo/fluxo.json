@@ -68,7 +68,6 @@
     "ddd",
     "uf",
     "municipio",
-    "rede_social",
     "conselho"
    ],
    "grava": [
@@ -77,7 +76,6 @@
     "empresa",
     "telefone",
     "endereco",
-    "perfil_rede_social",
     "consentimento"
    ]
   },
@@ -108,14 +106,13 @@
    "le": [
     "pais",
     "ddd",
-    "rede_social",
     "conselho"
    ],
    "grava": [],
    "explicacao": {
-    "o_que_faz": "Confere telefone, DDD, CEP, CPF, CNPJ, rede social e conselho antes de salvar.",
+    "o_que_faz": "Confere telefone, DDD, CEP, CPF, CNPJ e conselho antes de salvar.",
     "quando_roda": "Ao tocar em \"Salvar e seguir\" e ao sair de cada campo.",
-    "o_que_le": "As listas de referência: países, DDD, redes sociais e conselhos.",
+    "o_que_le": "As listas de referência: países, DDD e conselhos.",
     "o_que_grava": "Nada. Só libera o salvamento.",
     "se_falhar": "O dado não é salvo. A mensagem diz o campo e o que corrigir."
    }
@@ -132,7 +129,6 @@
     "uf",
     "municipio",
     "ddd",
-    "rede_social",
     "tribunal",
     "sistema_processual",
     "requisito_arquivo"

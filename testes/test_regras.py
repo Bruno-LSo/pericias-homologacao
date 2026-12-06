@@ -1,5 +1,5 @@
 # testes/test_regras.py
-# Regras do cadastro (telefone, DDD, CEP, CPF, CNPJ, rede social), rodadas no próprio src/regras.js pelo Node.
+# Regras do cadastro (telefone, DDD, CEP, CPF, CNPJ), rodadas no próprio src/regras.js pelo Node.
 # CPF e CNPJ válidos são gerados por uma implementação independente em Python (segundo caminho).
 import json
 import shutil
@@ -103,17 +103,6 @@ def test_cep():
     conferir('CEP', 'validarCEP', [['88801-000'], ['01001000'], ['70040-010']], [['8880100'], ['00000000'], [''], ['abcde-fgh'], ['888010001']])
 
 
-def test_rede_social():
-    redes = REF['redes']
-    validos = [['instagram', 'anabeatriz.pericias', redes], ['instagram', 'https://www.instagram.com/anabeatriz.pericias/', redes],
-               ['instagram', '@ana_b', redes], ['linkedin', 'https://linkedin.com/in/ana-beatriz-moreira', redes],
-               ['x', 'anabmoreira', redes], ['youtube', 'youtube.com/@moreiraengenharia', redes], ['facebook', 'moreira.engenharia', redes]]
-    invalidos = [['instagram', 'ana beatriz', redes], ['x', 'nome_comprido_demais_x', redes], ['orkut', 'ana', redes],
-                 ['linkedin', '', redes], ['facebook', 'ana', redes], ['instagram', 'ana#beatriz!', redes]]
-    res = conferir('Rede social', 'normalizarRede', validos, invalidos)
-    assert [r['valor'] for r in res[:4]] == ['anabeatriz.pericias', 'anabeatriz.pericias', 'ana_b', 'ana-beatriz-moreira']
-
-
 def test_estado_do_prazo():
     r = rodar([{'fn': 'estadoPrazo', 'args': [f, '2026-12-06']} for f in ['2026-12-05', '2026-12-06', '2026-12-08', '2026-12-09', '2027-01-10']])
     assert r == ['vencido', 'vence_breve', 'vence_breve', 'no_prazo', 'no_prazo']
@@ -124,4 +113,4 @@ def test_zz_contagem(capsys):
     total_i = sum(i for _, i in CONTAGEM.values())
     with capsys.disabled():
         print('\n' + '; '.join(f'{k}: {v} válidos, {i} inválidos' for k, (v, i) in CONTAGEM.items()) + f'. Total: {total_v} válidos, {total_i} inválidos.')
-    assert len(CONTAGEM) == 6
+    assert len(CONTAGEM) == 5

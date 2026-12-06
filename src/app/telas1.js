@@ -64,13 +64,13 @@ ACOES['criar-enviar'] = () => { fecharJanela(); avisar('Código enviado. Na demo
 // Tela 2: Primeiros passos. O formulário longo vira passos; cada passo cabe inteiro na tela.
 // =====================================================================
 const PP_PASSOS = [['pessoa', 'Pessoa'], ['conselho', 'Registro no conselho'], ['empresa', 'Empresa e regime'], ['contato', 'Contato'], ['endereco', 'Endereço'],
-  ['redes', 'Rede social'], ['tribunal', 'Conectar tribunal'], ['modelos', 'Modelos'], ['avisos', 'Avisos']];
-const PP_SECAO = { pessoa: 'dados', conselho: 'dados', empresa: 'regime', contato: 'dados', endereco: 'dados', redes: 'dados', tribunal: 'tribunal', modelos: 'modelos', avisos: 'avisos' };
+  ['tribunal', 'Conectar tribunal'], ['modelos', 'Modelos'], ['avisos', 'Avisos']];
+const PP_SECAO = { pessoa: 'pessoa', conselho: 'conselho', empresa: 'regime', contato: 'contato', endereco: 'endereco', tribunal: 'tribunal', modelos: 'modelos', avisos: 'avisos' };
 function telaPrimeirosPassos(ctx) {
   const pp = S.app.pp;
   const [id, nome] = PP_PASSOS[pp.passo];
   const nErros = Object.keys(pp.erros).length;
-  const corpo = { pessoa: ppPessoa, conselho: ppConselho, empresa: ppEmpresa, contato: ppContato, endereco: ppEndereco, redes: ppRedes, tribunal: ppTribunal, modelos: ppModelos, avisos: ppAvisos }[id](ctx);
+  const corpo = { pessoa: ppPessoa, conselho: ppConselho, empresa: ppEmpresa, contato: ppContato, endereco: ppEndereco, tribunal: ppTribunal, modelos: ppModelos, avisos: ppAvisos }[id](ctx);
   const cabeca = `<div class="pp-cabeca"><span class="marca-simbolo" aria-hidden="true"></span><h1>Primeiros passos</h1></div>${passosBarra(PP_PASSOS, pp.passo, 'pp-ir')}`;
   const ultimo = pp.passo === PP_PASSOS.length - 1;
   const conectando = id === 'tribunal' && !['escolher', 'pronto', 'implantacao'].includes(S.app.conectar.fase);
@@ -147,14 +147,8 @@ function ppEndereco(ctx) {
     + campo(ctx, { nome: 'complemento', rotulo: 'Complemento', valor: d.complemento, attrs: 'data-campo="pp.complemento"' }))
     + `<div class="demo-faixa"><span class="rotulo-pequeno">Demonstração</span><label class="check"><input type="checkbox" data-mudar="pp-falha-cep" ${S.app.pp.simularFalhaCep ? 'checked' : ''}> Simular falha da consulta de CEP</label></div>`;
 }
-function ppRedes(ctx) {
-  const d = S.app.pp.dados, e = S.app.pp.erros;
-  const rede = D.referencia.redes.find((r) => r.id === d.rede);
-  return grade(campo(ctx, { nome: 'rede', rotulo: 'Rede', valor: d.rede, opcoes: D.referencia.redes.map((r) => [r.id, r.nome]), attrs: 'data-mudar="pp-campo" data-nome="rede"' })
-    + campo(ctx, { nome: 'rede_id', rotulo: 'Identificador (opcional)', valor: d.rede_id, erro: e.rede_id, prefixo: rede.prefixo, dica: `Só o identificador. Exemplo: ${rede.exemplo}.`, attrs: 'data-campo="pp.rede_id" autocomplete="off" autocapitalize="none"', classe: 'largo' }));
-}
 const ROTULOS = { nome: 'Nome completo', cpf: 'CPF', registro: 'Número do registro', cnpj: 'CNPJ', regime: 'Regime tributário', municipio_iss: 'Município do serviço', inss_outra_fonte: 'INSS por outra fonte',
-  rbt12: 'Receita de 12 meses', folha12: 'Folha de 12 meses', caixa: 'Mês da receita', ddd: 'DDD', telefone: 'Número do telefone', cep: 'CEP', uf: 'UF', municipio: 'Município', logradouro: 'Logradouro', rede_id: 'Identificador da rede' };
+  rbt12: 'Receita de 12 meses', folha12: 'Folha de 12 meses', caixa: 'Mês da receita', ddd: 'DDD', telefone: 'Número do telefone', cep: 'CEP', uf: 'UF', municipio: 'Município', logradouro: 'Logradouro' };
 const rotuloCampo = (k) => ROTULOS[k] || k;
 
 CAMPOS['pp.*'] = (el) => {
@@ -257,10 +251,6 @@ function validarPasso() {
     if (!d.municipio) e.municipio = 'Escolha o município na lista.';
     else if (!MUNICIPIOS.some((m) => m[2] === d.uf && m[1] === d.municipio)) e.municipio = `O município não está na lista de ${d.uf || 'municípios'}. Escolha um nome da lista.`;
     if (!d.logradouro.trim()) e.logradouro = 'Digite o logradouro.';
-  }
-  if (id === 'redes' && d.rede_id.trim()) {
-    const rd = R.normalizarRede(d.rede, d.rede_id, D.referencia.redes);
-    if (!rd.ok) e.rede_id = rd.msg; else d.rede_id = rd.valor;
   }
   pp.erros = e;
   if (Object.keys(e).length) {

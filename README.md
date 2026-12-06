@@ -55,8 +55,8 @@ Os testes usam o Python 3.12 com pytest e o Node.js para rodar o mesmo `src/regr
 py -3.12 -m pytest -q
 ```
 
-- `testes/test_modelo.py`: coerência do modelo e contagens (18 telas, 65 passos, 73 ligações, 80 tabelas); toda tela tem passo e ajuda em cada seção; os 72 parâmetros fiscais têm ato, link e vigência.
-- `testes/test_regras.py`: CPF, CNPJ, telefone, DDD, CEP, rede social e estado do prazo.
+- `testes/test_modelo.py`: coerência do modelo e contagens (18 telas, 65 passos, 73 ligações, 78 tabelas); toda tela tem passo e ajuda em cada seção; os 72 parâmetros fiscais têm ato, link e vigência.
+- `testes/test_regras.py`: CPF, CNPJ, telefone, DDD, CEP e estado do prazo.
 - `testes/test_imposto.py`: exemplos A, B1, B2 e C, conferidos com `modelo/imposto/conferir_exemplos.py`; memória e fonte em cada item; mudar a vigência muda o resultado; nenhum número fiscal no código.
 - `testes/test_pagina.py`: nenhuma tela "em desenho", nenhuma menção ao fornecedor do modelo de linguagem, nenhum segredo, peso sem fontes até 2 MB e 18 telas.
 
@@ -86,7 +86,7 @@ Um modelo só alimenta o palco, o fluxograma e a parte técnica.
 | `modelo/produto.json` | Nome, versão, perfis com a tela inicial e a barra de cada um, estados com a cor, plataformas e visões |
 | `modelo/telas.json` | 18 telas: nome, parte, endereço, perfis, funcionalidades, ações e seções com a ajuda do "?" |
 | `modelo/fluxo.json` | 6 faixas, 7 tipos, 65 passos (com a explicação dos passos sem tela) e 73 ligações |
-| `modelo/banco.json` | Regras gerais e 80 tabelas em 9 grupos: para que serve, campos, quem lê e quem grava |
+| `modelo/banco.json` | Regras gerais e 78 tabelas em 9 grupos: para que serve, campos, quem lê e quem grava |
 | `modelo/ecossistema.json` | Serviços com situação e custo, integrações, camadas de leitura, matriz de avisos, requisitos de arquivo e o que falta decidir |
 | `modelo/dados.json` | Dados fictícios da parte 1: referência, perícias, prazos, conexões, documentos e cálculo |
 | `modelo/dados2.json` | Dados fictícios da parte 2: agenda, vistoria, parcelas, modelos, avisos, contas, regras fiscais e exemplos de imposto |

@@ -34,18 +34,6 @@
       {"ddd": "91", "uf": "PA"}, {"ddd": "92", "uf": "AM"}, {"ddd": "93", "uf": "PA"}, {"ddd": "94", "uf": "PA"}, {"ddd": "95", "uf": "RR"},
       {"ddd": "96", "uf": "AP"}, {"ddd": "97", "uf": "AM"}, {"ddd": "98", "uf": "MA"}, {"ddd": "99", "uf": "MA"}
     ],
-    "redes": [
-      {"id": "instagram", "nome": "Instagram", "prefixo": "instagram.com/", "formato": "^[A-Za-z0-9._]{1,30}$", "exemplo": "anabeatriz.pericias",
-       "mensagem": "O identificador do Instagram aceita letras, números, ponto e sublinhado, com até 30 caracteres."},
-      {"id": "linkedin", "nome": "LinkedIn", "prefixo": "linkedin.com/in/", "formato": "^[A-Za-z0-9-]{3,100}$", "exemplo": "ana-beatriz-moreira",
-       "mensagem": "O identificador do LinkedIn aceita letras, números e hífen, com 3 a 100 caracteres."},
-      {"id": "facebook", "nome": "Facebook", "prefixo": "facebook.com/", "formato": "^[A-Za-z0-9.]{5,50}$", "exemplo": "moreira.engenharia",
-       "mensagem": "O identificador do Facebook aceita letras, números e ponto, com 5 a 50 caracteres."},
-      {"id": "x", "nome": "X", "prefixo": "x.com/", "formato": "^[A-Za-z0-9_]{1,15}$", "exemplo": "anabmoreira",
-       "mensagem": "O identificador do X aceita letras, números e sublinhado, com até 15 caracteres."},
-      {"id": "youtube", "nome": "YouTube", "prefixo": "youtube.com/@", "formato": "^[A-Za-z0-9._-]{3,30}$", "exemplo": "moreiraengenharia",
-       "mensagem": "O identificador do YouTube aceita letras, números, ponto, hífen e sublinhado, com 3 a 30 caracteres."}
-    ],
     "conselhos": [
       {"id": "CREA", "nome": "CREA, Conselho Regional de Engenharia e Agronomia"},
       {"id": "CAU", "nome": "CAU, Conselho de Arquitetura e Urbanismo"},

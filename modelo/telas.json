@@ -69,12 +69,43 @@
    ],
    "secoes": [
     {
-     "id": "dados",
-     "titulo": "Dados profissionais",
+     "id": "pessoa",
+     "titulo": "Pessoa",
      "ajuda": {
-      "o_que_e": "Os dados que entram nos seus documentos: nome, registro no conselho, empresa, telefone e endereço.",
-      "como_preencher": "Escolha nas listas sempre que houver uma. Digite o CEP e confira o endereço que a plataforma preenche. O botão \"Salvar e seguir\" só grava dados corretos.",
-      "exemplo": "Telefone: Brasil, DDD 48, celular 99999-0000. CEP 88801-000."
+      "para_que": "Identificar você e assinar os documentos.",
+      "o_que_e": "Os dados de pessoa que entram nos seus documentos.",
+      "como_preencher": "Nome e sobrenome como no documento. CPF só com números.",
+      "exemplo": "Ana Beatriz Moreira, CPF 000.000.001-91."
+     }
+    },
+    {
+     "id": "conselho",
+     "titulo": "Registro no conselho",
+     "ajuda": {
+      "para_que": "Constar no timbre e na assinatura de cada documento.",
+      "o_que_e": "Os dados de registro no conselho que entram nos seus documentos.",
+      "como_preencher": "Escolha o conselho e a UF na lista. Digite o número do registro.",
+      "exemplo": "CREA, SC, 999999."
+     }
+    },
+    {
+     "id": "contato",
+     "titulo": "Contato",
+     "ajuda": {
+      "para_que": "Mandar os avisos e constar no timbre dos documentos.",
+      "o_que_e": "Os dados de contato que entram nos seus documentos.",
+      "como_preencher": "País e DDD na lista. O número segue o tipo: celular com 9 dígitos, fixo com 8.",
+      "exemplo": "Brasil, DDD 48, celular 99999-0000."
+     }
+    },
+    {
+     "id": "endereco",
+     "titulo": "Endereço",
+     "ajuda": {
+      "para_que": "Constar no timbre e definir o município do ISS.",
+      "o_que_e": "Os dados de endereço que entram nos seus documentos.",
+      "como_preencher": "Digite o CEP e confira o endereço que a plataforma preenche. Sem CEP, escolha a UF e o município na lista.",
+      "exemplo": "CEP 88801-000, Criciúma, SC."
      }
     },
     {
@@ -83,7 +114,8 @@
      "ajuda": {
       "o_que_e": "Como você recebe os honorários. A plataforma calcula o imposto pela regra do regime.",
       "como_preencher": "Escolha o regime na lista. A tela pede só o que o regime exige.",
-      "exemplo": "Simples Nacional: receita e folha dos 12 meses."
+      "exemplo": "Simples Nacional: receita e folha dos 12 meses.",
+      "para_que": "Calcular o imposto de cada parcela e emitir o recibo."
      }
     },
     {
@@ -92,7 +124,8 @@
      "ajuda": {
       "o_que_e": "A conexão que permite à plataforma ler, todo dia, as suas intimações e os seus prazos no tribunal.",
       "como_preencher": "Escolha o tribunal na lista. Digite o usuário e a senha do tribunal. Toque em \"Testar acesso\". Se o tribunal pedir o código de segurança, digite o código.",
-      "exemplo": "TJSC, sistema eproc. Na demonstração, qualquer código de 6 dígitos é aceito e o código 111111 é recusado."
+      "exemplo": "TJSC, sistema eproc. Na demonstração, qualquer código de 6 dígitos é aceito e o código 111111 é recusado.",
+      "para_que": "Ler, todo dia, as suas intimações e os seus prazos."
      }
     },
     {
@@ -101,7 +134,8 @@
      "ajuda": {
       "o_que_e": "Os modelos de documento que a plataforma usa para montar aceites, propostas e laudos.",
       "como_preencher": "Marque os modelos que você usa. Você pode alterar cada modelo depois, na tela Modelos.",
-      "exemplo": "Aceite com designação de data e Aceite com proposta de honorários."
+      "exemplo": "Aceite com designação de data e Aceite com proposta de honorários.",
+      "para_que": "Montar os aceites, as propostas e os laudos."
      }
     },
     {
@@ -110,7 +144,8 @@
      "ajuda": {
       "o_que_e": "Como a plataforma avisa você de prazos, intimações e pedidos de código.",
       "como_preencher": "Escolha os canais de cada tipo de aviso e o horário do resumo diário.",
-      "exemplo": "Prazo: notificação no celular e e-mail. Resumo diário às 7h."
+      "exemplo": "Prazo: notificação no celular e e-mail. Resumo diário às 7h.",
+      "para_que": "Escolher por onde e quando a plataforma avisa você."
      }
     }
    ]
@@ -700,7 +735,8 @@
      "ajuda": {
       "o_que_e": "Nome, registro no conselho e contato.",
       "como_preencher": "Toque em \"Alterar\" para corrigir um dado.",
-      "exemplo": "CREA-SC 999999-9."
+      "exemplo": "CREA-SC 999999-9.",
+      "para_que": "Identificar você, assinar os documentos e mandar os avisos."
      }
     },
     {
@@ -709,7 +745,8 @@
      "ajuda": {
       "o_que_e": "Como você recebe e o regime tributário, com a data de início.",
       "como_preencher": "Toque em \"Mudar o regime\" e escolha a data de início. O passado não muda.",
-      "exemplo": "Simples Nacional desde 01/09/2026."
+      "exemplo": "Simples Nacional desde 01/09/2026.",
+      "para_que": "Calcular o imposto de cada parcela pelo regime da data."
      }
     },
     {
@@ -718,7 +755,8 @@
      "ajuda": {
       "o_que_e": "Quem trabalha na conta e o papel de cada um.",
       "como_preencher": "Toque em \"Convidar\", digite o e-mail e escolha o papel na lista.",
-      "exemplo": "assistente@pericias.example, Assistente."
+      "exemplo": "assistente@pericias.example, Assistente.",
+      "para_que": "Dar acesso a quem trabalha com você, no papel escolhido."
      }
     },
     {
