@@ -54,7 +54,13 @@
    ],
    "grava": [
     "auditoria"
-   ]
+   ],
+   "capitulo": "entrar",
+   "por_tras": {
+    "regras": "Confere o e-mail e a senha",
+    "banco": "Lê a conta e o papel; grava o acesso",
+    "tela": "Entrar com e-mail e senha"
+   }
   },
   {
    "id": "e0",
@@ -77,7 +83,14 @@
     "telefone",
     "endereco",
     "consentimento"
-   ]
+   ],
+   "capitulo": "entrar",
+   "por_tras": {
+    "tribunal": "Busca o endereço do CEP no ViaCEP",
+    "regras": "Confere CPF, CNPJ, telefone, CEP e conselho",
+    "banco": "Grava os dados profissionais e o regime",
+    "tela": "Cadastro em passos curtos"
+   }
   },
   {
    "id": "viacep",
@@ -94,7 +107,13 @@
     "o_que_le": "O CEP digitado.",
     "o_que_grava": "Nada. A tela preenche os campos e a pessoa confere.",
     "se_falhar": "Depois de 4 segundos sem resposta, a tela abre a UF e o município em lista com busca."
-   }
+   },
+   "capitulo": "entrar",
+   "por_tras": {
+    "tribunal": "O ViaCEP devolve UF, município, bairro e rua",
+    "tela": "Preenche o endereço no cadastro"
+   },
+   "percebe_em": 2
   },
   {
    "id": "regras-cadastro",
@@ -115,7 +134,14 @@
     "o_que_le": "As listas de referência: países, DDD e conselhos.",
     "o_que_grava": "Nada. Só libera o salvamento.",
     "se_falhar": "O dado não é salvo. A mensagem diz o campo e o que corrigir."
-   }
+   },
+   "capitulo": "entrar",
+   "por_tras": {
+    "regras": "Confere CPF, CNPJ, DDD, CEP e conselho",
+    "banco": "Lê as listas de países, DDD e conselhos",
+    "tela": "Mostra o erro ao lado do campo"
+   },
+   "percebe_em": 2
   },
   {
    "id": "referencia",
@@ -140,7 +166,13 @@
     "o_que_le": "As próprias tabelas, só leitura.",
     "o_que_grava": "Só o administrador grava, por carga conferida.",
     "se_falhar": "A lista não abre e a tela mostra o estado de erro, com \"Tentar de novo\"."
-   }
+   },
+   "capitulo": "entrar",
+   "por_tras": {
+    "banco": "Listas iguais para todos: UF, município, DDD",
+    "tela": "Alimenta as listas de escolha"
+   },
+   "percebe_em": 2
   },
   {
    "id": "conectar",
@@ -156,7 +188,14 @@
    "grava": [
     "conexao_tribunal",
     "consentimento"
-   ]
+   ],
+   "capitulo": "conectar",
+   "por_tras": {
+    "tribunal": "Testa o usuário e a senha no tribunal",
+    "regras": "Confere a forma do código e o aceite",
+    "banco": "Guarda a senha no cofre e o aceite",
+    "tela": "Escolher o tribunal e testar o acesso"
+   }
   },
   {
    "id": "testar",
@@ -179,7 +218,14 @@
     "o_que_le": "A conexão, o tribunal e a senha no cofre.",
     "o_que_grava": "A sessão cifrada e o resultado do teste.",
     "se_falhar": "A tela diz a causa: senha recusada, usuário bloqueado ou tribunal fora do ar. Depois de senha recusada, o robô não tenta de novo até a pessoa corrigir."
-   }
+   },
+   "capitulo": "conectar",
+   "por_tras": {
+    "tribunal": "Entra no tribunal e lê o painel do perito",
+    "banco": "Registra a sessão e a leitura",
+    "tela": "Mostra se o acesso deu certo"
+   },
+   "percebe_em": 11
   },
   {
    "id": "cofre",
@@ -201,7 +247,14 @@
     "o_que_le": "A referência do segredo na conexão.",
     "o_que_grava": "O segredo cifrado e o registro de cada uso.",
     "se_falhar": "O robô não entra no tribunal. A conexão fica \"sem leitura\" e o administrador é avisado na hora."
-   }
+   },
+   "capitulo": "conectar",
+   "por_tras": {
+    "regras": "Só o robô de leitura abre o cofre",
+    "banco": "Guarda senha e chave cifradas, à parte",
+    "tela": "A senha nunca aparece na tela"
+   },
+   "percebe_em": 11
   },
   {
    "id": "tribunal",
@@ -218,7 +271,13 @@
     "o_que_le": "Nada da plataforma.",
     "o_que_grava": "Nada na plataforma. Só leitura.",
     "se_falhar": "Tribunal fora do ar: nova tentativa a cada 30 minutos. O perito é avisado depois de 6 horas ou se houver prazo em até 3 dias."
-   }
+   },
+   "capitulo": "leitura",
+   "por_tras": {
+    "tribunal": "eproc, PJe, e-SAJ ou Projudi do tribunal",
+    "tela": "Processos lidos aparecem em Perícias"
+   },
+   "percebe_em": 4
   },
   {
    "id": "codigo",
@@ -241,7 +300,16 @@
     "o_que_le": "A conexão e a sessão.",
     "o_que_grava": "O pedido, a hora da resposta e o resultado. O código nunca é guardado.",
     "se_falhar": "Código recusado ou vencido: o robô refaz o login e pede um código novo. Sem resposta: lembrete em 30 minutos e em 2 horas."
-   }
+   },
+   "capitulo": "conectar",
+   "por_tras": {
+    "tribunal": "O tribunal pede o código de segurança",
+    "regras": "Escolhe: código da plataforma ou do perito",
+    "banco": "Grava o pedido e a sessão",
+    "avisos": "Pede o código ao perito, quando é ele",
+    "tela": "Campo do código no aviso"
+   },
+   "percebe_em": 12
   },
   {
    "id": "aviso-codigo",
@@ -264,7 +332,14 @@
     "o_que_le": "Os canais do perito e os aparelhos cadastrados.",
     "o_que_grava": "O aviso e cada tentativa de envio.",
     "se_falhar": "A notificação não aberta segue por e-mail. Com prazo em até 3 dias, o assistente também é avisado."
-   }
+   },
+   "capitulo": "conectar",
+   "por_tras": {
+    "banco": "Grava o aviso e a entrega",
+    "avisos": "Avisa na hora; lembra em 30 min e em 2 h",
+    "tela": "O aviso traz o campo do código"
+   },
+   "percebe_em": 12
   },
   {
    "id": "tribunais",
@@ -280,7 +355,14 @@
    ],
    "grava": [
     "conexao_tribunal"
-   ]
+   ],
+   "capitulo": "conectar",
+   "por_tras": {
+    "tribunal": "Lê a situação de cada conexão",
+    "regras": "Mostra a forma do código escolhida",
+    "banco": "Lê conexões, leituras e pedidos de código",
+    "tela": "Conexões, código e histórico"
+   }
   },
   {
    "id": "primeira",
@@ -306,7 +388,14 @@
     "o_que_le": "O painel do perito e os processos dele no tribunal.",
     "o_que_grava": "Os processos, os eventos, os documentos e o original de cada leitura.",
     "se_falhar": "A leitura retoma do ponto em que parou. Se a sessão cair, pede o código e continua."
-   }
+   },
+   "capitulo": "leitura",
+   "por_tras": {
+    "tribunal": "Lê o histórico: processos, eventos, documentos",
+    "banco": "Grava processos, eventos e intimações",
+    "tela": "Barra de andamento da primeira leitura"
+   },
+   "percebe_em": 11
   },
   {
    "id": "registro-leitura",
@@ -329,7 +418,14 @@
     "o_que_le": "As leituras anteriores, para comparar.",
     "o_que_grava": "A leitura e a captura bruta, que nunca muda.",
     "se_falhar": "A leitura fica \"não conferida\" e o administrador é avisado."
-   }
+   },
+   "capitulo": "leitura",
+   "por_tras": {
+    "tribunal": "Recebe o que o tribunal mostrou",
+    "banco": "Guarda cada leitura com contagens e original",
+    "tela": "A última leitura aparece em Tribunais"
+   },
+   "percebe_em": 11
   },
   {
    "id": "diaria",
@@ -355,7 +451,15 @@
     "o_que_le": "A sessão e o último evento guardado de cada processo.",
     "o_que_grava": "Os eventos novos, as intimações e o original da leitura.",
     "se_falhar": "O tribunal fica em vermelho com \"sem leitura desde\" e a data. Nunca aparece \"sem novidades\" para tribunal não lido."
-   }
+   },
+   "capitulo": "leitura",
+   "por_tras": {
+    "tribunal": "Lê só as novidades, 1 vez por dia",
+    "regras": "Calcula os prazos das intimações novas",
+    "banco": "Grava eventos e intimações novos",
+    "tela": "As novidades aparecem em Hoje"
+   },
+   "percebe_em": 3
   },
   {
    "id": "djen-fonte",
@@ -372,7 +476,13 @@
     "o_que_le": "Nada da plataforma.",
     "o_que_grava": "Nada na plataforma.",
     "se_falhar": "Nova tentativa com espera crescente. O administrador é avisado no mesmo dia."
-   }
+   },
+   "capitulo": "outras",
+   "por_tras": {
+    "tribunal": "Publicações oficiais com o nome do perito",
+    "tela": "Publicação nova aparece em Hoje"
+   },
+   "percebe_em": 3
   },
   {
    "id": "djen",
@@ -394,7 +504,16 @@
     "o_que_le": "Os processos do perito.",
     "o_que_grava": "A leitura e um aviso para cada publicação nova.",
     "se_falhar": "A leitura fica \"não conferida\" e o administrador é avisado."
-   }
+   },
+   "capitulo": "outras",
+   "por_tras": {
+    "tribunal": "Procura o nome do perito no DJEN",
+    "regras": "Cruza a publicação com os processos",
+    "banco": "Grava a leitura",
+    "avisos": "Avisa a publicação achada",
+    "tela": "Publicação nova aparece em Hoje"
+   },
+   "percebe_em": 3
   },
   {
    "id": "planilha",
@@ -411,7 +530,14 @@
     "o_que_le": "Nada da plataforma.",
     "o_que_grava": "Nada na plataforma.",
     "se_falhar": "A plataforma recusa a planilha e diz qual coluna falta."
-   }
+   },
+   "capitulo": "outras",
+   "por_tras": {
+    "tribunal": "Planilha que o perito exporta do tribunal",
+    "banco": "Os processos entram na base",
+    "tela": "Os processos aparecem em Perícias"
+   },
+   "percebe_em": 4
   },
   {
    "id": "aparelho",
@@ -434,7 +560,14 @@
     "o_que_le": "A conexão do tribunal.",
     "o_que_grava": "A leitura e os eventos lidos.",
     "se_falhar": "A plataforma aceita a planilha exportada do tribunal."
-   }
+   },
+   "capitulo": "outras",
+   "por_tras": {
+    "tribunal": "O perito entra no tribunal pelo aplicativo",
+    "banco": "Grava o que o aplicativo leu",
+    "tela": "Janela do tribunal dentro do aplicativo"
+   },
+   "percebe_em": 11
   },
   {
    "id": "processos",
@@ -461,7 +594,14 @@
     "o_que_le": "Os registros anteriores, para achar o que é novo.",
     "o_que_grava": "Só o que é novo. Nada é apagado.",
     "se_falhar": "A leitura fica \"não conferida\"."
-   }
+   },
+   "capitulo": "leitura",
+   "por_tras": {
+    "tribunal": "Vem da leitura do tribunal",
+    "banco": "Guarda processos, partes, eventos e intimações",
+    "tela": "Aparece em Perícias e em Perícia"
+   },
+   "percebe_em": 4
   },
   {
    "id": "conciliacao",
@@ -486,7 +626,14 @@
     "o_que_le": "A leitura, a captura bruta e a base.",
     "o_que_grava": "A situação final: \"lida e conferida\" ou \"não conferida\", com o motivo.",
     "se_falhar": "Não existe terceiro estado. Divergência vai para a fila \"Para revisar\"."
-   }
+   },
+   "capitulo": "leitura",
+   "por_tras": {
+    "regras": "Compara o tribunal com a base",
+    "banco": "Marca o que pede revisão",
+    "tela": "A diferença aparece em Hoje"
+   },
+   "percebe_em": 3
   },
   {
    "id": "painel-admin",
@@ -500,7 +647,13 @@
     "leitura",
     "entrega_aviso"
    ],
-   "grava": []
+   "grava": [],
+   "capitulo": "admin",
+   "por_tras": {
+    "regras": "Conta falhas e avisos não entregues",
+    "banco": "Lê conexões, leituras e entregas",
+    "tela": "Números da plataforma, sem processo"
+   }
   },
   {
    "id": "prazos",
@@ -522,7 +675,15 @@
     "o_que_le": "As intimações e os feriados.",
     "o_que_grava": "O prazo com início, fim e situação.",
     "se_falhar": "O prazo vai para a fila \"Para revisar\" e aparece no Hoje."
-   }
+   },
+   "capitulo": "dia",
+   "por_tras": {
+    "regras": "Calcula a abertura e o fim de cada prazo",
+    "banco": "Lê feriados da comarca; grava o prazo",
+    "avisos": "Põe o aviso de prazo na fila",
+    "tela": "O prazo aparece em Hoje"
+   },
+   "percebe_em": 3
   },
   {
    "id": "fila",
@@ -545,7 +706,15 @@
     "o_que_le": "As regras de aviso, os prazos e as preferências.",
     "o_que_grava": "O aviso na fila.",
     "se_falhar": "Nenhum aviso se perde: o resumo diário repete o que ficou sem leitura."
-   }
+   },
+   "capitulo": "avisos",
+   "por_tras": {
+    "regras": "Escolhe o destinatário pela regra do aviso",
+    "banco": "Grava o aviso ligado ao item",
+    "avisos": "Põe cada aviso na fila",
+    "tela": "O aviso aparece na caixa"
+   },
+   "percebe_em": 12
   },
   {
    "id": "hoje",
@@ -561,7 +730,14 @@
     "revisao",
     "leitura"
    ],
-   "grava": []
+   "grava": [],
+   "capitulo": "dia",
+   "por_tras": {
+    "regras": "Ordena por prazo: vencido, vence em breve",
+    "banco": "Lê prazos, intimações, peças e leituras",
+    "avisos": "O resumo das 7h repete o que falta",
+    "tela": "Próxima ação e números do dia"
+   }
   },
   {
    "id": "e2",
@@ -587,7 +763,15 @@
     "o_que_le": "O documento da decisão, as partes e os vínculos do perito.",
     "o_que_grava": "A perícia, os quesitos e a fila \"Para revisar\".",
     "se_falhar": "Dado incerto vai para \"Para revisar\". Nada é inventado."
-   }
+   },
+   "capitulo": "pericia",
+   "por_tras": {
+    "tribunal": "Lê a decisão de nomeação",
+    "regras": "Extrai tipo, objeto, honorários e prazos",
+    "banco": "Cria a perícia e os quesitos",
+    "tela": "A nomeação aparece em Perícias"
+   },
+   "percebe_em": 4
   },
   {
    "id": "envio",
@@ -610,7 +794,14 @@
     "o_que_le": "O aviso, os aparelhos e os canais escolhidos.",
     "o_que_grava": "Cada tentativa, com hora e resultado.",
     "se_falhar": "Nova tentativa com espera crescente. Notificação não aberta no prazo segue por e-mail."
-   }
+   },
+   "capitulo": "avisos",
+   "por_tras": {
+    "banco": "Grava cada entrega",
+    "avisos": "Envia por celular, navegador e e-mail",
+    "tela": "Tocar no aviso abre o item"
+   },
+   "percebe_em": 12
   },
   {
    "id": "pericia-tabelas",
@@ -639,7 +830,13 @@
     "o_que_le": "Os registros da perícia.",
     "o_que_grava": "A mudança e a trilha de auditoria.",
     "se_falhar": "A tela mostra o erro e não perde o que foi digitado."
-   }
+   },
+   "capitulo": "pericia",
+   "por_tras": {
+    "banco": "Guarda perícia, quesitos e evidências",
+    "tela": "Aparece na tela Perícia"
+   },
+   "percebe_em": 5
   },
   {
    "id": "pericias",
@@ -655,7 +852,13 @@
    ],
    "grava": [
     "pericia"
-   ]
+   ],
+   "capitulo": "pericia",
+   "por_tras": {
+    "regras": "Filtra por etapa e situação",
+    "banco": "Lê perícias, honorários e etapas",
+    "tela": "Quadro das perícias com filtros"
+   }
   },
   {
    "id": "caixa",
@@ -669,7 +872,13 @@
    ],
    "grava": [
     "entrega_aviso"
-   ]
+   ],
+   "capitulo": "avisos",
+   "por_tras": {
+    "banco": "Lê os avisos; grava a leitura",
+    "avisos": "Canais e horário de cada tipo de aviso",
+    "tela": "Caixa de avisos e preferências"
+   }
   },
   {
    "id": "pericia",
@@ -688,7 +897,13 @@
    "grava": [
     "tarefa",
     "anotacao"
-   ]
+   ],
+   "capitulo": "pericia",
+   "por_tras": {
+    "regras": "Mostra a etapa e o que falta",
+    "banco": "Lê quesitos, evidências, peças e honorários",
+    "tela": "Resumo, linha do tempo e quesitos"
+   }
   },
   {
    "id": "honorarios",
@@ -711,7 +926,14 @@
     "o_que_le": "A hora técnica vigente e as horas estimadas.",
     "o_que_grava": "A memória de cálculo, com a versão da função, e o valor proposto.",
     "se_falhar": "A proposta não é montada e a perícia vai para \"Para revisar\"."
-   }
+   },
+   "capitulo": "pericia",
+   "por_tras": {
+    "regras": "Horas vezes hora técnica, mais deslocamento",
+    "banco": "Lê parâmetros; grava o cálculo",
+    "tela": "O valor entra na proposta"
+   },
+   "percebe_em": 6
   },
   {
    "id": "resumo",
@@ -734,7 +956,14 @@
     "o_que_le": "Os avisos sem leitura e os prazos.",
     "o_que_grava": "O aviso do resumo.",
     "se_falhar": "Nova tentativa. O administrador vê o aviso não entregue."
-   }
+   },
+   "capitulo": "dia",
+   "por_tras": {
+    "banco": "Lê avisos, entregas e prazos do dia",
+    "avisos": "Às 7h, repete o que ficou sem leitura",
+    "tela": "O resumo abre a tela Hoje"
+   },
+   "percebe_em": 3
   },
   {
    "id": "escolha-modelo",
@@ -759,7 +988,14 @@
     "o_que_le": "O regime da perícia e os modelos do perito.",
     "o_que_grava": "O rascunho do documento, em trechos com classe e fonte.",
     "se_falhar": "O que falta vira \"[FALTA: ...]\" e trava a aprovação."
-   }
+   },
+   "capitulo": "documentos",
+   "por_tras": {
+    "regras": "Escolhe o documento pelo regime da nomeação",
+    "banco": "Lê modelos; grava o documento em trechos",
+    "tela": "O documento abre pronto para revisar"
+   },
+   "percebe_em": 6
   },
   {
    "id": "documentos-tabelas",
@@ -786,7 +1022,13 @@
     "o_que_le": "Os modelos e as versões.",
     "o_que_grava": "A versão nova. Documento aprovado não muda.",
     "se_falhar": "A tela mostra o erro e mantém o rascunho."
-   }
+   },
+   "capitulo": "documentos",
+   "por_tras": {
+    "banco": "Guarda modelos, versões e documentos",
+    "tela": "Aparece em Modelos e em Documento"
+   },
+   "percebe_em": 10
   },
   {
    "id": "documento",
@@ -803,7 +1045,13 @@
     "peca_trecho",
     "peca",
     "auditoria"
-   ]
+   ],
+   "capitulo": "documentos",
+   "por_tras": {
+    "regras": "Confere partes, valores e quesitos",
+    "banco": "Grava cada trecho aprovado",
+    "tela": "Aprovar trecho a trecho e baixar"
+   }
   },
   {
    "id": "conferencias",
@@ -827,7 +1075,14 @@
     "o_que_le": "Os trechos, a capa do processo e o cálculo.",
     "o_que_grava": "O resultado de cada conferência.",
     "se_falhar": "O documento não é liberado. A tela leva até o trecho com problema."
-   }
+   },
+   "capitulo": "documentos",
+   "por_tras": {
+    "regras": "Confere partes, processo, vara e valores",
+    "banco": "Lê trechos, capa e cálculo",
+    "tela": "A pendência aparece no documento"
+   },
+   "percebe_em": 6
   },
   {
    "id": "e3",
@@ -843,7 +1098,13 @@
    "grava": [
     "honorario",
     "parcela"
-   ]
+   ],
+   "capitulo": "pericia",
+   "por_tras": {
+    "tribunal": "Lê a decisão que fixa os honorários",
+    "banco": "Grava o honorário e as parcelas",
+    "tela": "Aba Dinheiro da perícia"
+   }
   },
   {
    "id": "arquivo",
@@ -865,7 +1126,15 @@
     "o_que_le": "Os trechos aprovados e o requisito do tribunal.",
     "o_que_grava": "O arquivo, com formato, tamanho, páginas e hash.",
     "se_falhar": "Arquivo fora do requisito não é liberado. A tela diz o que passou do limite."
-   }
+   },
+   "capitulo": "documentos",
+   "por_tras": {
+    "tribunal": "Confere o formato que o tribunal aceita",
+    "regras": "Gera PDF ou Word do mesmo conteúdo",
+    "banco": "Grava o arquivo gerado",
+    "tela": "\"Baixar\" libera depois de aprovar tudo"
+   },
+   "percebe_em": 6
   },
   {
    "id": "e4",
@@ -882,7 +1151,13 @@
     "parcela",
     "lancamento",
     "peca"
-   ]
+   ],
+   "capitulo": "dinheiro",
+   "por_tras": {
+    "regras": "Confere depósito e adiantamento",
+    "banco": "Grava a parcela e o lançamento",
+    "tela": "Parcela com o ciclo em Dinheiro"
+   }
   },
   {
    "id": "dinheiro-tabelas",
@@ -909,7 +1184,13 @@
     "o_que_le": "O livro de lançamentos.",
     "o_que_grava": "O lançamento. Correção é estorno; nada é apagado.",
     "se_falhar": "Divergência gera aviso ao financeiro na hora."
-   }
+   },
+   "capitulo": "dinheiro",
+   "por_tras": {
+    "banco": "Honorários, parcelas e lançamentos em centavos",
+    "tela": "Números do topo de Dinheiro"
+   },
+   "percebe_em": 9
   },
   {
    "id": "e5",
@@ -925,7 +1206,13 @@
    "grava": [
     "vistoria",
     "peca"
-   ]
+   ],
+   "capitulo": "vistoria",
+   "por_tras": {
+    "regras": "Confere feriado da comarca e conflito",
+    "banco": "Grava a vistoria; lê as tarefas",
+    "tela": "Marcar e remarcar na Agenda"
+   }
   },
   {
    "id": "e6",
@@ -940,7 +1227,12 @@
    ],
    "grava": [
     "tarefa"
-   ]
+   ],
+   "capitulo": "vistoria",
+   "por_tras": {
+    "banco": "Lê quesitos e o formulário do tipo de perícia",
+    "tela": "Preparação da vistoria"
+   }
   },
   {
    "id": "e7",
@@ -956,7 +1248,13 @@
     "vistoria",
     "evidencia",
     "evidencia_quesito"
-   ]
+   ],
+   "capitulo": "vistoria",
+   "por_tras": {
+    "regras": "Acusa quesito sem evidência",
+    "banco": "Grava vistoria, fotos e evidências",
+    "tela": "Formulário, fotos e presentes na ata"
+   }
   },
   {
    "id": "e8",
@@ -978,7 +1276,14 @@
     "o_que_le": "As amostras e os parâmetros vigentes.",
     "o_que_grava": "O cálculo, com a versão da função.",
     "se_falhar": "Unidade ou soma que não fecha trava o cálculo e diz qual valor conferir."
-   }
+   },
+   "capitulo": "vistoria",
+   "por_tras": {
+    "regras": "Roda os cálculos do tipo de perícia",
+    "banco": "Lê amostras e parâmetros; grava o cálculo",
+    "tela": "Memória de cálculo no laudo"
+   },
+   "percebe_em": 6
   },
   {
    "id": "e9",
@@ -995,7 +1300,13 @@
    "grava": [
     "peca",
     "peca_trecho"
-   ]
+   ],
+   "capitulo": "vistoria",
+   "por_tras": {
+    "regras": "Confere quesitos respondidos e cálculos",
+    "banco": "Grava o laudo em trechos",
+    "tela": "Laudo aprovado trecho a trecho"
+   }
   },
   {
    "id": "e10",
@@ -1011,7 +1322,13 @@
    "grava": [
     "peca",
     "peca_trecho"
-   ]
+   ],
+   "capitulo": "vistoria",
+   "por_tras": {
+    "tribunal": "Lê o pedido de esclarecimento",
+    "banco": "Grava o laudo complementar",
+    "tela": "Complementar no mesmo editor"
+   }
   },
   {
    "id": "e11",
@@ -1025,7 +1342,13 @@
    ],
    "grava": [
     "tarefa"
-   ]
+   ],
+   "capitulo": "vistoria",
+   "por_tras": {
+    "tribunal": "Lê a intimação da audiência",
+    "banco": "Grava a tarefa da audiência",
+    "tela": "A audiência aparece na Agenda"
+   }
   },
   {
    "id": "e12",
@@ -1044,7 +1367,13 @@
     "parcela",
     "lancamento",
     "repasse"
-   ]
+   ],
+   "capitulo": "dinheiro",
+   "por_tras": {
+    "regras": "Calcula o imposto pela regra da data",
+    "banco": "Grava o lançamento e o repasse",
+    "tela": "Lançar recebimento em janela"
+   }
   },
   {
    "id": "e13",
@@ -1059,7 +1388,12 @@
    ],
    "grava": [
     "pericia"
-   ]
+   ],
+   "capitulo": "dinheiro",
+   "por_tras": {
+    "banco": "Lê honorários; grava a perícia encerrada",
+    "tela": "Encerramento na tela Perícias"
+   }
   },
   {
    "id": "codigo-auto",
@@ -1082,7 +1416,15 @@
     "o_que_le": "A autorização do perito e a chave do autenticador no cofre, separada da senha.",
     "o_que_grava": "A hora do uso e o resultado. O código e a chave nunca aparecem em tela, log ou trilha.",
     "se_falhar": "Código recusado: a plataforma tenta 1 vez com o código seguinte e depois pede o código ao perito. Autorização retirada: a chave é apagada e volta o pedido de código."
-   }
+   },
+   "capitulo": "conectar",
+   "por_tras": {
+    "tribunal": "Entrega o código ao tribunal",
+    "regras": "Gera o código com a chave do autenticador",
+    "banco": "Lê a chave no cofre; grava na trilha",
+    "tela": "Tribunais mostra a forma e a retirada"
+   },
+   "percebe_em": 11
   },
   {
    "id": "modelos-tela",
@@ -1099,7 +1441,13 @@
    "grava": [
     "modelo_conta",
     "modelo_versao"
-   ]
+   ],
+   "capitulo": "documentos",
+   "por_tras": {
+    "regras": "Documento já aprovado não muda",
+    "banco": "Grava a versão do modelo alterado",
+    "tela": "Biblioteca e estilo do perito"
+   }
   },
   {
    "id": "conta-tela",
@@ -1119,7 +1467,13 @@
     "regime_conta",
     "convite",
     "consentimento"
-   ]
+   ],
+   "capitulo": "avisos",
+   "por_tras": {
+    "regras": "Regime novo vale só da data em diante",
+    "banco": "Grava regime com data, convites e aceites",
+    "tela": "Dados, regime, equipe e privacidade"
+   }
   },
   {
    "id": "trilha-admin",
@@ -1131,7 +1485,12 @@
    "le": [
     "auditoria"
    ],
-   "grava": []
+   "grava": [],
+   "capitulo": "admin",
+   "por_tras": {
+    "banco": "Lê a trilha de auditoria",
+    "tela": "Quem fez o quê e quando"
+   }
   },
   {
    "id": "leitores-admin",
@@ -1147,7 +1506,13 @@
    ],
    "grava": [
     "requisito_arquivo"
-   ]
+   ],
+   "capitulo": "admin",
+   "por_tras": {
+    "tribunal": "Saúde da leitura por sistema",
+    "banco": "Lê leituras; grava requisitos de arquivo",
+    "tela": "Requisitos com fonte e data"
+   }
   },
   {
    "id": "contas-admin",
@@ -1164,7 +1529,12 @@
    "grava": [
     "convite",
     "assinatura"
-   ]
+   ],
+   "capitulo": "admin",
+   "por_tras": {
+    "banco": "Lê contas, planos e assinaturas",
+    "tela": "Contas com filtro, sem conteúdo"
+   }
   },
   {
    "id": "comprovante",
@@ -1186,7 +1556,15 @@
     "o_que_le": "O arquivo do comprovante e a parcela.",
     "o_que_grava": "O lançamento com os valores confirmados. Valor que o comprovante não mostra fica \"não houve\" só se o perito marcar.",
     "se_falhar": "Comprovante ilegível ou com senha: a tela pede os valores ao perito. A plataforma nunca presume retenção."
-   }
+   },
+   "capitulo": "dinheiro",
+   "por_tras": {
+    "tribunal": "Lê o comprovante do alvará ou do extrato",
+    "regras": "Propõe bruto, retenções e líquido",
+    "banco": "Grava o lançamento confirmado",
+    "tela": "O perito confirma cada valor"
+   },
+   "percebe_em": 9
   },
   {
    "id": "imposto-tabelas",
@@ -1211,7 +1589,13 @@
     "o_que_le": "Linhas de regra com início, fim, ato, artigo e link.",
     "o_que_grava": "Regra nova é linha nova; a antiga ganha data de fim e nunca é apagada.",
     "se_falhar": "Regra sem linha vigente na data: a conta fica \"regra em revisão\", com o motivo."
-   }
+   },
+   "capitulo": "dinheiro",
+   "por_tras": {
+    "banco": "Regras com vigência e cada cálculo feito",
+    "tela": "Fonte e versão da regra em Dinheiro"
+   },
+   "percebe_em": 9
   },
   {
    "id": "regime-imposto",
@@ -1235,7 +1619,14 @@
     "o_que_le": "O regime vigente na data, as linhas de regra vigentes e os valores do comprovante.",
     "o_que_grava": "O resultado, a memória da conta, a fonte de cada número e a versão da regra.",
     "se_falhar": "Mudança fiscal em análise sobre a regra usada: a conta aparece como \"regra em revisão\" e não é mostrada como certa."
-   }
+   },
+   "capitulo": "dinheiro",
+   "por_tras": {
+    "regras": "Imposto pela regra do regime na data",
+    "banco": "Lê regras vigentes; grava o cálculo",
+    "tela": "Memória da conta em Dinheiro"
+   },
+   "percebe_em": 9
   },
   {
    "id": "fontes-fiscais",
@@ -1252,7 +1643,13 @@
     "o_que_le": "Nada: é a origem.",
     "o_que_grava": "Nada.",
     "se_falhar": "Fonte fora do ar por 2 dias gera um item para o administrador."
-   }
+   },
+   "capitulo": "fiscal",
+   "por_tras": {
+    "tribunal": "Planalto, Receita, INSS, Simples e ISS",
+    "tela": "Lista de fontes na tela 17"
+   },
+   "percebe_em": 17
   },
   {
    "id": "vigia-fiscal",
@@ -1274,7 +1671,15 @@
     "o_que_le": "A lista de fontes vigiadas e a última cópia de cada uma.",
     "o_que_grava": "A data da leitura e, quando o texto ou um número muda, uma mudança detectada.",
     "se_falhar": "Fonte que não abre: nova tentativa com espera crescente. Por 2 dias sem abrir: item para o administrador."
-   }
+   },
+   "capitulo": "fiscal",
+   "por_tras": {
+    "tribunal": "Lê cada fonte fiscal todo dia",
+    "regras": "Compara com a cópia anterior",
+    "banco": "Grava a cópia e a mudança",
+    "tela": "Data da última leitura na tela 17"
+   },
+   "percebe_em": 17
   },
   {
    "id": "mudanca-fiscal",
@@ -1297,7 +1702,14 @@
     "o_que_le": "A mudança, o trecho antes e depois e as regras que usam aquela fonte.",
     "o_que_grava": "A situação da mudança (nova, em análise, aplicada, sem efeito) e a marca nas contas atingidas.",
     "se_falhar": "Mudança sem regra ligada: fica \"nova\" para o administrador classificar."
-   }
+   },
+   "capitulo": "fiscal",
+   "por_tras": {
+    "regras": "Liga a mudança à regra atingida",
+    "banco": "Marca as contas em revisão",
+    "tela": "Parcela com a marca \"regra em revisão\""
+   },
+   "percebe_em": 9
   },
   {
    "id": "aplicar-regra",
@@ -1316,7 +1728,13 @@
     "parametro",
     "mudanca_fiscal",
     "auditoria"
-   ]
+   ],
+   "capitulo": "fiscal",
+   "por_tras": {
+    "regras": "Cria a linha nova e fecha a antiga",
+    "banco": "Grava regra, parâmetro e trilha",
+    "tela": "\"Conferir e aplicar\", com antes e depois"
+   }
   },
   {
    "id": "recalculo",
@@ -1339,7 +1757,14 @@
     "o_que_le": "Os cálculos feitos com a regra antiga e a data de cada parcela.",
     "o_que_grava": "O cálculo novo, a versão da regra e a diferença. O cálculo antigo fica no histórico.",
     "se_falhar": "Falha no recálculo: a parcela continua \"regra em revisão\" e o administrador recebe o item."
-   }
+   },
+   "capitulo": "fiscal",
+   "por_tras": {
+    "regras": "Refaz a conta das parcelas atingidas",
+    "banco": "Grava o cálculo novo e a diferença",
+    "tela": "A diferença aparece na parcela"
+   },
+   "percebe_em": 9
   },
   {
    "id": "aviso-recalculo",
@@ -1361,7 +1786,14 @@
     "o_que_le": "O recálculo e as preferências de aviso.",
     "o_que_grava": "O aviso na fila.",
     "se_falhar": "Aviso não entregue: segundo canal, como os outros avisos."
-   }
+   },
+   "capitulo": "fiscal",
+   "por_tras": {
+    "banco": "Lê o cálculo e as preferências",
+    "avisos": "Avisa perito e financeiro da diferença",
+    "tela": "O aviso abre a parcela em Dinheiro"
+   },
+   "percebe_em": 12
   }
  ],
  "ligacoes": [
@@ -1657,5 +2089,192 @@
    "recalculo",
    "aviso-recalculo"
   ]
+ ],
+ "camadas": [
+  {
+   "id": "tribunal",
+   "nome": "Tribunal",
+   "nome_longo": "Tribunal e fontes de fora",
+   "faixas": [
+    "fontes",
+    "leitura"
+   ],
+   "o_que_e": "O que vem de fora da plataforma: o sistema do tribunal, o DJEN, o ViaCEP e as fontes fiscais oficiais, e o robô que lê cada um."
+  },
+  {
+   "id": "regras",
+   "nome": "Regras e cálculos",
+   "nome_longo": "Regras e cálculos",
+   "faixas": [
+    "regras"
+   ],
+   "o_que_e": "As contas e as conferências que a plataforma faz sozinha: prazos, imposto, honorários, conferência do documento."
+  },
+  {
+   "id": "banco",
+   "nome": "Banco",
+   "nome_longo": "Banco de dados",
+   "faixas": [
+    "banco"
+   ],
+   "o_que_e": "Onde a plataforma guarda e lê os dados de cada conta. Senha e chave ficam no cofre, cifradas."
+  },
+  {
+   "id": "avisos",
+   "nome": "Avisos",
+   "nome_longo": "Avisos",
+   "faixas": [
+    "avisos"
+   ],
+   "o_que_e": "Como a plataforma chama a pessoa: notificação no celular, no navegador, e-mail e caixa de avisos."
+  },
+  {
+   "id": "tela",
+   "nome": "Tela",
+   "nome_longo": "Tela do produto",
+   "faixas": [
+    "telas"
+   ],
+   "o_que_e": "O que a pessoa vê e faz no aplicativo, na web, no iOS e no Android."
+  }
+ ],
+ "capitulos": [
+  {
+   "id": "entrar",
+   "nome": "Entrar e cadastrar",
+   "passos": [
+    "entrar",
+    "e0",
+    "regras-cadastro",
+    "viacep",
+    "referencia"
+   ]
+  },
+  {
+   "id": "conectar",
+   "nome": "Conectar o tribunal",
+   "passos": [
+    "conectar",
+    "testar",
+    "cofre",
+    "codigo",
+    "codigo-auto",
+    "aviso-codigo",
+    "tribunais"
+   ]
+  },
+  {
+   "id": "leitura",
+   "nome": "Leitura do tribunal",
+   "passos": [
+    "tribunal",
+    "primeira",
+    "diaria",
+    "registro-leitura",
+    "processos",
+    "conciliacao"
+   ]
+  },
+  {
+   "id": "outras",
+   "nome": "Outras fontes de leitura",
+   "passos": [
+    "djen-fonte",
+    "djen",
+    "aparelho",
+    "planilha"
+   ]
+  },
+  {
+   "id": "dia",
+   "nome": "O dia",
+   "passos": [
+    "hoje",
+    "prazos",
+    "resumo"
+   ]
+  },
+  {
+   "id": "pericia",
+   "nome": "A perícia",
+   "passos": [
+    "e2",
+    "pericias",
+    "pericia",
+    "pericia-tabelas",
+    "honorarios",
+    "e3"
+   ]
+  },
+  {
+   "id": "documentos",
+   "nome": "Documentos",
+   "passos": [
+    "escolha-modelo",
+    "documento",
+    "conferencias",
+    "arquivo",
+    "documentos-tabelas",
+    "modelos-tela"
+   ]
+  },
+  {
+   "id": "vistoria",
+   "nome": "Vistoria e laudo",
+   "passos": [
+    "e5",
+    "e6",
+    "e7",
+    "e8",
+    "e9",
+    "e10",
+    "e11"
+   ]
+  },
+  {
+   "id": "dinheiro",
+   "nome": "Dinheiro",
+   "passos": [
+    "e4",
+    "comprovante",
+    "e12",
+    "regime-imposto",
+    "imposto-tabelas",
+    "dinheiro-tabelas",
+    "e13"
+   ]
+  },
+  {
+   "id": "avisos",
+   "nome": "Avisos e conta",
+   "passos": [
+    "fila",
+    "envio",
+    "caixa",
+    "conta-tela"
+   ]
+  },
+  {
+   "id": "admin",
+   "nome": "Administração",
+   "passos": [
+    "painel-admin",
+    "contas-admin",
+    "leitores-admin",
+    "trilha-admin"
+   ]
+  },
+  {
+   "id": "fiscal",
+   "nome": "Regras fiscais",
+   "passos": [
+    "fontes-fiscais",
+    "vigia-fiscal",
+    "mudanca-fiscal",
+    "aplicar-regra",
+    "recalculo",
+    "aviso-recalculo"
+   ]
+  }
  ]
 }

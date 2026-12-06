@@ -24,6 +24,9 @@ GRANDES = ['{{CSS}}', '{{JS}}', '{{MODELO}}', '{{MUNICIPIOS}}']
 # medidas do fluxograma (unidades do SVG); o texto do passo cabe em 3 linhas de 16 caracteres
 COL_W, NODE_W, NODE_H, FAIXA_H, ESQ = 196, 168, 80, 116, 14
 CARAC_LINHA = 16
+CAMADAS = ['tribunal', 'regras', 'banco', 'avisos', 'tela']
+MAX_POR_TRAS = 60
+MAX_PASSOS_CAPITULO = 7
 
 # chaves que o motor do imposto lê; faltar uma delas é erro do modelo
 CHAVES_IMPOSTO = ['irpf_desconto_simplificado_mensal', 'irpf_reducao_mensal_ate', 'irpf_reducao_mensal_transicao', 'inss_ci_aliquota',
@@ -172,6 +175,30 @@ def validar(m):
     for n in telas:
         if not any(p['tela'] == n for p in fl['passos']):
             erros.append(f'tela {n}: nenhum passo do fluxo')
+    # capítulos da jornada e o "por trás" de cada passo (5 camadas, texto curto para o cliente)
+    camadas = [c['id'] for c in fl.get('camadas', [])]
+    if camadas != CAMADAS:
+        erros.append(f'camadas fora da ordem {CAMADAS}: {camadas}')
+    caps = {c['id'] for c in fl.get('capitulos', [])}
+    nos_caps = [x for c in fl.get('capitulos', []) for x in c['passos']]
+    if sorted(nos_caps) != sorted(ids):
+        erros.append('capítulos: todo passo entra em 1 capítulo, uma vez só')
+    for c in fl.get('capitulos', []):
+        if len(c['passos']) > MAX_PASSOS_CAPITULO:
+            erros.append(f"capítulo {c['id']}: mais de {MAX_PASSOS_CAPITULO} passos; divida")
+    for p in fl['passos']:
+        if p.get('capitulo') not in caps:
+            erros.append(f"passo {p['id']}: sem capítulo")
+        pt = p.get('por_tras') or {}
+        if set(pt) - set(CAMADAS):
+            erros.append(f"passo {p['id']}: camada desconhecida em por_tras")
+        if not [k for k in pt if k != 'tela']:
+            erros.append(f"passo {p['id']}: por_tras sem camada além de Tela")
+        for k, t in pt.items():
+            if not t.strip() or len(t) > MAX_POR_TRAS:
+                erros.append(f"passo {p['id']}: por_tras.{k} vazio ou com mais de {MAX_POR_TRAS} caracteres")
+        if p['tela'] is None and p.get('percebe_em') not in telas:
+            erros.append(f"passo {p['id']}: sem tela onde a pessoa percebe o resultado")
     vistas = set()
     for a, b in fl['ligacoes']:
         if a not in ids or b not in ids:

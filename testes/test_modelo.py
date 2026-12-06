@@ -96,3 +96,27 @@ def test_parametros_com_ato_link_e_vigencia():
     for p in ps:
         assert p['ato'].strip() and p['link'].startswith('https://'), p['id']
         assert not p['inicio'] or not p['fim'] or p['inicio'] <= p['fim'], p['id']
+
+
+def test_todo_passo_tem_capitulo():
+    caps = {c['id']: c for c in M['fluxo']['capitulos']}
+    for p in PASSOS.values():
+        assert p['capitulo'] in caps, p['id']
+        assert p['id'] in caps[p['capitulo']]['passos'], p['id']
+    assert sum(len(c['passos']) for c in caps.values()) == len(PASSOS) == 65
+    assert len(caps) == 12
+
+
+def test_toda_tela_tem_camada_alem_da_tela():
+    com_tela = [p for p in PASSOS.values() if p['tela'] is not None]
+    for p in com_tela:
+        assert [k for k in p['por_tras'] if k != 'tela'], p['id']
+    assert len(com_tela) == 26
+
+
+def test_texto_de_camada_ate_60_caracteres():
+    textos = [(p['id'], k, t) for p in PASSOS.values() for k, t in p['por_tras'].items()]
+    longos = [x for x in textos if len(x[2]) > 60]
+    assert not longos, longos
+    assert all(k in montar.CAMADAS for _, k, _ in textos)
+    print(f'{len(textos)} textos de camada, o maior com {max(len(t) for _, _, t in textos)} caracteres')
