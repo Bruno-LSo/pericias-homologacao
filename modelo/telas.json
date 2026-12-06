@@ -1,0 +1,228 @@
+{
+  "telas": [
+    {
+      "numero": 1, "nome": "Entrar", "parte": 1, "endereco": "entrar",
+      "perfis": ["perito", "assistente", "financeiro", "admin"],
+      "descricao": "Login real com e-mail e senha. Também cria conta e recupera senha.",
+      "funcionalidades": ["Entrar com e-mail e senha", "Criar conta", "Recuperar senha por e-mail", "Atalhos de demonstração que só preenchem o formulário"],
+      "acoes": ["Entrar", "Criar conta"],
+      "secoes": [
+        {"id": "login", "titulo": "Entrar", "ajuda": {
+          "o_que_e": "Acesso à sua conta. Cada pessoa entra com o próprio e-mail e a própria senha.",
+          "como_preencher": "Digite o e-mail do cadastro e a senha. Esqueceu a senha? Toque em \"Recuperar senha\" e siga o e-mail.",
+          "exemplo": "E-mail perita@pericias.example e senha demo2026."}},
+        {"id": "demo", "titulo": "Contas de demonstração", "ajuda": {
+          "o_que_e": "Atalhos desta página de homologação. Eles só preenchem o formulário. O produto final não tem estes atalhos.",
+          "como_preencher": "Toque num perfil. Depois toque em \"Entrar\".",
+          "exemplo": "Toque em \"Assistente\" para ver o que a pessoa convidada vê."}}
+      ]
+    },
+    {
+      "numero": 2, "nome": "Primeiros passos", "parte": 1, "endereco": "primeiros-passos",
+      "perfis": ["perito"],
+      "descricao": "Quatro passos na primeira entrada: dados profissionais, conectar tribunal, modelos e avisos.",
+      "funcionalidades": ["Dados profissionais com listas no lugar de campo aberto", "Telefone com país, DDD válido e número conferido", "CEP que preenche o endereço", "CPF e CNPJ com dígito conferido", "Conectar tribunal com teste de acesso e pedido de código", "Primeira leitura com barra de andamento", "Escolha dos modelos e dos canais de aviso"],
+      "acoes": ["Salvar e seguir", "Testar acesso", "Concluir"],
+      "secoes": [
+        {"id": "dados", "titulo": "Dados profissionais", "ajuda": {
+          "o_que_e": "Os dados que entram nos seus documentos: nome, registro no conselho, empresa, telefone e endereço.",
+          "como_preencher": "Escolha nas listas sempre que houver uma. Digite o CEP e confira o endereço que a plataforma preenche. O botão \"Salvar e seguir\" só grava dados corretos.",
+          "exemplo": "Telefone: Brasil, DDD 48, celular 99999-0000. CEP 88801-000."}},
+        {"id": "tribunal", "titulo": "Conectar tribunal", "ajuda": {
+          "o_que_e": "A conexão que permite à plataforma ler, todo dia, as suas intimações e os seus prazos no tribunal.",
+          "como_preencher": "Escolha o tribunal na lista. Digite o usuário e a senha do tribunal. Toque em \"Testar acesso\". Se o tribunal pedir o código de segurança, digite o código.",
+          "exemplo": "TJSC, sistema eproc. Na demonstração, qualquer código de 6 dígitos é aceito e o código 111111 é recusado."}},
+        {"id": "modelos", "titulo": "Modelos", "ajuda": {
+          "o_que_e": "Os modelos de documento que a plataforma usa para montar aceites, propostas e laudos.",
+          "como_preencher": "Marque os modelos que você usa. Você pode alterar cada modelo depois, na tela Modelos.",
+          "exemplo": "Aceite com designação de data e Aceite com proposta de honorários."}},
+        {"id": "avisos", "titulo": "Avisos", "ajuda": {
+          "o_que_e": "Como a plataforma avisa você de prazos, intimações e pedidos de código.",
+          "como_preencher": "Escolha os canais de cada tipo de aviso e o horário do resumo diário.",
+          "exemplo": "Prazo: notificação no celular e e-mail. Resumo diário às 7h."}}
+      ]
+    },
+    {
+      "numero": 3, "nome": "Hoje", "parte": 1, "endereco": "hoje",
+      "perfis": ["perito", "assistente"],
+      "descricao": "A próxima ação no topo, prazos de 7 dias, intimações que abrem sozinhas, documentos para aprovar, itens para revisar e tribunal sem leitura.",
+      "funcionalidades": ["Próxima ação com o botão pronto", "Cada número abre a lista que o compõe, com a ação de cada linha", "Tribunal sem leitura em vermelho, com a data da última leitura", "O assistente vê só as tarefas dele, sem valores"],
+      "acoes": ["Abrir o item", "Aprovar", "Digitar código"],
+      "secoes": [
+        {"id": "proxima", "titulo": "Próxima ação", "ajuda": {
+          "o_que_e": "A tarefa mais urgente do dia, escolhida pelo prazo mais curto.",
+          "como_preencher": "Toque no botão da tarefa. A plataforma abre o item com a ação pronta.",
+          "exemplo": "Aprovar a proposta de honorários da Perícia 037, que vence em 08/12."}},
+        {"id": "numeros", "titulo": "Resumo do dia", "ajuda": {
+          "o_que_e": "As contagens do dia. Cada número abre a lista que o compõe.",
+          "como_preencher": "Toque no número para ver os itens e agir em cada um.",
+          "exemplo": "\"4 prazos em 7 dias\" abre os 4 prazos, com o botão \"Abrir\" em cada linha."}},
+        {"id": "leitura", "titulo": "Leitura dos tribunais", "ajuda": {
+          "o_que_e": "A situação da leitura de cada tribunal conectado. Tribunal sem leitura aparece em vermelho, com a data da última leitura conferida.",
+          "como_preencher": "Se o tribunal pedir o código, toque em \"Digitar código\".",
+          "exemplo": "TRF4: sem leitura desde 04/12/2026 às 6h10."}}
+      ]
+    },
+    {
+      "numero": 4, "nome": "Perícias", "parte": 1, "endereco": "pericias",
+      "perfis": ["perito", "assistente"],
+      "descricao": "Quadro por etapa, com a soma de valor por coluna, ou lista. Busca e filtro.",
+      "funcionalidades": ["Quadro por etapa com soma de valor por coluna", "Lista com as mesmas perícias", "Busca por número, processo, parte ou comarca", "Filtro por etapa e por tribunal", "Contagem \"4 de 11\" só com filtro ativo", "Mudar etapa"],
+      "acoes": ["Abrir", "Mudar etapa"],
+      "secoes": [
+        {"id": "filtro", "titulo": "Busca e filtro", "ajuda": {
+          "o_que_e": "Mostra só as perícias que você procura.",
+          "como_preencher": "Digite parte do número, do processo, da parte ou da comarca. Escolha a etapa ou o tribunal na lista.",
+          "exemplo": "Digite \"Criciúma\" para ver as perícias dessa comarca."}},
+        {"id": "quadro", "titulo": "Quadro por etapa", "ajuda": {
+          "o_que_e": "Cada coluna é uma etapa da perícia. O valor no topo da coluna é a soma dos honorários das perícias da coluna.",
+          "como_preencher": "Toque na perícia para abrir. Toque em \"Mudar etapa\" para mover a perícia.",
+          "exemplo": "A coluna Nomeação mostra as perícias que ainda esperam o aceite."}}
+      ]
+    },
+    {
+      "numero": 5, "nome": "Perícia", "parte": 1, "endereco": "pericia",
+      "perfis": ["perito", "assistente"],
+      "descricao": "Resumo e próxima ação, linha do tempo, quesitos e evidências, documentos e dinheiro de uma perícia.",
+      "funcionalidades": ["Resumo com a fonte de cada dado lido do processo", "Linha do tempo das etapas", "Quesitos com a evidência de cada um", "Documentos da perícia", "Dinheiro: proposto, homologado, depositado e recebido (só o perito vê)"],
+      "acoes": ["Gerar documento", "Marcar vistoria", "Registrar"],
+      "secoes": [
+        {"id": "resumo", "titulo": "Resumo", "ajuda": {
+          "o_que_e": "Os dados da perícia lidos do processo, cada um com a página de origem.",
+          "como_preencher": "Confira os dados. Um dado errado volta para a fila \"Para revisar\".",
+          "exemplo": "Prazo do laudo: 30 dias após a vistoria (decisão de nomeação, página 3)."}},
+        {"id": "linha", "titulo": "Linha do tempo", "ajuda": {
+          "o_que_e": "As etapas da perícia, da nomeação ao encerramento.",
+          "como_preencher": "Nada a preencher. A linha anda com a leitura do tribunal.",
+          "exemplo": "Nomeação lida em 01/12/2026."}},
+        {"id": "quesitos", "titulo": "Quesitos e evidências", "ajuda": {
+          "o_que_e": "A lista única de quesitos do juízo e das partes, com a evidência que responde cada um.",
+          "como_preencher": "Ligue fotos, medições e documentos a cada quesito na vistoria.",
+          "exemplo": "Quesito 3 do autor: 2 fotos e 1 medição."}},
+        {"id": "documentos", "titulo": "Documentos", "ajuda": {
+          "o_que_e": "Os documentos da perícia e a situação de cada um: rascunho, aprovado ou protocolado.",
+          "como_preencher": "Toque no documento para abrir o editor.",
+          "exemplo": "Aceite com proposta de honorários, rascunho."}},
+        {"id": "dinheiro", "titulo": "Dinheiro", "ajuda": {
+          "o_que_e": "Os honorários da perícia: proposto, homologado, depositado e recebido.",
+          "como_preencher": "Registre o depósito quando ele aparecer no processo.",
+          "exemplo": "Proposto R$ 21.873,97."}}
+      ]
+    },
+    {
+      "numero": 6, "nome": "Documento", "parte": 1, "endereco": "documento",
+      "perfis": ["perito", "assistente"],
+      "descricao": "Editor por trechos, com cor por classe, pendências, conferências e o formato exigido pelo tribunal.",
+      "funcionalidades": ["Trechos com cor por classe: fixo, variável, calculado, redigido, julgamento", "Pendência [FALTA: ...] trava a aprovação", "Conferências antes de liberar", "Aprovar trecho e aprovar tudo (só o perito)", "Baixar só nos formatos que o tribunal aceita", "Edição de bloco fixo pede confirmação"],
+      "acoes": ["Aprovar trecho", "Aprovar tudo", "Baixar"],
+      "secoes": [
+        {"id": "trechos", "titulo": "Trechos", "ajuda": {
+          "o_que_e": "O documento dividido em trechos. A cor diz de onde vem cada trecho.",
+          "como_preencher": "Leia cada trecho. Complete as pendências. Toque em \"Aprovar trecho\".",
+          "exemplo": "Trecho calculado: total da proposta, R$ 21.873,97."}},
+        {"id": "conferencias", "titulo": "Conferências", "ajuda": {
+          "o_que_e": "As conferências que a plataforma faz antes de liberar o arquivo.",
+          "como_preencher": "Corrija o item que falhou. A conferência roda de novo sozinha.",
+          "exemplo": "Partes, processo e vara iguais à capa do processo."}},
+        {"id": "formato", "titulo": "Formato do tribunal", "ajuda": {
+          "o_que_e": "O formato de arquivo que o tribunal aceita. A plataforma só oferece esse formato.",
+          "como_preencher": "Toque em \"Baixar\" depois de aprovar tudo.",
+          "exemplo": "TJSC: PDF pesquisável (exemplo, a conferir na fonte)."}}
+      ]
+    },
+    {
+      "numero": 7, "nome": "Agenda", "parte": 2, "endereco": "agenda",
+      "perfis": ["perito", "assistente"],
+      "descricao": "Vistorias e prazos no calendário.",
+      "funcionalidades": ["Calendário com vistorias e prazos", "Sugestão de data pela agenda e pelo prazo de quesitos", "Conferência de feriado da comarca", "Aviso em D-7, D-2 e D-1 com roteiro"],
+      "acoes": ["Marcar", "Remarcar"], "secoes": []
+    },
+    {
+      "numero": 8, "nome": "Vistoria", "parte": 2, "endereco": "vistoria",
+      "perfis": ["perito", "assistente"],
+      "descricao": "Formulário do tipo de perícia, fotos e ata. No aplicativo, funciona sem internet.",
+      "funcionalidades": ["Formulário do tipo de perícia", "Fotos com legenda ligadas aos quesitos", "Ata de presença já preenchida", "Aviso de quesito sem evidência antes de sair do local", "Uso sem internet no aplicativo"],
+      "acoes": ["Fotografar", "Concluir vistoria"], "secoes": []
+    },
+    {
+      "numero": 9, "nome": "Dinheiro", "parte": 2, "endereco": "dinheiro",
+      "perfis": ["perito", "financeiro"],
+      "descricao": "A receber, depositado e não liberado, recebido e lucro. Livro de lançamentos e fechamento do mês.",
+      "funcionalidades": ["A receber por idade", "Depositado e não liberado", "Recebido no mês e no ano", "Livro de lançamentos: correção é estorno", "Impostos e repasses", "Fechamento do mês"],
+      "acoes": ["Pedir alvará", "Lançar", "Fechar mês"], "secoes": []
+    },
+    {
+      "numero": 10, "nome": "Modelos", "parte": 2, "endereco": "modelos",
+      "perfis": ["perito"],
+      "descricao": "Biblioteca de modelos e estilo do perito.",
+      "funcionalidades": ["Modelos por tipo de documento e tipo de perícia", "Variação do perito sobre o modelo", "Volta ao padrão", "Alteração vale para os próximos documentos"],
+      "acoes": ["Usar", "Alterar", "Duplicar", "Voltar ao padrão"], "secoes": []
+    },
+    {
+      "numero": 11, "nome": "Tribunais", "parte": 1, "endereco": "tribunais",
+      "perfis": ["perito"],
+      "descricao": "Conexões com os tribunais, última leitura conferida e histórico de uso da senha.",
+      "funcionalidades": ["Situação de cada conexão", "Última leitura conferida", "Testar acesso", "Trocar senha", "Histórico de uso da senha", "Conectar outro tribunal"],
+      "acoes": ["Conectar", "Testar acesso", "Trocar senha"],
+      "secoes": [
+        {"id": "conexoes", "titulo": "Conexões", "ajuda": {
+          "o_que_e": "Os tribunais em que a plataforma lê as suas intimações e os seus prazos.",
+          "como_preencher": "Toque em \"Testar acesso\" para conferir a conexão. Toque em \"Trocar senha\" quando você trocar a senha no tribunal.",
+          "exemplo": "TJSC: lida e conferida em 06/12/2026 às 6h04."}},
+        {"id": "historico", "titulo": "Uso da senha", "ajuda": {
+          "o_que_e": "Cada vez que o robô de leitura usou a sua senha, com a data e o resultado. A senha nunca aparece.",
+          "como_preencher": "Nada a preencher. Confira se há uso que você não reconhece.",
+          "exemplo": "06/12/2026 6h02, leitura diária, acesso aceito."}}
+      ]
+    },
+    {
+      "numero": 12, "nome": "Avisos", "parte": 2, "endereco": "avisos",
+      "perfis": ["perito", "assistente", "financeiro"],
+      "descricao": "Caixa de avisos e preferências por tipo de aviso.",
+      "funcionalidades": ["Caixa de avisos com o item ligado", "Canais por tipo de aviso", "Horário do resumo diário", "Aviso não lido segue por e-mail"],
+      "acoes": ["Abrir item", "Escolher canais"], "secoes": []
+    },
+    {
+      "numero": 13, "nome": "Minha conta", "parte": 2, "endereco": "minha-conta",
+      "perfis": ["perito", "assistente", "financeiro"],
+      "descricao": "Dados profissionais, empresa, equipe, assinatura, segurança e privacidade.",
+      "funcionalidades": ["Dados profissionais e empresa", "Equipe e convites", "Assinatura e plano", "Segurança e privacidade"],
+      "acoes": ["Convidar", "Alterar plano"], "secoes": []
+    },
+    {
+      "numero": 14, "nome": "Painel da plataforma", "parte": 2, "endereco": "painel",
+      "perfis": ["admin"],
+      "descricao": "Contas ativas, conexões sem leitura, falhas de leitor e avisos não entregues.",
+      "funcionalidades": ["Contas ativas", "Conexões sem leitura, de todas as contas", "Falhas de leitor por sistema", "Avisos não entregues"],
+      "acoes": ["Abrir conta", "Abrir conexão"], "secoes": []
+    },
+    {
+      "numero": 15, "nome": "Contas e assinaturas", "parte": 2, "endereco": "contas",
+      "perfis": ["admin"],
+      "descricao": "Lista de contas, plano, situação e convite de conta nova.",
+      "funcionalidades": ["Lista de contas", "Plano e situação do pagamento", "Convite de conta nova"],
+      "acoes": ["Convidar conta"], "secoes": []
+    },
+    {
+      "numero": 16, "nome": "Tribunais e leitores", "parte": 2, "endereco": "leitores",
+      "perfis": ["admin"],
+      "descricao": "Saúde de cada leitor por sistema e requisitos de arquivo com fonte e data.",
+      "funcionalidades": ["Saúde do leitor por sistema", "Requisitos de arquivo por tribunal, com fonte e data", "Aviso quando a fonte do requisito muda"],
+      "acoes": ["Conferir fonte"], "secoes": []
+    },
+    {
+      "numero": 17, "nome": "Modelos padrão e parâmetros", "parte": 2, "endereco": "parametros",
+      "perfis": ["admin"],
+      "descricao": "Modelos da plataforma; hora técnica, tabelas e índices com vigência.",
+      "funcionalidades": ["Modelos padrão da plataforma", "Hora técnica com fonte e vigência", "Tabelas da justiça gratuita", "Índices e alíquotas"],
+      "acoes": ["Publicar versão"], "secoes": []
+    },
+    {
+      "numero": 18, "nome": "Trilha", "parte": 2, "endereco": "trilha",
+      "perfis": ["admin"],
+      "descricao": "Auditoria e registro de uso de senha, sem conteúdo.",
+      "funcionalidades": ["Auditoria só de inclusão", "Registro de uso de senha, sem a senha", "Busca por conta e por data"],
+      "acoes": ["Buscar"], "secoes": []
+    }
+  ]
+}

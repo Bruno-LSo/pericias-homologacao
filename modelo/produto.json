@@ -1,0 +1,41 @@
+{
+  "nome": "Plataforma de Perícias",
+  "assinatura": "HoldUp",
+  "versao": "0.1",
+  "data": "06/12/2026",
+  "hoje": "2026-12-06",
+  "aviso_ficticio": "Todos os nomes, processos, datas e valores desta página são fictícios.",
+  "perfis": [
+    {"id": "perito", "nome": "Perito", "quem": "Dono da conta", "tela_inicial": 3,
+     "ve": "Tudo da conta", "nao_ve": "Outras contas",
+     "barra": [3, 4, 7, 12], "email_demo": "perita@pericias.example"},
+    {"id": "assistente", "nome": "Assistente", "quem": "Convidado pelo perito", "tela_inicial": 3,
+     "ve": "Perícias, agenda, documentos em rascunho", "nao_ve": "Dinheiro, senha de tribunal, dado bancário",
+     "barra": [3, 4, 7, 12], "email_demo": "assistente@pericias.example"},
+    {"id": "financeiro", "nome": "Financeiro", "quem": "Contador ou responsável", "tela_inicial": 9,
+     "ve": "Honorários, lançamentos, fechamento", "nao_ve": "Laudo, evidência, dado sensível do processo",
+     "barra": [9, 12, 13], "email_demo": "financeiro@pericias.example"},
+    {"id": "admin", "nome": "Administrador da plataforma", "quem": "HoldUp", "tela_inicial": 14,
+     "ve": "Contas, assinaturas, saúde das conexões, modelos padrão, parâmetros",
+     "nao_ve": "Conteúdo de processo, documento e senha de qualquer conta",
+     "barra": [14, 15, 16, 18], "email_demo": "admin@pericias.example"}
+  ],
+  "senha_demo": "demo2026",
+  "estados": [
+    {"id": "no_prazo", "nome": "No prazo"},
+    {"id": "vence_breve", "nome": "Vence em breve"},
+    {"id": "vencido", "nome": "Vencido"},
+    {"id": "sem_leitura", "nome": "Sem leitura"},
+    {"id": "concluido", "nome": "Concluído"}
+  ],
+  "plataformas": [
+    {"id": "web", "nome": "Web", "largura": 1366, "altura": 768},
+    {"id": "ios", "nome": "iOS", "largura": 390, "altura": 844},
+    {"id": "android", "nome": "Android", "largura": 412, "altura": 915}
+  ],
+  "visoes": [
+    {"id": "ambos", "nome": "Tela e fluxo"},
+    {"id": "tela", "nome": "Só a tela"},
+    {"id": "fluxo", "nome": "Só o fluxo"}
+  ]
+}

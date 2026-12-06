@@ -1,0 +1,80 @@
+# testes/test_modelo.py
+# Coerência do modelo único: telas, passos, ligações e tabelas.
+import json
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ))
+import montar  # noqa: E402
+
+M = montar.carregar()
+TELAS = {t['numero']: t for t in M['telas']}
+TABELAS = {t['nome'] for t in M['banco']['tabelas']}
+PASSOS = {p['id']: p for p in M['fluxo']['passos']}
+PERFIS = {p['id'] for p in M['produto']['perfis']}
+
+
+def test_montar_valida_sem_erro():
+    assert montar.validar(M) == []
+
+
+def test_toda_tela_citada_por_passo_existe():
+    citadas = {p['tela'] for p in PASSOS.values() if p['tela'] is not None}
+    assert citadas <= set(TELAS), citadas - set(TELAS)
+
+
+def test_todo_passo_tem_tela_ou_explicacao_completa():
+    for p in PASSOS.values():
+        if p['tela'] is None:
+            exp = p.get('explicacao') or {}
+            faltam = [k for k in montar.CAMPOS_EXPLICACAO if not str(exp.get(k, '')).strip()]
+            assert not faltam, f"{p['id']} sem {faltam}"
+
+
+def test_toda_tabela_citada_por_passo_existe():
+    for p in PASSOS.values():
+        for t in p['le'] + p['grava']:
+            assert t in TABELAS, f"{p['id']} cita {t}"
+
+
+def test_toda_tela_tem_ao_menos_um_perfil_valido():
+    for t in TELAS.values():
+        assert t['perfis'], t['numero']
+        assert set(t['perfis']) <= PERFIS
+
+
+def test_nenhuma_ligacao_aponta_para_passo_inexistente():
+    for a, b in M['fluxo']['ligacoes']:
+        assert a in PASSOS and b in PASSOS, (a, b)
+
+
+def test_fluxo_cobre_e0_a_e13_e_os_passos_pedidos():
+    nomes = ' | '.join(p['nome'] for p in PASSOS.values())
+    for k in range(14):
+        assert f'E{k} ' in nomes, f'E{k} falta'
+    for termo in ['Conectar tribunal', 'Pedido de código', 'Leitura diária', 'DJEN', 'Fila de avisos', 'formato do tribunal']:
+        assert termo in nomes, termo
+
+
+def test_telas_da_parte_1_e_da_parte_2():
+    assert sorted(n for n, t in TELAS.items() if t['parte'] == 1) == [1, 2, 3, 4, 5, 6, 11]
+    assert sorted(n for n, t in TELAS.items() if t['parte'] == 2) == [7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18]
+
+
+def test_requisitos_marcados_como_exemplo():
+    for r in M['ecossistema']['requisitos_arquivo']:
+        assert r['conferido'] == 'exemplo, a conferir na fonte'
+
+
+def test_nome_do_produto_num_lugar_so():
+    nome = M['produto']['nome']
+    outros = [n for n in ['telas', 'fluxo', 'banco', 'ecossistema', 'dados'] if nome in json.dumps(M[n], ensure_ascii=False)]
+    assert outros == []
+
+
+def test_contagens(capsys):
+    fl = M['fluxo']
+    with capsys.disabled():
+        print(f"\ntelas {len(TELAS)}, passos {len(PASSOS)}, ligações {len(fl['ligacoes'])}, tabelas {len(TABELAS)}")
+    assert (len(TELAS), len(PASSOS), len(fl['ligacoes']), len(TABELAS)) == (18, 50, 54, 76)

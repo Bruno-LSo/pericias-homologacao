@@ -1,0 +1,272 @@
+{
+  "referencia": {
+    "paises": [
+      {"id": "BR", "nome": "Brasil", "codigo": "+55"},
+      {"id": "AR", "nome": "Argentina", "codigo": "+54"},
+      {"id": "US", "nome": "Estados Unidos", "codigo": "+1"},
+      {"id": "PY", "nome": "Paraguai", "codigo": "+595"},
+      {"id": "PT", "nome": "Portugal", "codigo": "+351"},
+      {"id": "UY", "nome": "Uruguai", "codigo": "+598"}
+    ],
+    "ufs": [
+      ["AC", "Acre"], ["AL", "Alagoas"], ["AP", "Amapá"], ["AM", "Amazonas"], ["BA", "Bahia"], ["CE", "Ceará"],
+      ["DF", "Distrito Federal"], ["ES", "Espírito Santo"], ["GO", "Goiás"], ["MA", "Maranhão"], ["MT", "Mato Grosso"],
+      ["MS", "Mato Grosso do Sul"], ["MG", "Minas Gerais"], ["PA", "Pará"], ["PB", "Paraíba"], ["PR", "Paraná"],
+      ["PE", "Pernambuco"], ["PI", "Piauí"], ["RJ", "Rio de Janeiro"], ["RN", "Rio Grande do Norte"],
+      ["RS", "Rio Grande do Sul"], ["RO", "Rondônia"], ["RR", "Roraima"], ["SC", "Santa Catarina"], ["SP", "São Paulo"],
+      ["SE", "Sergipe"], ["TO", "Tocantins"]
+    ],
+    "ddd": [
+      {"ddd": "11", "uf": "SP"}, {"ddd": "12", "uf": "SP"}, {"ddd": "13", "uf": "SP"}, {"ddd": "14", "uf": "SP"}, {"ddd": "15", "uf": "SP"},
+      {"ddd": "16", "uf": "SP"}, {"ddd": "17", "uf": "SP"}, {"ddd": "18", "uf": "SP"}, {"ddd": "19", "uf": "SP"},
+      {"ddd": "21", "uf": "RJ"}, {"ddd": "22", "uf": "RJ"}, {"ddd": "24", "uf": "RJ"}, {"ddd": "27", "uf": "ES"}, {"ddd": "28", "uf": "ES"},
+      {"ddd": "31", "uf": "MG"}, {"ddd": "32", "uf": "MG"}, {"ddd": "33", "uf": "MG"}, {"ddd": "34", "uf": "MG"}, {"ddd": "35", "uf": "MG"},
+      {"ddd": "37", "uf": "MG"}, {"ddd": "38", "uf": "MG"},
+      {"ddd": "41", "uf": "PR"}, {"ddd": "42", "uf": "PR"}, {"ddd": "43", "uf": "PR"}, {"ddd": "44", "uf": "PR"}, {"ddd": "45", "uf": "PR"},
+      {"ddd": "46", "uf": "PR"}, {"ddd": "47", "uf": "SC"}, {"ddd": "48", "uf": "SC"}, {"ddd": "49", "uf": "SC"},
+      {"ddd": "51", "uf": "RS"}, {"ddd": "53", "uf": "RS"}, {"ddd": "54", "uf": "RS"}, {"ddd": "55", "uf": "RS"},
+      {"ddd": "61", "uf": "DF"}, {"ddd": "62", "uf": "GO"}, {"ddd": "63", "uf": "TO"}, {"ddd": "64", "uf": "GO"}, {"ddd": "65", "uf": "MT"},
+      {"ddd": "66", "uf": "MT"}, {"ddd": "67", "uf": "MS"}, {"ddd": "68", "uf": "AC"}, {"ddd": "69", "uf": "RO"},
+      {"ddd": "71", "uf": "BA"}, {"ddd": "73", "uf": "BA"}, {"ddd": "74", "uf": "BA"}, {"ddd": "75", "uf": "BA"}, {"ddd": "77", "uf": "BA"},
+      {"ddd": "79", "uf": "SE"},
+      {"ddd": "81", "uf": "PE"}, {"ddd": "82", "uf": "AL"}, {"ddd": "83", "uf": "PB"}, {"ddd": "84", "uf": "RN"}, {"ddd": "85", "uf": "CE"},
+      {"ddd": "86", "uf": "PI"}, {"ddd": "87", "uf": "PE"}, {"ddd": "88", "uf": "CE"}, {"ddd": "89", "uf": "PI"},
+      {"ddd": "91", "uf": "PA"}, {"ddd": "92", "uf": "AM"}, {"ddd": "93", "uf": "PA"}, {"ddd": "94", "uf": "PA"}, {"ddd": "95", "uf": "RR"},
+      {"ddd": "96", "uf": "AP"}, {"ddd": "97", "uf": "AM"}, {"ddd": "98", "uf": "MA"}, {"ddd": "99", "uf": "MA"}
+    ],
+    "redes": [
+      {"id": "instagram", "nome": "Instagram", "prefixo": "instagram.com/", "formato": "^[A-Za-z0-9._]{1,30}$", "exemplo": "anabeatriz.pericias",
+       "mensagem": "O identificador do Instagram aceita letras, números, ponto e sublinhado, com até 30 caracteres."},
+      {"id": "linkedin", "nome": "LinkedIn", "prefixo": "linkedin.com/in/", "formato": "^[A-Za-z0-9-]{3,100}$", "exemplo": "ana-beatriz-moreira",
+       "mensagem": "O identificador do LinkedIn aceita letras, números e hífen, com 3 a 100 caracteres."},
+      {"id": "facebook", "nome": "Facebook", "prefixo": "facebook.com/", "formato": "^[A-Za-z0-9.]{5,50}$", "exemplo": "moreira.engenharia",
+       "mensagem": "O identificador do Facebook aceita letras, números e ponto, com 5 a 50 caracteres."},
+      {"id": "x", "nome": "X", "prefixo": "x.com/", "formato": "^[A-Za-z0-9_]{1,15}$", "exemplo": "anabmoreira",
+       "mensagem": "O identificador do X aceita letras, números e sublinhado, com até 15 caracteres."},
+      {"id": "youtube", "nome": "YouTube", "prefixo": "youtube.com/@", "formato": "^[A-Za-z0-9._-]{3,30}$", "exemplo": "moreiraengenharia",
+       "mensagem": "O identificador do YouTube aceita letras, números, ponto, hífen e sublinhado, com 3 a 30 caracteres."}
+    ],
+    "conselhos": [
+      {"id": "CREA", "nome": "CREA, Conselho Regional de Engenharia e Agronomia"},
+      {"id": "CAU", "nome": "CAU, Conselho de Arquitetura e Urbanismo"},
+      {"id": "CRM", "nome": "CRM, Conselho Regional de Medicina"},
+      {"id": "CRC", "nome": "CRC, Conselho Regional de Contabilidade"},
+      {"id": "CRP", "nome": "CRP, Conselho Regional de Psicologia"},
+      {"id": "CRESS", "nome": "CRESS, Conselho Regional de Serviço Social"},
+      {"id": "CRO", "nome": "CRO, Conselho Regional de Odontologia"}
+    ],
+    "tribunais": [
+      {"sigla": "TJSC", "nome": "Tribunal de Justiça de Santa Catarina", "sistema": "eproc", "leitor": "ativo", "segundo_fator": "aplicativo autenticador"},
+      {"sigla": "TRF4", "nome": "Tribunal Regional Federal da 4ª Região", "sistema": "eproc", "leitor": "ativo", "segundo_fator": "aplicativo autenticador"},
+      {"sigla": "TJRS", "nome": "Tribunal de Justiça do Rio Grande do Sul", "sistema": "eproc", "leitor": "ativo", "segundo_fator": "aplicativo autenticador"},
+      {"sigla": "TJPR", "nome": "Tribunal de Justiça do Paraná", "sistema": "Projudi", "leitor": "implantacao", "segundo_fator": "a medir"},
+      {"sigla": "TJSP", "nome": "Tribunal de Justiça de São Paulo", "sistema": "e-SAJ", "leitor": "implantacao", "segundo_fator": "a medir"},
+      {"sigla": "TJMG", "nome": "Tribunal de Justiça de Minas Gerais", "sistema": "PJe", "leitor": "implantacao", "segundo_fator": "código por e-mail"},
+      {"sigla": "TRF3", "nome": "Tribunal Regional Federal da 3ª Região", "sistema": "PJe", "leitor": "implantacao", "segundo_fator": "código por e-mail"},
+      {"sigla": "TRT12", "nome": "Tribunal Regional do Trabalho da 12ª Região", "sistema": "PJe-JT", "leitor": "implantacao", "segundo_fator": "código por e-mail"},
+      {"sigla": "TRT4", "nome": "Tribunal Regional do Trabalho da 4ª Região", "sistema": "PJe-JT", "leitor": "implantacao", "segundo_fator": "código por e-mail"}
+    ]
+  },
+
+  "perita": {"nome": "Ana Beatriz Moreira", "nome_maiusculas": "ANA BEATRIZ MOREIRA", "registro": "CREA-SC 999999-9", "empresa": "Moreira Engenharia e Avaliações Ltda."},
+
+  "etapas": [
+    {"id": "nomeacao", "nome": "Nomeação"},
+    {"id": "honorarios", "nome": "Análise de honorários"},
+    {"id": "impugnacao", "nome": "Impugnação de honorários"},
+    {"id": "deposito", "nome": "Aguardando depósito"},
+    {"id": "agendar", "nome": "Agendar perícia"},
+    {"id": "marcada", "nome": "Perícia marcada"},
+    {"id": "laudo", "nome": "Elaboração do laudo"},
+    {"id": "entregue", "nome": "Laudo entregue"},
+    {"id": "complementar", "nome": "Laudo complementar"},
+    {"id": "receber", "nome": "A receber"},
+    {"id": "concluida", "nome": "Concluída"}
+  ],
+
+  "pericias": [
+    {"id": "037", "tipo": "Servidão administrativa", "comarca": "Criciúma", "tribunal": "TJSC", "processo": "5000123-45.2026.8.24.0020",
+     "vara": "2ª Vara da Fazenda Pública", "autor": "Transmissora Vale Verde S.A.", "reu": "Antônio Pereira Lima e outra",
+     "etapa": "honorarios", "valor": 2187397, "valor_rotulo": "proposto", "nota": "Proposta para aprovar até 08/12"},
+    {"id": "038", "tipo": "Vícios construtivos", "comarca": "Içara", "tribunal": "TJSC", "processo": "5000456-12.2026.8.24.0028",
+     "vara": "1ª Vara Cível", "autor": "Condomínio Residencial Morada do Vale", "reu": "Construtora Modelo Ltda.",
+     "etapa": "nomeacao", "valor": 120000, "valor_rotulo": "tabela da justiça gratuita", "nota": "Aceite até 12/12"},
+    {"id": "039", "tipo": "Avaliação de imóvel urbano", "comarca": "Tubarão", "tribunal": "TJSC", "processo": "5000789-30.2026.8.24.0075",
+     "vara": "3ª Vara Cível", "autor": "Espólio de Jorge Exemplo", "reu": "Carla Exemplo Ramos",
+     "etapa": "nomeacao", "valor": 0, "valor_rotulo": "a propor", "nota": "Impedimento a conferir"},
+    {"id": "031", "tipo": "Avaliação de imóvel rural", "comarca": "Araranguá", "tribunal": "TRF4", "processo": "5001122-08.2026.4.04.7204",
+     "vara": "1ª Vara Federal", "autor": "Autarquia Federal Exemplo", "reu": "Sebastião Exemplo Neto",
+     "etapa": "impugnacao", "valor": 1640000, "valor_rotulo": "proposto", "nota": "Impugnação com 4 argumentos"},
+    {"id": "033", "tipo": "Desapropriação indireta", "comarca": "Criciúma", "tribunal": "TJSC", "processo": "5003344-71.2025.8.24.0020",
+     "vara": "2ª Vara da Fazenda Pública", "autor": "Helena Exemplo Costa", "reu": "Município Exemplo",
+     "etapa": "deposito", "valor": 1920000, "valor_rotulo": "homologado", "nota": "Homologado em 27/11"},
+    {"id": "027", "tipo": "Inspeção predial", "comarca": "Içara", "tribunal": "TJSC", "processo": "5002211-19.2026.8.24.0028",
+     "vara": "2ª Vara Cível", "autor": "Condomínio Edifício Exemplo", "reu": "Incorporadora Modelo Ltda.",
+     "etapa": "marcada", "valor": 860000, "valor_rotulo": "homologado", "nota": "Vistoria em 10/12, às 9h"},
+    {"id": "024", "tipo": "Avaliação de imóvel urbano", "comarca": "Criciúma", "tribunal": "TJSC", "processo": "5005566-42.2025.8.24.0020",
+     "vara": "4ª Vara Cível", "autor": "Banco Exemplo S.A.", "reu": "Roberto Exemplo Dias",
+     "etapa": "laudo", "valor": 1150000, "valor_rotulo": "homologado", "nota": "Laudo até 09/12"},
+    {"id": "022", "tipo": "Servidão de passagem", "comarca": "Tubarão", "tribunal": "TJSC", "processo": "5006677-25.2025.8.24.0075",
+     "vara": "1ª Vara Cível", "autor": "Paulo Exemplo Moura", "reu": "Agropecuária Modelo Ltda.",
+     "etapa": "laudo", "valor": 940000, "valor_rotulo": "homologado", "nota": "Laudo até 18/12"},
+    {"id": "019", "tipo": "Avaliação de imóvel urbano", "comarca": "Araranguá", "tribunal": "TJSC", "processo": "5007788-63.2025.8.24.0004",
+     "vara": "2ª Vara Cível", "autor": "Lúcia Exemplo Prado", "reu": "Imobiliária Modelo Ltda.",
+     "etapa": "complementar", "valor": 780000, "valor_rotulo": "homologado", "nota": "Esclarecimentos até 11/12"},
+    {"id": "015", "tipo": "Insalubridade", "comarca": "Criciúma", "tribunal": "TRT12", "processo": "0000987-14.2025.5.12.0003",
+     "vara": "3ª Vara do Trabalho", "autor": "Marcos Exemplo Silva", "reu": "Cerâmica Modelo Ltda.",
+     "etapa": "entregue", "valor": 350000, "valor_rotulo": "arbitrado", "nota": "Pagamento após o trânsito em julgado"},
+    {"id": "012", "tipo": "Avaliação em execução", "comarca": "Içara", "tribunal": "TJSC", "processo": "5008899-80.2024.8.24.0028",
+     "vara": "1ª Vara Cível", "autor": "Cooperativa Exemplo", "reu": "Transportes Modelo Ltda.",
+     "etapa": "receber", "valor": 620000, "valor_rotulo": "a receber", "nota": "Saldo liberado em 02/12"}
+  ],
+
+  "prazos": [
+    {"pericia": "031", "o_que": "Manifestação sobre a impugnação", "fim": "2026-12-05", "acao": "Abrir"},
+    {"pericia": "037", "o_que": "Proposta de honorários", "fim": "2026-12-08", "acao": "Aprovar"},
+    {"pericia": "024", "o_que": "Laudo", "fim": "2026-12-09", "acao": "Abrir"},
+    {"pericia": "019", "o_que": "Esclarecimentos", "fim": "2026-12-11", "acao": "Abrir"},
+    {"pericia": "038", "o_que": "Aceite da nomeação", "fim": "2026-12-12", "acao": "Aprovar"}
+  ],
+  "intimacoes": [
+    {"pericia": "031", "tribunal": "TRF4", "enviada": "2026-11-28", "abre": "2026-12-08"},
+    {"pericia": "039", "tribunal": "TJSC", "enviada": "2026-11-30", "abre": "2026-12-10"}
+  ],
+  "documentos_aprovar": [
+    {"pericia": "037", "doc": "proposta", "nome": "Aceite com proposta de honorários"},
+    {"pericia": "038", "doc": "aceite", "nome": "Aceite com designação de data"}
+  ],
+  "revisar": [
+    {"pericia": "033", "motivo": "Valor homologado diferente dos valores propostos", "sugestao": "Conferir a decisão do evento 61"},
+    {"pericia": "039", "motivo": "Possível impedimento: o réu está na lista de vínculos", "sugestao": "Conferir o vínculo antes do aceite"}
+  ],
+  "tarefas_assistente": [
+    {"pericia": "024", "o_que": "Separar as fotos da vistoria por quesito", "fim": "2026-12-08"},
+    {"pericia": "027", "o_que": "Preparar o roteiro da vistoria", "fim": "2026-12-09"}
+  ],
+
+  "conexoes": [
+    {"tribunal": "TJSC", "sistema": "eproc", "situacao": "conferida", "ultima": "06/12/2026 às 6h04", "processos": 9},
+    {"tribunal": "TRF4", "sistema": "eproc", "situacao": "sem_leitura", "ultima": "04/12/2026 às 6h10", "processos": 1,
+     "motivo": "O tribunal pediu o código de segurança e o código ainda não foi digitado."},
+    {"tribunal": "TRT12", "sistema": "PJe-JT", "situacao": "implantacao", "ultima": "06/12/2026 às 6h30", "processos": 1,
+     "motivo": "O leitor do PJe-JT está em implantação. O DJEN é conferido todo dia."}
+  ],
+  "historico_senha": {
+    "TJSC": [
+      ["06/12/2026 6h02", "Leitura diária", "Acesso aceito"],
+      ["05/12/2026 6h01", "Leitura diária", "Acesso aceito"],
+      ["04/12/2026 6h03", "Leitura diária", "Código pedido e aceito"],
+      ["03/12/2026 6h02", "Leitura diária", "Acesso aceito"],
+      ["02/12/2026 14h20", "Testar acesso", "Acesso aceito"]
+    ],
+    "TRF4": [
+      ["04/12/2026 6h08", "Leitura diária", "Sessão vencida; código pedido"],
+      ["04/12/2026 6h38", "Lembrete do código", "Sem resposta"],
+      ["04/12/2026 8h08", "Lembrete do código", "Sem resposta"],
+      ["03/12/2026 6h05", "Leitura diária", "Acesso aceito"]
+    ],
+    "TRT12": [
+      ["01/12/2026 10h15", "Testar acesso", "Acesso aceito; leitura em implantação"]
+    ]
+  },
+
+  "pericia_detalhe": {
+    "037": {
+      "proxima": "Aprovar a proposta de honorários. O prazo vence em 08/12/2026.",
+      "resumo": [
+        ["Tribunal e vara", "TJSC, 2ª Vara da Fazenda Pública, Criciúma", "capa do processo"],
+        ["Classe e assunto", "Procedimento Comum Cível; Servidão Administrativa", "capa do processo"],
+        ["Objeto", "Sítio Boa Vista, Linha Rio Comprido, Nova Veneza/SC", "decisão de nomeação, página 2"],
+        ["Regime de honorários", "Proposta pelo perito", "decisão de nomeação, página 2"],
+        ["Prazo para manifestar", "5 dias, até 08/12/2026", "intimação do evento 41"],
+        ["Prazo do laudo", "30 dias após a vistoria", "decisão de nomeação, página 3"],
+        ["Quesitos", "9 (juízo 3, autor 4, réu 2)", "petições dos eventos 30 e 34"],
+        ["Impedimento", "Nenhum vínculo com as partes", "lista de vínculos do cadastro"],
+        ["Deslocamento", "120 km, ida e volta", "endereço do objeto"]
+      ],
+      "linha": [
+        {"data": "01/12/2026", "nome": "Nomeação lida", "detalhe": "Evento 38", "feito": true},
+        {"data": "03/12/2026", "nome": "Intimação aberta", "detalhe": "Evento 41", "feito": true},
+        {"data": "03/12/2026", "nome": "Proposta calculada", "detalhe": "38 horas, R$ 21.873,97", "feito": true},
+        {"data": "até 08/12/2026", "nome": "Proposta aprovada e protocolada", "detalhe": "Etapa atual", "atual": true},
+        {"data": "", "nome": "Honorários homologados", "detalhe": ""},
+        {"data": "", "nome": "Depósito conferido", "detalhe": ""},
+        {"data": "", "nome": "Vistoria", "detalhe": ""},
+        {"data": "", "nome": "Laudo", "detalhe": ""},
+        {"data": "", "nome": "Saldo recebido", "detalhe": ""},
+        {"data": "", "nome": "Encerramento", "detalhe": ""}
+      ],
+      "quesitos": [
+        {"quem": "Juízo", "n": 1, "texto": "Qual a área do imóvel atingida pela faixa de servidão?", "evidencias": 0},
+        {"quem": "Juízo", "n": 2, "texto": "Qual o valor de mercado da terra nua na região?", "evidencias": 0},
+        {"quem": "Juízo", "n": 3, "texto": "Qual o valor da indenização pela servidão?", "evidencias": 0},
+        {"quem": "Autor", "n": 1, "texto": "A faixa impede o uso agrícola do remanescente?", "evidencias": 0},
+        {"quem": "Autor", "n": 2, "texto": "Existem benfeitorias na faixa?", "evidencias": 0},
+        {"quem": "Autor", "n": 3, "texto": "O acesso ao imóvel foi alterado?", "evidencias": 0},
+        {"quem": "Autor", "n": 4, "texto": "Qual o coeficiente de servidão aplicado?", "evidencias": 0},
+        {"quem": "Réu", "n": 1, "texto": "A torre prejudica a exploração do imóvel?", "evidencias": 0},
+        {"quem": "Réu", "n": 2, "texto": "Houve desvalorização do remanescente?", "evidencias": 0}
+      ],
+      "documentos": [
+        {"doc": "proposta", "nome": "Aceite com proposta de honorários", "situacao": "Rascunho"}
+      ],
+      "dinheiro": [
+        ["Proposto", 2187397],
+        ["Homologado", null],
+        ["Depositado", null],
+        ["Recebido", null]
+      ]
+    }
+  },
+
+  "calculo_037": {
+    "hora_tecnica": 56000,
+    "atividades": [
+      ["Análise dos autos e estudo do caso", 10],
+      ["Pesquisa de mercado e diligências", 8],
+      ["Vistoria, inclusive deslocamento", 6],
+      ["Elaboração do laudo e respostas aos quesitos", 14]
+    ],
+    "km": 120, "fator_km": "0,5", "gasolina": 629,
+    "deslocamento": 37740, "desgaste_pct": "1%", "desgaste": 21657,
+    "horas_total": 38, "valor_horas": 2128000, "total": 2187397
+  },
+
+  "documentos": {
+    "proposta": {
+      "nome": "Aceite com proposta de honorários", "modelo": "Modelo 02", "pericia": "037", "tribunal": "TJSC",
+      "trechos": [
+        {"classe": "fixo", "rotulo": "Endereçamento", "texto": "EXMO SENHOR JUIZ DE DIREITO DA {{v|SEGUNDA VARA DA FAZENDA PÚBLICA}} DA COMARCA DE {{v|CRICIÚMA}}/SC"},
+        {"classe": "variavel", "rotulo": "Capa do processo", "texto": "AUTOS: {{v|5000123-45.2026.8.24.0020}}\nAÇÃO: {{v|Procedimento Comum Cível}}\nAUTOR: {{v|TRANSMISSORA VALE VERDE S.A.}}\nRÉU: {{v|ANTÔNIO PEREIRA LIMA E OUTRA}}\nASSUNTO: {{v|Servidão Administrativa}}"},
+        {"classe": "fixo", "rotulo": "Qualificação e abertura", "texto": "Ana Beatriz Moreira, brasileira, engenheira civil, portadora do CREA/SC sob n.º 999999-9, Perita Judicial nos autos da ação em epígrafe, vem mui respeitosamente à presença de Vossa Excelência, para dizer que aceita o honroso cargo de perita, na qual apresenta a proposta de honorários pela prestação dos serviços, assim mensurados:"},
+        {"classe": "fixo", "rotulo": "Norma de honorários", "texto": "HORA TÉCNICA ENGENHEIRO IBAPE (Instituto Brasileiro de Perícias e Avaliações), Norma Geral IBAPE-SC: {{c|R$ 560,00}}\nArt. 4. O valor mínimo da \"Hora Técnica\" será de {{c|R$ 560,00}}.\nArt. 8. Quando os serviços forem feitos fora da cidade do profissional, em distância superior a 50 km, os honorários serão acrescidos de 20%.\nArt. 11. Quando houver deslocamento em carro próprio, o quilômetro rodado deverá ser cobrado a razão de 0,5 (valor médio do litro da gasolina) para cada km rodado."},
+        {"classe": "calculado", "rotulo": "Cálculo dos honorários", "tabela": "calculo_037"},
+        {"classe": "redigido", "rotulo": "Objeto da perícia", "texto": "O trabalho abrange a faixa de servidão de {{v|1,20 ha}} e a área da torre de {{v|0,05 ha}} no imóvel {{v|Sítio Boa Vista, Linha Rio Comprido, Nova Veneza/SC}}, conforme a decisão de nomeação.", "fonte": "Decisão de nomeação, página 2"},
+        {"classe": "julgamento", "rotulo": "Levantamento topográfico", "texto": "A Perita entende que o levantamento topográfico não é necessário, pois a matrícula e o projeto da linha descrevem a faixa com as coordenadas."},
+        {"classe": "fixo", "rotulo": "Quesitos suplementares", "texto": "Para elaboração da Peça Pericial, na qual constará nesta as respostas aos quesitos apresentados pelas partes. Caso haja interesse em quesitos suplementares, o requerido deverá fazê-lo antes da perícia marcada e durante a diligência, pois se for feito após, haverá dispêndios que não estavam no escopo e será cobrado valores adicionais.\nLei n.º 13.105, de 16 de março de 2015, Art. 469: \"As partes poderão apresentar quesitos suplementares durante a diligência, que poderão ser respondidos pelo perito previamente ou na audiência de instrução e julgamento\".\nApós confirmação da proposta, requisito ser informada do referido depósito, para realização da perícia."},
+        {"classe": "fixo", "rotulo": "Fecho", "texto": "Termos em que solicita e aguarda deferimento.\n{{v|Criciúma, 6 de dezembro de 2026}}.\n\nANA BEATRIZ MOREIRA\nEng.ª Civil\nCREA/SC 999999-9"}
+      ]
+    },
+    "aceite": {
+      "nome": "Aceite com designação de data", "modelo": "Modelo 01", "pericia": "038", "tribunal": "TJSC",
+      "trechos": [
+        {"classe": "fixo", "rotulo": "Endereçamento", "texto": "EXMO SENHOR JUIZ DE DIREITO DA {{v|PRIMEIRA VARA CÍVEL}} DA COMARCA DE {{v|IÇARA}}/SC"},
+        {"classe": "variavel", "rotulo": "Capa do processo", "texto": "AUTOS: {{v|5000456-12.2026.8.24.0028}}\nAÇÃO: {{v|Procedimento Comum Cível}}\nAUTOR: {{v|CONDOMÍNIO RESIDENCIAL MORADA DO VALE}}\nRÉU: {{v|CONSTRUTORA MODELO LTDA.}}"},
+        {"classe": "fixo", "rotulo": "Qualificação e abertura", "texto": "Ana Beatriz Moreira, brasileira, engenheira civil, portadora do CREA/SC sob n.º 999999-9, Perita Judicial nos autos da ação em epígrafe, venho respeitosamente, à presença de Vossa Excelência, para:"},
+        {"classe": "fixo", "rotulo": "Item 1: aceite", "texto": "1. Manifestar o aceite da nomeação para a realização da prova pericial determinada nestes autos, declarando não possuir impedimento ou suspeição que comprometa o exercício do encargo, nos termos da legislação vigente;"},
+        {"classe": "fixo", "rotulo": "Item 2: ciência", "texto": "2. Informar que estou ciente das atribuições que me foram conferidas, bem como dos prazos estabelecidos para a elaboração e apresentação do laudo pericial;"},
+        {"classe": "variavel", "rotulo": "Item 3: data da vistoria", "texto": "3. Designar a data para a realização do exame pericial, propondo sua realização no dia {{v|15 de dezembro de 2026}}, às {{f|hora da vistoria}} horas, ocasião em que poderão comparecer as partes e seus respectivos assistentes técnicos, se assim desejarem;", "fonte": "Agenda da perita: primeiro dia livre depois do prazo de quesitos"},
+        {"classe": "fixo", "rotulo": "Item 4: intimação das partes", "texto": "4. Requerer, se necessário, que as partes sejam devidamente intimadas acerca da data, horário e local acima indicados, bem como para que disponibilizem acesso às áreas, documentos ou informações indispensáveis à realização da perícia."},
+        {"classe": "fixo", "rotulo": "Item 5: equipe técnica", "texto": "5. Informar que, para a adequada execução dos trabalhos periciais, a Perita poderá contar com o apoio de equipe técnica auxiliar, composta por profissionais habilitados, que atuarão sob sua coordenação e responsabilidade técnica, nos termos do art. 465, §1º, III, do Código de Processo Civil, sem prejuízo da integral responsabilidade da Perita Judicial pelo laudo a ser apresentado."},
+        {"classe": "fixo", "rotulo": "Fecho", "texto": "Sem mais para o momento, coloco-me à disposição para eventuais esclarecimentos que se fizerem necessários.\nTermos em que solicita e aguarda deferimento.\n{{v|Içara, 6 de dezembro de 2026}}.\n\nANA BEATRIZ MOREIRA\nEng.ª Civil\nCREA/SC 999999-9"}
+      ]
+    }
+  },
+  "classes_trecho": [
+    {"id": "fixo", "nome": "Fixo", "explica": "Texto do modelo e do cadastro. Edição pede confirmação."},
+    {"id": "variavel", "nome": "Variável", "explica": "Dado lido do processo ou da agenda."},
+    {"id": "calculado", "nome": "Calculado", "explica": "Resultado do cálculo, com memória."},
+    {"id": "redigido", "nome": "Redigido", "explica": "Texto escrito a partir das evidências do caso, com a fonte."},
+    {"id": "julgamento", "nome": "Julgamento", "explica": "Texto que só a perita escreve."}
+  ]
+}
