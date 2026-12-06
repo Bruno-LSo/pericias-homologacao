@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-tema="claro">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F7F5F0">
 <title>{{NOME}}: homologação</title>
@@ -10,69 +10,72 @@
 {{CSS}}
 </style>
 </head>
-<body data-visao="ambos">
-<a class="pular" href="#palco-area">Pular para a tela</a>
-<header class="topo">
+<body>
+<a class="pular" href="#palco">Pular para a tela</a>
+<svg class="defs-svg" aria-hidden="true" focusable="false" width="0" height="0"><defs>
+  <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="seta" d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="seta-ativa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="seta-ativa" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs></svg>
+
+<header id="topo" class="topo">
   <div class="topo-marca">
-    <img class="logo logo-claro" src="marca/holdup-simbolo-cor.svg" alt="" width="22" height="31">
-    <img class="logo logo-escuro" src="marca/holdup-simbolo-negativo.svg" alt="" width="22" height="31">
-    <div>
-      <p class="topo-nome">{{NOME}}</p>
-      <p class="topo-versao">Homologação, versão {{VERSAO}} de {{DATA}}. {{ASSINATURA}}</p>
+    <img class="logo logo-claro" src="marca/holdup-simbolo-cor.svg" alt="" width="20" height="28">
+    <img class="logo logo-escuro" src="marca/holdup-simbolo-negativo.svg" alt="" width="20" height="28">
+    <div class="topo-textos">
+      <p class="topo-nome"><span class="nome-longo">{{NOME}}</span><span class="nome-curto">Perícias</span></p>
+      <p class="topo-versao"><span class="versao-longa">Homologação, versão {{VERSAO}} de {{DATA}}. Dados fictícios.</span><span class="versao-curta">Versão {{VERSAO}}. Dados fictícios.</span></p>
     </div>
   </div>
-  <div class="topo-controles">
-    <label class="controle"><span>Perfil</span>
-      <select id="sel-perfil">{{OPCOES_PERFIL}}</select></label>
-    <div class="controle"><span id="rot-plat">Plataforma</span>
-      <div class="seg" role="group" aria-labelledby="rot-plat">{{BOTOES_PLATAFORMA}}</div></div>
-    <div class="controle"><span id="rot-visao">Visão</span>
-      <div class="seg" role="group" aria-labelledby="rot-visao">{{BOTOES_VISAO}}</div></div>
-    <div class="controle controle-botoes">
-      <button type="button" class="btn btn-secundario" id="btn-tema">Tema escuro</button>
-      <button type="button" class="btn btn-secundario" id="btn-lista">Lista de telas <span class="contador" id="contador-vistas"></span></button>
-      <button type="button" class="btn btn-primario" id="btn-copiar">Copiar minhas observações</button>
-    </div>
+  <div class="topo-itens" id="topo-itens">
+    <label class="topo-item topo-sel" data-item="perfil" data-prioridade="7"><span>Perfil</span><select id="sel-perfil" data-mudar="topo-perfil">{{OPCOES_PERFIL}}</select></label>
+    <label class="topo-item topo-sel" data-item="plataforma" data-prioridade="6"><span>Plataforma</span><select id="sel-plataforma" data-mudar="topo-plataforma">{{OPCOES_PLATAFORMA}}</select></label>
+    <button type="button" class="topo-item btn btn-secundario btn-peq" data-item="comentarios" data-prioridade="5" data-acao="meus-comentarios">Meus comentários <span class="contador tabular" id="contador-comentarios"></span></button>
+    <button type="button" class="topo-item btn btn-secundario btn-peq" data-item="telas" data-prioridade="4" data-acao="lista-telas">Telas <span class="contador tabular" id="contador-vistas"></span></button>
+    <button type="button" class="topo-item btn btn-secundario btn-peq" data-item="tecnica" data-prioridade="3" data-acao="tecnica">Parte técnica</button>
+    <button type="button" class="topo-item btn btn-secundario btn-peq" data-item="guia" data-prioridade="2" data-acao="guia">Guia</button>
+    <button type="button" class="topo-item btn btn-secundario btn-peq" data-item="tema" data-prioridade="1" data-acao="tema" id="btn-tema">Tema escuro</button>
+    <button type="button" class="btn btn-primario btn-peq topo-mais" id="topo-mais" data-acao="topo-mais" hidden>Mais</button>
   </div>
 </header>
 
-<main>
-  <section id="palco-area" class="palco-area" aria-label="Tela">
-    <div id="palco" class="palco"></div>
+<main id="area" class="area">
+  <section id="palco-bloco" class="bloco palco-bloco" aria-label="Tela">
+    <div class="palco-barra" id="palco-barra"></div>
+    <div id="palco" class="palco" tabindex="-1"></div>
   </section>
-  <section id="homolog" class="homolog" aria-label="Homologação"></section>
-
-  <section id="fluxo-area" class="fluxo-area" aria-labelledby="fluxo-titulo">
+  <section id="painel-bloco" class="bloco painel-bloco" aria-label="Homologação desta tela"></section>
+  <section id="fluxo-bloco" class="bloco fluxo-bloco" aria-labelledby="fluxo-titulo">
     <div class="fluxo-barra">
-      <h2 id="fluxo-titulo">Fluxo do sistema</h2>
+      <h2 id="fluxo-titulo">Fluxo</h2>
       <p class="fluxo-atual"><span class="rotulo-pequeno">Você está aqui</span> <span id="fluxo-atual-nome"></span></p>
-      <div class="seg" role="group" aria-label="Zoom do fluxo">
-        <button type="button" class="btn btn-seg" data-acao="fluxo-menos" aria-label="Afastar">Afastar</button>
+      <div class="fluxo-zoom" role="group" aria-label="Zoom do fluxo">
+        <button type="button" class="btn btn-seg btn-icone" data-acao="fluxo-menos" aria-label="Afastar">-</button>
         <span class="zoom tabular" id="fluxo-zoom" aria-live="polite"></span>
-        <button type="button" class="btn btn-seg" data-acao="fluxo-mais" aria-label="Aproximar">Aproximar</button>
+        <button type="button" class="btn btn-seg btn-icone" data-acao="fluxo-mais" aria-label="Aproximar">+</button>
       </div>
-      <button type="button" class="btn btn-secundario" data-acao="fluxo-tudo">Ver tudo</button>
-      <button type="button" class="btn btn-secundario" data-acao="fluxo-atual">Ir ao passo atual</button>
+      <button type="button" class="btn btn-secundario btn-peq" data-acao="fluxo-expandir" aria-label="Expandir o fluxo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="rotulo-botao">Expandir</span></button>
       <button type="button" class="btn-ajuda" data-acao="ajuda-fluxo" aria-label="Ajuda: fluxo do sistema"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg></button>
     </div>
+    <div class="fluxo-faixa" id="fluxo-faixa" hidden></div>
     <div class="fluxo-caixa" id="fluxo-caixa">
-      {{SVG}}
       <div class="fluxo-faixas" id="fluxo-faixas" aria-hidden="true">{{FAIXAS}}</div>
+      <div class="fluxo-desenho" id="fluxo-desenho">{{SVG}}</div>
     </div>
-    <ul class="legenda-tipos" aria-label="Tipos de passo">{{LEGENDA}}</ul>
-  </section>
-
-  <section id="tecnica" class="tecnica" aria-labelledby="tecnica-titulo">
-    <h2 id="tecnica-titulo">Parte técnica</h2>
-    {{TECNICA}}
   </section>
 </main>
-<footer class="rodape"><p>{{AVISO}}</p><p>{{NOME}}, {{ASSINATURA}}. Versão {{VERSAO}} de {{DATA}}.</p></footer>
+<template id="legenda-tipos"><ul class="legenda-tipos" aria-label="Tipos de passo">{{LEGENDA}}</ul></template>
+<p class="so-leitor">{{AVISO}} {{NOME}}, {{ASSINATURA}}.</p>
 
 <dialog id="janela" class="janela" aria-labelledby="janela-titulo">
   <div class="janela-caixa">
     <div class="janela-topo"><h2 id="janela-titulo"></h2><button type="button" class="btn btn-secundario btn-peq" id="janela-fechar">Fechar</button></div>
     <div class="janela-corpo" id="janela-corpo"></div>
+  </div>
+</dialog>
+<dialog id="janela2" class="janela" aria-labelledby="janela2-titulo">
+  <div class="janela-caixa">
+    <div class="janela-topo"><h2 id="janela2-titulo"></h2><button type="button" class="btn btn-secundario btn-peq" id="janela2-fechar">Fechar</button></div>
+    <div class="janela-corpo" id="janela2-corpo"></div>
   </div>
 </dialog>
 <div id="aviso" class="aviso" role="status" aria-live="polite"></div>

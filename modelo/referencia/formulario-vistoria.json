@@ -1,0 +1,109 @@
+{
+ "origem": "Cópia de modelos/formularios-vistoria.json do repositório holdup-pericias, entrada inspecao-predial, em 06/12/2026.",
+ "id": "inspecao-predial",
+ "familia": "B",
+ "titulo": "Inspeção predial (NBR 16747)",
+ "campos_vistoria": [
+  {
+   "campo": "Escopo acordado",
+   "tipo": "arquivo",
+   "unidade": "",
+   "obrigatorio": true,
+   "observacao": "documento de alinhamento assinado"
+  },
+  {
+   "campo": "Data da vistoria",
+   "tipo": "data",
+   "unidade": "",
+   "obrigatorio": true,
+   "observacao": ""
+  },
+  {
+   "campo": "Idade da edificação",
+   "tipo": "número",
+   "unidade": "anos",
+   "obrigatorio": true,
+   "observacao": "origem da informação"
+  },
+  {
+   "campo": "Sistema inspecionado",
+   "tipo": "seleção",
+   "unidade": "",
+   "obrigatorio": true,
+   "observacao": "estrutura, vedações, revestimentos, cobertura, impermeabilização, hidrossanitário, elétrico, SPDA, incêndio, elevadores, esquadrias, outro"
+  },
+  {
+   "campo": "Sistema não inspecionado e motivo",
+   "tipo": "texto",
+   "unidade": "",
+   "obrigatorio": true,
+   "observacao": "evita omissão silenciosa"
+  },
+  {
+   "campo": "Documentação recebida",
+   "tipo": "seleção múltipla",
+   "unidade": "",
+   "obrigatorio": true,
+   "observacao": "lista de documentos acima"
+  },
+  {
+   "campo": "Irregularidade",
+   "tipo": "texto",
+   "unidade": "",
+   "obrigatorio": true,
+   "observacao": ""
+  },
+  {
+   "campo": "Tipo",
+   "tipo": "seleção",
+   "unidade": "",
+   "obrigatorio": true,
+   "observacao": "anomalia endógena, exógena, natural, funcional; falha de uso, operação, manutenção"
+  },
+  {
+   "campo": "Prioridade",
+   "tipo": "seleção",
+   "unidade": "",
+   "obrigatorio": true,
+   "observacao": "1, 2, 3"
+  },
+  {
+   "campo": "Recomendação",
+   "tipo": "texto",
+   "unidade": "",
+   "obrigatorio": true,
+   "observacao": ""
+  },
+  {
+   "campo": "Avaliação da manutenção",
+   "tipo": "seleção",
+   "unidade": "",
+   "obrigatorio": true,
+   "observacao": "atende, atende parcialmente, não atende"
+  },
+  {
+   "campo": "Avaliação do uso",
+   "tipo": "seleção",
+   "unidade": "",
+   "obrigatorio": true,
+   "observacao": "regular, irregular"
+  },
+  {
+   "campo": "Foto",
+   "tipo": "foto",
+   "unidade": "",
+   "obrigatorio": true,
+   "observacao": ""
+  }
+ ],
+ "fotos_minimas": [
+  "fachadas",
+  "cobertura e reservatórios",
+  "casa de máquinas e bombas",
+  "quadros elétricos",
+  "equipamentos de incêndio",
+  "garagem e estrutura aparente",
+  "áreas comuns",
+  "cada irregularidade"
+ ]
+}

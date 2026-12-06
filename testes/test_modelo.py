@@ -77,4 +77,22 @@ def test_contagens(capsys):
     fl = M['fluxo']
     with capsys.disabled():
         print(f"\ntelas {len(TELAS)}, passos {len(PASSOS)}, ligações {len(fl['ligacoes'])}, tabelas {len(TABELAS)}")
-    assert (len(TELAS), len(PASSOS), len(fl['ligacoes']), len(TABELAS)) == (18, 50, 54, 76)
+    assert (len(TELAS), len(PASSOS), len(fl['ligacoes']), len(TABELAS)) == (18, 65, 73, 80)
+
+
+def test_toda_tela_tem_passo_e_ajuda_em_cada_secao():
+    com_passo = {p['tela'] for p in PASSOS.values() if p['tela'] is not None}
+    for n, t in TELAS.items():
+        assert n in com_passo, f'tela {n} sem passo no fluxo'
+        assert t['secoes'], n
+        for s in t['secoes']:
+            aj = s.get('ajuda') or {}
+            assert all(str(aj.get(k, '')).strip() for k in ('o_que_e', 'como_preencher', 'exemplo')), (n, s['id'])
+
+
+def test_parametros_com_ato_link_e_vigencia():
+    ps = M['parametros']
+    assert len(ps) == 72
+    for p in ps:
+        assert p['ato'].strip() and p['link'].startswith('https://'), p['id']
+        assert not p['inicio'] or not p['fim'] or p['inicio'] <= p['fim'], p['id']

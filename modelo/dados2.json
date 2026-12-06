@@ -1,0 +1,254 @@
+{
+ "regimes": [
+  {"id": "pessoa_fisica", "nome": "Pessoa física (carnê-leão)", "curto": "Pessoa física"},
+  {"id": "simples", "nome": "Simples Nacional", "curto": "Simples"},
+  {"id": "lucro_presumido", "nome": "Lucro presumido", "curto": "Lucro presumido"}
+ ],
+ "municipios_iss": [
+  {"id": "criciuma", "nome": "Criciúma, SC"},
+  {"id": "icara", "nome": "Içara, SC"},
+  {"id": "tubarao", "nome": "Tubarão, SC"},
+  {"id": "ararangua", "nome": "Araranguá, SC"}
+ ],
+ "regime_conta": [
+  {"id": "rc1", "regime": "pessoa_fisica", "inicio": "2026-01-01", "fim": "2026-08-31", "dados": {"municipio": "criciuma", "inss_outra_fonte": 0}},
+  {"id": "rc2", "regime": "simples", "inicio": "2026-09-01", "fim": "", "dados": {"municipio": "criciuma", "rbt12": 24000000, "folha12": 7200000, "caixa": "caixa"}}
+ ],
+ "pagadores": [
+  {"id": "parte_pf", "nome": "Parte pessoa física"},
+  {"id": "parte_pj", "nome": "Parte pessoa jurídica"},
+  {"id": "alvara", "nome": "Conta judicial, por alvará"},
+  {"id": "rpv", "nome": "Justiça Federal, por RPV"}
+ ],
+ "ciclo": [
+  {"id": "esperado", "nome": "Esperado"},
+  {"id": "homologado", "nome": "Homologado"},
+  {"id": "depositado", "nome": "Depositado"},
+  {"id": "liberado", "nome": "Liberado"},
+  {"id": "recebido", "nome": "Recebido"},
+  {"id": "conciliado", "nome": "Conciliado"}
+ ],
+ "parcelas": [
+  {"id": "P-037-1", "pericia": "037", "nome": "Adiantamento de 50%", "bruto": 1093699, "situacao": "esperado", "previsto": "2027-01-20", "datas": {"esperado": "2026-12-01"}},
+  {"id": "P-037-2", "pericia": "037", "nome": "Saldo de 50%", "bruto": 1093698, "situacao": "esperado", "previsto": "2027-04-30", "datas": {"esperado": "2026-12-01"}},
+  {"id": "P-031-1", "pericia": "031", "nome": "Adiantamento de 50%", "bruto": 820000, "situacao": "esperado", "previsto": "2027-02-15", "datas": {"esperado": "2026-11-10"}},
+  {"id": "P-033-1", "pericia": "033", "nome": "Adiantamento de 50%", "bruto": 960000, "situacao": "homologado", "previsto": "2026-12-18", "datas": {"esperado": "2026-10-20", "homologado": "2026-11-27"}},
+  {"id": "P-024-2", "pericia": "024", "nome": "Saldo de 50%", "bruto": 575000, "situacao": "esperado", "previsto": "2027-02-10", "datas": {"esperado": "2026-04-20"}},
+  {"id": "P-015-1", "pericia": "015", "nome": "Honorários", "bruto": 350000, "situacao": "depositado", "previsto": "2026-12-15", "datas": {"esperado": "2026-08-01", "homologado": "2026-09-14", "depositado": "2026-11-20"}},
+  {"id": "P-022-1", "pericia": "022", "nome": "Adiantamento de 50%", "bruto": 470000, "situacao": "liberado", "previsto": "2026-12-08", "datas": {"esperado": "2026-09-01", "homologado": "2026-09-25", "depositado": "2026-10-30", "liberado": "2026-12-01"}},
+  {"id": "P-012-2", "pericia": "012", "nome": "Saldo de 50%", "bruto": 310000, "situacao": "liberado", "previsto": "2026-12-09", "datas": {"esperado": "2026-06-01", "homologado": "2026-10-02", "depositado": "2026-11-04", "liberado": "2026-12-02"}},
+  {"id": "P-027-1", "pericia": "027", "nome": "Adiantamento de 50%", "bruto": 430000, "situacao": "recebido", "datas": {"esperado": "2026-10-01", "homologado": "2026-10-20", "depositado": "2026-11-12", "liberado": "2026-12-01", "recebido": "2026-12-03"},
+   "pagador": "alvara", "comprovante": {"bruto": 430000, "ir": null, "inss": null, "iss": null, "correcao": 1290, "liquido": 431290, "nao_houve": ["ir", "inss", "iss"]}},
+  {"id": "P-019-2", "pericia": "019", "nome": "Saldo de 50%", "bruto": 390000, "situacao": "conciliado", "datas": {"esperado": "2026-03-01", "homologado": "2026-06-10", "depositado": "2026-08-20", "liberado": "2026-09-18", "recebido": "2026-09-22", "conciliado": "2026-09-23"},
+   "pagador": "alvara", "comprovante": {"bruto": 390000, "ir": null, "inss": null, "iss": null, "correcao": 0, "liquido": 390000, "nao_houve": ["ir", "inss", "iss", "correcao"]}},
+  {"id": "P-024-1", "pericia": "024", "nome": "Adiantamento de 50%", "bruto": 575000, "situacao": "conciliado", "datas": {"esperado": "2026-03-10", "homologado": "2026-03-20", "depositado": "2026-04-02", "liberado": "2026-05-12", "recebido": "2026-05-15", "conciliado": "2026-05-16"},
+   "pagador": "parte_pf", "comprovante": {"bruto": 575000, "ir": null, "inss": null, "iss": null, "correcao": 0, "liquido": 575000, "nao_houve": ["ir", "inss", "iss", "correcao"]}},
+  {"id": "P-012-1", "pericia": "012", "nome": "Adiantamento de 50%", "bruto": 310000, "situacao": "conciliado", "datas": {"esperado": "2025-11-10", "homologado": "2025-12-01", "depositado": "2026-01-15", "liberado": "2026-02-06", "recebido": "2026-02-10", "conciliado": "2026-02-11"},
+   "pagador": "parte_pf", "comprovante": {"bruto": 310000, "ir": null, "inss": null, "iss": null, "correcao": 0, "liquido": 310000, "nao_houve": ["ir", "inss", "iss", "correcao"]}},
+  {"id": "P-019-1", "pericia": "019", "nome": "Adiantamento de 50%", "bruto": 390000, "situacao": "conciliado", "datas": {"esperado": "2025-10-01", "homologado": "2025-11-05", "depositado": "2025-12-10", "liberado": "2025-12-29", "recebido": "2026-01-02", "conciliado": "2026-01-03"},
+   "pagador": "parte_pf", "comprovante": {"bruto": 390000, "ir": null, "inss": null, "iss": null, "correcao": 0, "liquido": 390000, "nao_houve": ["ir", "inss", "iss", "correcao"]},
+   "recalculo": {"mudanca": "mf-reducao-ir", "em": "2026-01-05"}}
+ ],
+ "despesas": [
+  {"id": "D-1", "data": "2026-12-03", "descricao": "Combustível da ida à vistoria da Perícia 027", "pericia": "027", "valor": 18640},
+  {"id": "D-2", "data": "2026-11-18", "descricao": "Impressão e encadernação do laudo da Perícia 033", "pericia": "033", "valor": 9200},
+  {"id": "D-3", "data": "2026-11-05", "descricao": "Locação de trena a laser", "pericia": "031", "valor": 12000}
+ ],
+ "fechamentos": [
+  {"mes": "2026-10", "situacao": "fechado", "em": "2026-11-03", "por": "Marina Costa Vieira"},
+  {"mes": "2026-11", "situacao": "fechado", "em": "2026-12-02", "por": "Marina Costa Vieira"},
+  {"mes": "2026-12", "situacao": "aberto"}
+ ],
+ "exemplos_imposto": [
+  {"id": "A", "titulo": "Exemplo A: pessoa física, parte pessoa física paga por alvará, sem retenção", "regime": "pessoa_fisica", "pagador": "parte_pf", "municipio": "criciuma",
+   "parcelas": [{"data": "2026-05-15", "bruto": 600000}, {"data": "2026-06-15", "bruto": 600000}], "esperado": {"ir": 78908, "inss": 240000}},
+  {"id": "B1", "titulo": "Exemplo B1: Simples Nacional, fator r de 30%", "regime": "simples", "municipio": "criciuma", "dados": {"rbt12": 24000000, "folha12": 7200000, "caixa": "competencia"},
+   "parcelas": [{"data": "2026-05-15", "bruto": 600000}, {"data": "2026-06-15", "bruto": 600000}], "esperado": {"anexo": "III", "das": 87600}},
+  {"id": "B2", "titulo": "Exemplo B2: Simples Nacional, fator r de 20%", "regime": "simples", "municipio": "criciuma", "dados": {"rbt12": 24000000, "folha12": 4800000, "caixa": "competencia"},
+   "parcelas": [{"data": "2026-05-15", "bruto": 600000}, {"data": "2026-06-15", "bruto": 600000}], "esperado": {"anexo": "V", "das": 193500}},
+  {"id": "C", "titulo": "Exemplo C: lucro presumido, uma parcela por trimestre, ISS de Criciúma", "regime": "lucro_presumido", "municipio": "criciuma", "dados": {},
+   "parcelas": [{"data": "2026-02-15", "bruto": 600000}, {"data": "2026-05-15", "bruto": 600000}], "esperado": {"total": 171960}}
+ ],
+ "fontes_fiscais": [
+  {"id": "ff1", "nome": "Lei 15.191/2025: tabela mensal do IR", "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15191.htm", "ultima_leitura": "2026-12-06 06:10", "situacao": "sem mudança"},
+  {"id": "ff2", "nome": "Lei 15.270/2025: redução do IR", "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm", "ultima_leitura": "2026-12-06 06:10", "situacao": "sem mudança"},
+  {"id": "ff3", "nome": "Receita Federal: tabelas de 2026", "link": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026", "ultima_leitura": "2026-12-06 06:11", "situacao": "sem mudança"},
+  {"id": "ff4", "nome": "INSS: tabela de contribuição mensal", "link": "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal", "ultima_leitura": "2026-12-06 06:12", "situacao": "sem mudança"},
+  {"id": "ff5", "nome": "LC 123/2006: Simples Nacional", "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm", "ultima_leitura": "2026-12-06 06:12", "situacao": "sem mudança"},
+  {"id": "ff6", "nome": "LC 214/2025: reforma tributária", "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm", "ultima_leitura": "2026-12-06 06:13", "situacao": "mudança detectada"},
+  {"id": "ff7", "nome": "Criciúma: lei do ISS", "link": "https://www.camaracriciuma.sc.gov.br/lei-municipal/lei-complementar-4/287", "ultima_leitura": "2026-12-06 06:14", "situacao": "sem mudança"},
+  {"id": "ff8", "nome": "Criciúma: unidade fiscal do município", "link": "https://tributos.criciuma.sc.gov.br/ufm", "ultima_leitura": "2026-12-05 06:14", "situacao": "não abriu"}
+ ],
+ "mudancas_fiscais": [
+  {"id": "mf-caixa-2027", "fonte": "ff6", "detectada": "2026-12-05", "regra": "simples_regime_caixa_permitido", "situacao": "nova",
+   "antes": "Simples: opção pelo regime de caixa permitida, sem data de fim.",
+   "depois": "LC 214/2025, art. 517, com efeito em 01/01/2027 (art. 544, III): a receita do Simples passa a ser reconhecida só pela competência.",
+   "aplicar": {"chave": "simples_regime_caixa_permitido", "fim_antiga": "2026-12-31", "nova": {"valor_texto": "não permitido (só competência)", "inicio": "2027-01-01", "ato": "LC 214/2025", "artigo": "art. 517 e art. 544, III"}},
+   "atinge": {"regime": "simples", "desde": "2027-01-01", "motivo": "Mudança fiscal em análise: em 2027 o Simples só aceita a competência (LC 214/2025, art. 517). O mês da receita desta parcela depende da regra nova."}},
+  {"id": "mf-cbs-2027", "fonte": "ff6", "detectada": "2026-11-28", "regra": "cbs_teste_2026", "situacao": "em_analise",
+   "antes": "CBS de teste em 2026: 0,9% (LC 214/2025, art. 346).",
+   "depois": "CBS de 2027 pela alíquota de referência fixada por resolução do Senado (LC 214/2025, arts. 347 e 349). Valor ainda não conferido.",
+   "atinge": {"regime": "lucro_presumido", "desde": "2027-01-01", "motivo": "Mudança fiscal em análise: a alíquota da CBS de 2027 depende de resolução do Senado e ainda não foi conferida."}},
+  {"id": "mf-reducao-ir", "fonte": "ff2", "detectada": "2026-01-02", "regra": "irpf_reducao_mensal_ate", "situacao": "aplicada", "aplicada_em": "2026-01-05", "por": "HoldUp",
+   "antes": "Sem redução do IR mensal.",
+   "depois": "Lei 15.270/2025: redução do IR mensal para rendimento de até R$ 7.350,00, a partir de janeiro de 2026.",
+   "regras_novas": ["irpf_reducao_mensal_ate", "irpf_reducao_mensal_transicao"]}
+ ],
+ "agenda_fiscal": [
+  {"data": "2027-01-01", "o_que": "PIS e Cofins deixam de existir; a CBS substitui os 2.", "fonte": "LC 214/2025, art. 542 e art. 544, III", "regras": ["lp_pis_cumulativo", "lp_cofins_cumulativo"]},
+  {"data": "2027-01-01", "o_que": "IBS de 0,1% em 2027 e 2028 (0,05% estadual e 0,05% municipal).", "fonte": "LC 214/2025, art. 344", "regras": ["ibs_2027_2028"]},
+  {"data": "2027-01-01", "o_que": "CBS pela alíquota de referência, reduzida em 0,1 ponto percentual em 2027 e 2028. O valor depende de resolução do Senado.", "fonte": "LC 214/2025, arts. 347 e 349", "regras": ["cbs_teste_2026"]},
+  {"data": "2027-01-01", "o_que": "Simples: o regime de caixa acaba. A receita passa a ser reconhecida só pela competência.", "fonte": "LC 214/2025, art. 517 e art. 544, III", "regras": ["simples_regime_caixa_permitido"]},
+  {"data": "2027-01-01", "o_que": "Serviço de 2026 recebido em 2027, no regime de caixa: PIS e Cofins no recebimento, sem CBS.", "fonte": "LC 214/2025, art. 408, § 3º", "regras": ["pis_cofins_revogacao_2027"]}
+ ],
+ "conexoes_codigo": {"TJSC": "plataforma", "TRF4": "perito", "TRT12": "email"},
+ "feriados": [
+  {"data": "2026-12-25", "nome": "Natal", "abrangencia": "Feriado nacional", "fonte": "Lei 662/1949"},
+  {"data": "2026-12-14", "nome": "Feriado municipal de Criciúma (exemplo)", "abrangencia": "Comarca de Criciúma", "fonte": "Exemplo da demonstração: conferir na lei municipal", "comarca": "Criciúma"}
+ ],
+ "recesso": {"inicio": "2026-12-20", "fim": "2027-01-20", "nome": "Prazos suspensos", "fonte": "CPC, art. 220"},
+ "agenda": [
+  {"id": "ag1", "tipo": "vistoria", "pericia": "027", "data": "2026-12-10", "hora": "09:00", "fim": "11:00", "local": "Rua das Palmeiras, 450, Içara, SC", "avisados": "2026-12-03"},
+  {"id": "ag2", "tipo": "vistoria", "pericia": "022", "data": "2026-12-16", "hora": "14:00", "fim": "16:00", "local": "Estrada Geral do Morro, km 4, Tubarão, SC", "avisados": "2026-12-04"},
+  {"id": "ag3", "tipo": "vistoria", "pericia": "038", "data": "2026-12-11", "hora": "09:00", "fim": "10:30", "local": "Rua Coronel Marcos, 88, Içara, SC", "avisados": ""}
+ ],
+ "vistoria": {
+  "pericia": "027", "data": "2026-12-10", "hora": "09:00", "local": "Rua das Palmeiras, 450, Içara, SC",
+  "valores": {"Data da vistoria": "2026-12-10", "Idade da edificação": "18", "Sistema inspecionado": "cobertura", "Sistema não inspecionado e motivo": "Elevadores: casa de máquinas trancada, sem chave no dia.",
+   "Irregularidade": "Infiltração no forro do último andar, bloco B.", "Tipo": "anomalia endógena", "Prioridade": "2", "Recomendação": "Revisar a manta da cobertura do bloco B.",
+   "Avaliação da manutenção": "atende parcialmente", "Avaliação do uso": "regular"},
+  "documentos": ["Manual do proprietário", "Plano de manutenção", "Projeto de impermeabilização", "Auto de vistoria do Corpo de Bombeiros"],
+  "presentes": [
+   {"nome": "Ana Beatriz Moreira", "papel": "Perita"},
+   {"nome": "Lucas Ferreira Prado", "papel": "Assistente da perita"},
+   {"nome": "Paulo Henrique Duarte", "papel": "Síndico do condomínio"}
+  ],
+  "papeis": ["Perita", "Assistente da perita", "Assistente técnico do autor", "Assistente técnico do réu", "Parte", "Advogado", "Síndico do condomínio", "Outro"],
+  "fotos": [
+   {"id": "f1", "categoria": "fachadas", "legenda": "Fachada principal, bloco A", "quesitos": ["Juízo-1"], "cor": 1},
+   {"id": "f2", "categoria": "cobertura e reservatórios", "legenda": "Manta da cobertura do bloco B com bolhas", "quesitos": ["Autor-1"], "cor": 2},
+   {"id": "f3", "categoria": "cada irregularidade", "legenda": "Mancha de infiltração no forro, apartamento 802", "quesitos": ["Autor-1", "Juízo-1"], "cor": 3}
+  ],
+  "quesitos": [
+   {"id": "Juízo-1", "quem": "Juízo", "n": 1, "texto": "A edificação apresenta anomalia que compromete o uso?"},
+   {"id": "Autor-1", "quem": "Autor", "n": 1, "texto": "Há infiltração na cobertura do bloco B?"},
+   {"id": "Réu-1", "quem": "Réu", "n": 1, "texto": "A manutenção seguiu o plano de manutenção do condomínio?"},
+   {"id": "Réu-2", "quem": "Réu", "n": 2, "texto": "Os reservatórios estão em condição de uso?"}
+  ]
+ },
+ "modelos_tipos": [
+  {"id": "aceite", "nome": "Aceite"},
+  {"id": "proposta", "nome": "Proposta de honorários"},
+  {"id": "adiantamento", "nome": "Pedido de adiantamento"},
+  {"id": "laudo", "nome": "Laudo"},
+  {"id": "esclarecimentos", "nome": "Esclarecimentos"},
+  {"id": "declinio", "nome": "Declínio"}
+ ],
+ "modelos": [
+  {"id": "m01", "tipo": "aceite", "nome": "Aceite com designação de data", "versao": 2, "padrao_versao": 1, "alterado": true, "aprovados": 4, "atualizado": "2026-11-20",
+   "texto": "{{tratamento}}, nomeada nos autos, aceita o encargo e designa a vistoria para o dia indicado, com aviso às partes e aos assistentes técnicos com 5 dias de antecedência."},
+  {"id": "m02", "tipo": "proposta", "nome": "Aceite com proposta de honorários", "versao": 4, "padrao_versao": 2, "alterado": true, "aprovados": 7, "atualizado": "2026-11-28",
+   "texto": "{{tratamento}} aceita o encargo e apresenta a proposta de honorários, com as horas de cada atividade, o deslocamento e o desgaste de equipamentos."},
+  {"id": "m05", "tipo": "adiantamento", "nome": "Pedido de adiantamento de 50%", "versao": 1, "padrao_versao": 1, "alterado": false, "aprovados": 3, "atualizado": "2026-09-02",
+   "texto": "{{tratamento}} requer o levantamento de 50% dos honorários depositados para o início dos trabalhos."},
+  {"id": "m10", "tipo": "laudo", "nome": "Laudo de avaliação", "versao": 3, "padrao_versao": 3, "alterado": false, "aprovados": 5, "atualizado": "2026-10-15",
+   "texto": "{{tratamento}} apresenta o laudo de avaliação, com a vistoria, a pesquisa de mercado, o tratamento dos dados e a resposta aos quesitos."},
+  {"id": "m11", "tipo": "laudo", "nome": "Laudo de inspeção predial", "versao": 1, "padrao_versao": 1, "alterado": false, "aprovados": 1, "atualizado": "2026-08-30",
+   "texto": "{{tratamento}} apresenta o laudo de inspeção predial, com os sistemas inspecionados, as irregularidades por prioridade e as recomendações."},
+  {"id": "m14", "tipo": "esclarecimentos", "nome": "Resposta a pedido de esclarecimentos", "versao": 2, "padrao_versao": 1, "alterado": true, "aprovados": 2, "atualizado": "2026-11-12",
+   "texto": "{{tratamento}} responde aos pedidos de esclarecimento, item por item, com a página do laudo de cada resposta."},
+  {"id": "m16", "tipo": "declinio", "nome": "Declínio da nomeação", "versao": 1, "padrao_versao": 1, "alterado": false, "aprovados": 0, "atualizado": "2026-07-01",
+   "texto": "{{tratamento}} declina da nomeação pelo motivo exposto e devolve os autos para nova nomeação."}
+ ],
+ "estilo": {"linha1": "Ana Beatriz Moreira", "linha2": "Engenheira civil, CREA-SC 999999-9", "linha3": "perita@pericias.example", "tratamento": "a Perita", "fecho": "Nestes termos, pede deferimento."},
+ "tratamentos": ["a Perita", "o Perito", "a signatária", "o signatário"],
+ "avisos_tipos": [
+  {"id": "prazo", "nome": "Prazo perto do fim", "perfis": ["perito", "assistente"]},
+  {"id": "intimacao", "nome": "Intimação que abre sozinha", "perfis": ["perito", "assistente"]},
+  {"id": "codigo", "nome": "Pedido de código do tribunal", "perfis": ["perito"]},
+  {"id": "vistoria", "nome": "Vistoria marcada", "perfis": ["perito", "assistente"]},
+  {"id": "recebimento", "nome": "Dinheiro liberado ou recebido", "perfis": ["perito", "financeiro"]},
+  {"id": "recalculo", "nome": "Imposto recalculado", "perfis": ["perito", "financeiro"]},
+  {"id": "resumo", "nome": "Resumo do dia", "perfis": ["perito", "assistente", "financeiro"]}
+ ],
+ "avisos": [
+  {"id": "av1", "tipo": "prazo", "titulo": "A proposta da Perícia 037 vence em 2 dias", "quando": "2026-12-06 07:00", "lido": false, "destino": {"tela": 6, "doc": "proposta"}},
+  {"id": "av2", "tipo": "codigo", "titulo": "O TRF4 pediu o código de segurança", "quando": "2026-12-04 06:10", "lido": false, "destino": {"tela": 11}},
+  {"id": "av3", "tipo": "recebimento", "titulo": "Saldo da Perícia 012 liberado: R$ 3.100,00", "quando": "2026-12-02 15:20", "lido": false, "destino": {"tela": 9, "parcela": "P-012-2"}},
+  {"id": "av4", "tipo": "vistoria", "titulo": "Vistoria da Perícia 027 em 10/12, às 9h", "quando": "2026-12-03 09:00", "lido": true, "destino": {"tela": 7, "dia": "2026-12-10"}},
+  {"id": "av5", "tipo": "intimacao", "titulo": "Intimação da Perícia 031 abre sozinha em 08/12", "quando": "2026-12-03 06:05", "lido": true, "destino": {"tela": 5, "pericia": "031"}},
+  {"id": "av6", "tipo": "recalculo", "titulo": "Imposto da Perícia 019 recalculado: R$ 99,76 a menos", "quando": "2026-01-05 10:30", "lido": true, "destino": {"tela": 9, "parcela": "P-019-1"}},
+  {"id": "av7", "tipo": "resumo", "titulo": "Resumo do dia: 5 prazos, 2 intimações, 1 tribunal sem leitura", "quando": "2026-12-06 07:00", "lido": true, "destino": {"tela": 3}}
+ ],
+ "avisos_pref": {
+  "prazo": ["celular", "email"], "intimacao": ["celular"], "codigo": ["celular", "navegador", "email"], "vistoria": ["celular"],
+  "recebimento": ["email"], "recalculo": ["email"], "resumo": ["email"], "horario": "7-21"
+ },
+ "equipe": [
+  {"nome": "Ana Beatriz Moreira", "email": "perita@pericias.example", "papel": "Dono da conta", "desde": "2026-03-02"},
+  {"nome": "Lucas Ferreira Prado", "email": "assistente@pericias.example", "papel": "Assistente", "desde": "2026-04-15"},
+  {"nome": "Marina Costa Vieira", "email": "financeiro@pericias.example", "papel": "Financeiro", "desde": "2026-05-06"}
+ ],
+ "autorizacoes": [
+  {"id": "au1", "nome": "Senha do TJSC no cofre", "desde": "2026-03-02", "efeito": "A leitura do TJSC para. Para voltar, digite a senha de novo em Tribunais."},
+  {"id": "au2", "nome": "Código do TJSC gerado pela plataforma", "desde": "2026-03-02", "efeito": "A chave do aplicativo autenticador é apagada na hora. O TJSC volta a pedir o código a você."},
+  {"id": "au3", "nome": "Senha do TRF4 no cofre", "desde": "2026-04-20", "efeito": "A leitura do TRF4 para. Para voltar, digite a senha de novo em Tribunais."},
+  {"id": "au4", "nome": "Conferência do DJEN com o seu nome", "desde": "2026-03-02", "efeito": "A plataforma para de procurar as suas publicações no DJEN."},
+  {"id": "au5", "nome": "Avisos por e-mail", "desde": "2026-03-02", "efeito": "Os avisos chegam só no celular e no navegador."}
+ ],
+ "sessoes": [
+  {"id": "s1", "aparelho": "Notebook, navegador", "local": "Criciúma, SC", "ultima": "Agora"},
+  {"id": "s2", "aparelho": "Celular, aplicativo", "local": "Criciúma, SC", "ultima": "06/12/2026 às 7h12"}
+ ],
+ "plano_demo": {"nome": "Plano de demonstração", "situacao": "Planos e valores a decidir", "inclui": ["Até 3 pessoas na equipe", "Tribunais sem limite", "Avisos no celular, no navegador e por e-mail"]},
+ "contas": [
+  {"id": "C-001", "titular": "Ana Beatriz Moreira", "cidade": "Criciúma, SC", "situacao": "ativa", "membros": 3, "tribunais": 3, "ultima_leitura": "06/12/2026 às 6h04", "desde": "2026-03-02"},
+  {"id": "C-002", "titular": "Carlos Eduardo Nunes", "cidade": "Tubarão, SC", "situacao": "em_teste", "membros": 1, "tribunais": 1, "ultima_leitura": "05/12/2026 às 6h02", "desde": "2026-11-20"},
+  {"id": "C-003", "titular": "Fernanda Lopes Ribeiro", "cidade": "Porto Alegre, RS", "situacao": "ativa", "membros": 2, "tribunais": 2, "ultima_leitura": "06/12/2026 às 6h20", "desde": "2026-06-11"},
+  {"id": "C-004", "titular": "Roberto Siqueira Dias", "cidade": "Curitiba, PR", "situacao": "suspensa", "membros": 1, "tribunais": 0, "ultima_leitura": "Sem tribunal conectado", "desde": "2026-08-25"}
+ ],
+ "situacoes_conta": [
+  {"id": "ativa", "nome": "Ativa"}, {"id": "em_teste", "nome": "Em teste"}, {"id": "suspensa", "nome": "Suspensa"}
+ ],
+ "conexoes_sem_leitura": [
+  {"id": "sl1", "conta": "C-001", "tribunal": "TRF4", "desde": "04/12/2026 às 6h10", "motivo": "Código de segurança pendente com a perita"},
+  {"id": "sl2", "conta": "C-002", "tribunal": "TJSC", "desde": "05/12/2026 às 6h02", "motivo": "O tribunal recusou a senha"}
+ ],
+ "falhas_leitor": [
+  {"id": "fl1", "sistema": "eproc", "tribunal": "TJRS", "quando": "06/12/2026 às 5h48", "erro": "A página de login mudou o campo do usuário", "situacao": "Em correção"},
+  {"id": "fl2", "sistema": "eproc", "tribunal": "TJSC", "quando": "06/12/2026 às 4h10", "erro": "Tempo esgotado depois de 30 segundos", "situacao": "Resolvida na nova tentativa"},
+  {"id": "fl3", "sistema": "eproc", "tribunal": "TRF4", "quando": "05/12/2026 às 22h31", "erro": "Tribunal fora do ar", "situacao": "Resolvida na nova tentativa"}
+ ],
+ "avisos_nao_entregues": [
+  {"id": "ne1", "conta": "C-003", "tipo": "Prazo perto do fim", "canal": "Notificação no celular", "quando": "06/12/2026 às 7h00", "motivo": "Aparelho sem permissão de notificação", "segundo": "E-mail entregue às 7h01"}
+ ],
+ "leitores": [
+  {"sistema": "eproc", "tribunais": ["TJSC", "TRF4", "TJRS"], "situacao": "ativo", "leituras": 38, "falhas": 3, "tempo": "41 s", "ultima_falha": "06/12/2026 às 5h48"},
+  {"sistema": "PJe-JT", "tribunais": ["TRT12", "TRT4"], "situacao": "implantacao", "leituras": 0, "falhas": 0, "tempo": "-", "ultima_falha": "-"},
+  {"sistema": "PJe", "tribunais": ["TJMG", "TRF3"], "situacao": "implantacao", "leituras": 0, "falhas": 0, "tempo": "-", "ultima_falha": "-"},
+  {"sistema": "e-SAJ", "tribunais": ["TJSP"], "situacao": "implantacao", "leituras": 0, "falhas": 0, "tempo": "-", "ultima_falha": "-"},
+  {"sistema": "Projudi", "tribunais": ["TJPR"], "situacao": "implantacao", "leituras": 0, "falhas": 0, "tempo": "-", "ultima_falha": "-"}
+ ],
+ "trilha": [
+  {"id": "t1", "quando": "2026-12-06 10:47", "conta": "C-001", "quem": "Perita", "acao": "Senha trocada", "objeto": "Conexão TJSC", "resultado": "Senha nova no cofre"},
+  {"id": "t2", "quando": "2026-12-06 10:44", "conta": "C-001", "quem": "Perita", "acao": "Código digitado", "objeto": "Conexão TRF4", "resultado": "Código aceito"},
+  {"id": "t3", "quando": "2026-12-06 06:04", "conta": "C-001", "quem": "Robô de leitura", "acao": "Chave do autenticador usada", "objeto": "Conexão TJSC", "resultado": "Código aceito"},
+  {"id": "t4", "quando": "2026-12-06 06:04", "conta": "C-001", "quem": "Robô de leitura", "acao": "Senha usada", "objeto": "Conexão TJSC", "resultado": "Leitura conferida"},
+  {"id": "t5", "quando": "2026-12-06 06:02", "conta": "C-002", "quem": "Robô de leitura", "acao": "Senha usada", "objeto": "Conexão TJSC", "resultado": "Senha recusada"},
+  {"id": "t6", "quando": "2026-12-05 17:30", "conta": "-", "quem": "Administrador", "acao": "Mudança fiscal classificada", "objeto": "Regra cbs_teste_2026", "resultado": "Em análise"},
+  {"id": "t7", "quando": "2026-12-02 18:05", "conta": "C-001", "quem": "Financeiro", "acao": "Mês fechado", "objeto": "Novembro de 2026", "resultado": "Lançamentos travados"},
+  {"id": "t8", "quando": "2026-11-28 14:12", "conta": "C-001", "quem": "Perita", "acao": "Modelo alterado", "objeto": "Modelo 02, versão 4", "resultado": "Versão nova criada"},
+  {"id": "t9", "quando": "2026-11-20 09:00", "conta": "C-002", "quem": "Administrador", "acao": "Convite enviado", "objeto": "Conta C-002", "resultado": "Convite aceito"},
+  {"id": "t10", "quando": "2026-11-19 08:40", "conta": "C-004", "quem": "Administrador", "acao": "Conta suspensa", "objeto": "Conta C-004", "resultado": "Acesso bloqueado"},
+  {"id": "t11", "quando": "2026-01-05 10:30", "conta": "-", "quem": "Administrador", "acao": "Regra fiscal aplicada", "objeto": "Regra irpf_reducao_mensal_ate", "resultado": "1 parcela recalculada"}
+ ],
+ "modelos_padrao": [
+  {"id": "m01", "nome": "Aceite com designação de data", "versao": 1, "vigencia": "2026-03-01", "fonte": "Modelos da perita de referência, revisão de 01/03/2026"},
+  {"id": "m02", "nome": "Aceite com proposta de honorários", "versao": 2, "vigencia": "2026-06-10", "fonte": "Modelos da perita de referência, revisão de 10/06/2026"},
+  {"id": "m05", "nome": "Pedido de adiantamento de 50%", "versao": 1, "vigencia": "2026-03-01", "fonte": "CPC, art. 465, § 4º"},
+  {"id": "m10", "nome": "Laudo de avaliação", "versao": 3, "vigencia": "2026-10-15", "fonte": "NBR 14653, partes 1 e 2"},
+  {"id": "m11", "nome": "Laudo de inspeção predial", "versao": 1, "vigencia": "2026-08-30", "fonte": "NBR 16747"},
+  {"id": "m14", "nome": "Resposta a pedido de esclarecimentos", "versao": 1, "vigencia": "2026-03-01", "fonte": "CPC, art. 477, § 2º"},
+  {"id": "m16", "nome": "Declínio da nomeação", "versao": 1, "vigencia": "2026-03-01", "fonte": "CPC, art. 157"}
+ ]
+}

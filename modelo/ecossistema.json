@@ -1,68 +1,497 @@
 {
-  "servicos": [
-    {"nome": "Web", "peca": "Next.js, publicado na Cloudflare", "o_que_faz": "A aplicação no navegador", "situacao": "A construir (onda C)", "custo": "Sem custo novo; já em uso nos Inspetores"},
-    {"nome": "Aplicativo iOS e Android", "peca": "Expo (React Native), um código para os 2", "o_que_faz": "Aplicativo com notificação e uso sem internet", "situacao": "A construir (onda C)", "custo": "Sem custo novo para construir"},
-    {"nome": "Pacote de regras", "peca": "Pacote único usado pela web e pelo aplicativo", "o_que_faz": "Uma função por informação: prazos, cálculos, cadastro", "situacao": "A construir (onda C)", "custo": "Sem custo"},
-    {"nome": "Banco, login e arquivos", "peca": "Supabase, região São Paulo", "o_que_faz": "Banco com permissão por linha, login e arquivos", "situacao": "Desenvolvimento no schema que o Bruno já tem", "custo": "A aprovar: projeto próprio de produção antes da venda"},
-    {"nome": "Cofre de segredos", "peca": "Cofre do Supabase (Vault)", "o_que_faz": "Guarda a senha do tribunal e o dado bancário", "situacao": "A construir (onda D)", "custo": "Incluído no Supabase"},
-    {"nome": "Robô de leitura", "peca": "Serviço Node com Playwright, em servidor no Brasil", "o_que_faz": "Lê o tribunal uma vez por dia por tribunal conectado", "situacao": "A construir (onda F)", "custo": "A aprovar: servidor no Brasil"},
-    {"nome": "Gerador de documentos", "peca": "Serviço que gera PDF e Word do mesmo conteúdo", "o_que_faz": "Arquivo no formato que o tribunal exige", "situacao": "A construir (onda H)", "custo": "A aprovar: roda no mesmo servidor do robô"},
-    {"nome": "Avisos", "peca": "Fila no banco; envio por Expo, navegador e Resend", "o_que_faz": "Notificação no celular, no navegador e e-mail", "situacao": "A construir (onda G)", "custo": "Notificação sem custo; e-mail a aprovar acima da faixa grátis"},
-    {"nome": "Redação e leitura de decisões", "peca": "Claude", "o_que_faz": "Lê decisões e redige trechos com a fonte de cada campo", "situacao": "A construir (onda F)", "custo": "A aprovar: uso por perito"},
-    {"nome": "Página de homologação", "peca": "GitHub Pages", "o_que_faz": "Esta página", "situacao": "Em homologação", "custo": "Sem custo"},
-    {"nome": "Conta de desenvolvedor da Apple", "peca": "Apple", "o_que_faz": "Publicar o aplicativo no iPhone", "situacao": "Onda J", "custo": "A aprovar"},
-    {"nome": "Conta de desenvolvedor do Google", "peca": "Google", "o_que_faz": "Publicar o aplicativo no Android", "situacao": "Onda J", "custo": "A aprovar"},
-    {"nome": "Domínio", "peca": "Registro de domínio", "o_que_faz": "Endereço do produto e do e-mail de avisos", "situacao": "Antes da homologação final", "custo": "A aprovar"},
-    {"nome": "Cobrança de assinatura", "peca": "A escolher", "o_que_faz": "Receber dos clientes", "situacao": "Onda K", "custo": "A aprovar"},
-    {"nome": "Parecer jurídico", "peca": "A orçar", "o_que_faz": "Guarda de senha, LGPD, termos de uso, Res. CNJ 673/2026", "situacao": "Antes da venda", "custo": "A aprovar"},
-    {"nome": "Registro da marca", "peca": "INPI", "o_que_faz": "Proteger o nome do produto", "situacao": "Depois de escolher o nome", "custo": "A aprovar"}
+ "servicos": [
+  {
+   "id": "tribunais",
+   "nome": "Sistemas dos tribunais",
+   "grupo": "fora",
+   "peca": "eproc, PJe, e-SAJ, Projudi",
+   "o_que_faz": "Painel do perito, intimações e prazos",
+   "situacao": "Leitor do eproc a construir (onda F)",
+   "custo": "Sem custo"
+  },
+  {
+   "id": "djen",
+   "nome": "DJEN e Comunica API",
+   "grupo": "fora",
+   "peca": "Fonte oficial aberta",
+   "o_que_faz": "Publicações com o nome do perito",
+   "situacao": "Conferência diária a construir (onda F)",
+   "custo": "Sem custo"
+  },
+  {
+   "id": "viacep",
+   "nome": "ViaCEP",
+   "grupo": "fora",
+   "peca": "Serviço público",
+   "o_que_faz": "Endereço a partir do CEP",
+   "situacao": "Em uso nesta página",
+   "custo": "Sem custo"
+  },
+  {
+   "id": "fiscais",
+   "nome": "Fontes fiscais oficiais",
+   "grupo": "fora",
+   "peca": "Planalto, Receita, INSS, Simples, municípios",
+   "o_que_faz": "Regras de imposto vigiadas todo dia",
+   "situacao": "Vigia a construir (onda I)",
+   "custo": "Sem custo"
+  },
+  {
+   "nome": "Web",
+   "peca": "Next.js, publicado na Cloudflare",
+   "o_que_faz": "A aplicação no navegador",
+   "situacao": "A construir (onda C)",
+   "custo": "Sem custo novo; já em uso nos Inspetores",
+   "id": "web",
+   "grupo": "plataforma"
+  },
+  {
+   "nome": "Aplicativo iOS e Android",
+   "peca": "Expo (React Native), um código para os 2",
+   "o_que_faz": "Aplicativo com notificação e uso sem internet",
+   "situacao": "A construir (onda C)",
+   "custo": "Sem custo novo para construir",
+   "id": "app",
+   "grupo": "plataforma"
+  },
+  {
+   "nome": "Pacote de regras",
+   "peca": "Pacote único usado pela web e pelo aplicativo",
+   "o_que_faz": "Uma função por informação: prazos, cálculos, cadastro",
+   "situacao": "A construir (onda C)",
+   "custo": "Sem custo",
+   "id": "regras",
+   "grupo": "plataforma"
+  },
+  {
+   "nome": "Banco, login e arquivos",
+   "peca": "Supabase, região São Paulo",
+   "o_que_faz": "Banco com permissão por linha, login e arquivos",
+   "situacao": "Desenvolvimento no schema que o Bruno já tem",
+   "custo": "A aprovar: projeto próprio de produção antes da venda",
+   "id": "banco",
+   "grupo": "plataforma"
+  },
+  {
+   "nome": "Cofre de segredos",
+   "peca": "Cofre do Supabase (Vault)",
+   "o_que_faz": "Guarda a senha do tribunal e o dado bancário",
+   "situacao": "A construir (onda D)",
+   "custo": "Incluído no Supabase",
+   "id": "cofre",
+   "grupo": "plataforma"
+  },
+  {
+   "nome": "Robô de leitura",
+   "peca": "Serviço Node com Playwright, em servidor no Brasil",
+   "o_que_faz": "Lê o tribunal uma vez por dia por tribunal conectado",
+   "situacao": "A construir (onda F)",
+   "custo": "A aprovar: servidor no Brasil",
+   "id": "robo",
+   "grupo": "plataforma"
+  },
+  {
+   "nome": "Gerador de documentos",
+   "peca": "Serviço que gera PDF e Word do mesmo conteúdo",
+   "o_que_faz": "Arquivo no formato que o tribunal exige",
+   "situacao": "A construir (onda H)",
+   "custo": "A aprovar: roda no mesmo servidor do robô",
+   "id": "gerador",
+   "grupo": "plataforma"
+  },
+  {
+   "nome": "Avisos",
+   "peca": "Fila no banco; envio por Expo, navegador e Resend",
+   "o_que_faz": "Notificação no celular, no navegador e e-mail",
+   "situacao": "A construir (onda G)",
+   "custo": "Notificação sem custo; e-mail a aprovar acima da faixa grátis",
+   "id": "avisos",
+   "grupo": "plataforma"
+  },
+  {
+   "nome": "Redação e leitura de decisões",
+   "peca": "Modelo de linguagem, fornecedor a aprovar",
+   "o_que_faz": "Lê decisões e redige trechos com a fonte de cada campo",
+   "situacao": "A construir (onda F)",
+   "custo": "A aprovar: uso por perito",
+   "id": "modelo-linguagem",
+   "grupo": "plataforma"
+  },
+  {
+   "nome": "Página de homologação",
+   "peca": "GitHub Pages",
+   "o_que_faz": "Esta página",
+   "situacao": "Em homologação",
+   "custo": "Sem custo",
+   "id": "homologacao",
+   "grupo": "fornecedor"
+  },
+  {
+   "nome": "Conta de desenvolvedor da Apple",
+   "peca": "Apple",
+   "o_que_faz": "Publicar o aplicativo no iPhone",
+   "situacao": "Onda J",
+   "custo": "A aprovar",
+   "id": "apple",
+   "grupo": "fornecedor"
+  },
+  {
+   "nome": "Conta de desenvolvedor do Google",
+   "peca": "Google",
+   "o_que_faz": "Publicar o aplicativo no Android",
+   "situacao": "Onda J",
+   "custo": "A aprovar",
+   "id": "google",
+   "grupo": "fornecedor"
+  },
+  {
+   "nome": "Domínio",
+   "peca": "Registro de domínio",
+   "o_que_faz": "Endereço do produto e do e-mail de avisos",
+   "situacao": "Antes da homologação final",
+   "custo": "A aprovar",
+   "id": "dominio",
+   "grupo": "fornecedor"
+  },
+  {
+   "nome": "Cobrança de assinatura",
+   "peca": "A escolher",
+   "o_que_faz": "Receber dos clientes",
+   "situacao": "Onda K",
+   "custo": "A aprovar",
+   "id": "cobranca",
+   "grupo": "fornecedor"
+  },
+  {
+   "nome": "Parecer jurídico",
+   "peca": "A orçar",
+   "o_que_faz": "Guarda de senha, LGPD, termos de uso, Res. CNJ 673/2026",
+   "situacao": "Antes da venda",
+   "custo": "A aprovar",
+   "id": "parecer",
+   "grupo": "fornecedor"
+  },
+  {
+   "nome": "Registro da marca",
+   "peca": "INPI",
+   "o_que_faz": "Proteger o nome do produto",
+   "situacao": "Depois de escolher o nome",
+   "custo": "A aprovar",
+   "id": "marca",
+   "grupo": "fornecedor"
+  }
+ ],
+ "regra_custo": "Nada é contratado sem a aprovação escrita do Bruno, no modelo \"aprovo a implementação X com o aumento de custo Y\".",
+ "integracoes": [
+  {
+   "opcao": "A. Robô no servidor, com a senha no cofre",
+   "entrega": "Lê o painel do perito, as intimações pendentes e os prazos. Roda sozinho todo dia",
+   "limite": "Pede o código quando a sessão vence. O tribunal pode bloquear acesso de servidor",
+   "situacao": "Caminho principal"
+  },
+  {
+   "opcao": "B. Leitura no aparelho do perito",
+   "entrega": "O aplicativo abre o tribunal numa janela interna. A senha não sai do aparelho",
+   "limite": "Só lê quando o perito abre o aplicativo",
+   "situacao": "Contingência"
+  },
+  {
+   "opcao": "C. Fontes oficiais abertas (DJEN, Comunica API)",
+   "entrega": "Publicações com o nome do perito. Grátis, sem senha",
+   "limite": "Não mostra o painel do perito. Parte das intimações não é publicada",
+   "situacao": "Conferência diária de todo perito"
+  },
+  {
+   "opcao": "D. Acesso oficial por tribunal (MNI, PDPJ)",
+   "entrega": "Dado oficial por contrato",
+   "limite": "Exige credenciamento em cada tribunal",
+   "situacao": "Fora por enquanto"
+  },
+  {
+   "opcao": "E. API comercial de processos",
+   "entrega": "Movimentação pública por número do processo",
+   "limite": "Não vê painel, intimação pendente nem segredo de justiça. Cobra por consulta",
+   "situacao": "Fora"
+  },
+  {
+   "opcao": "ViaCEP",
+   "entrega": "Endereço a partir do CEP no cadastro",
+   "limite": "Serviço público sem garantia de disponibilidade",
+   "situacao": "Em uso nesta página, com limite de tempo e lista de reserva"
+  }
+ ],
+ "camadas_leitura": [
+  "Robô uma vez por dia por tribunal conectado, só os processos do perito.",
+  "Menos pedidos de código: com a autorização do perito, a plataforma gera o código do aplicativo autenticador.",
+  "DJEN todo dia, mesmo com o tribunal sem leitura.",
+  "Leitura no aparelho quando o robô está bloqueado ou a senha falhou.",
+  "Planilha exportada pelo tribunal como último recurso."
+ ],
+ "ordem_leitores": "eproc (TJSC é o piloto), PJe, e-SAJ, Projudi. Um leitor de eproc serve a todos os tribunais que usam eproc.",
+ "avisos": [
+  {
+   "evento": "Nova nomeação",
+   "quando": "Na hora",
+   "para": "Perito e assistente",
+   "canal": "Celular e e-mail"
+  },
+  {
+   "evento": "Intimação que abre sozinha",
+   "quando": "D-5, D-2, D-0",
+   "para": "Perito",
+   "canal": "Celular"
+  },
+  {
+   "evento": "Prazo de manifestação, proposta, laudo ou complementar",
+   "quando": "D-15 (laudo), D-7, D-3, D-1, D-0",
+   "para": "Perito e responsável da tarefa",
+   "canal": "Celular e e-mail"
+  },
+  {
+   "evento": "Documento pronto para aprovar",
+   "quando": "Na hora",
+   "para": "Perito",
+   "canal": "Caixa de avisos"
+  },
+  {
+   "evento": "Vistoria",
+   "quando": "D-7, D-2, D-1, com roteiro",
+   "para": "Perito e equipe",
+   "canal": "Celular"
+  },
+  {
+   "evento": "Depósito feito",
+   "quando": "Na hora, com o pedido de alvará pronto",
+   "para": "Perito",
+   "canal": "Celular"
+  },
+  {
+   "evento": "Alvará liberado e não recebido em 5 dias",
+   "quando": "D+5",
+   "para": "Financeiro",
+   "canal": "E-mail"
+  },
+  {
+   "evento": "Divergência financeira",
+   "quando": "Na hora",
+   "para": "Financeiro",
+   "canal": "Caixa de avisos"
+  },
+  {
+   "evento": "Pedido de código de segurança",
+   "quando": "Quando a sessão vence, no horário escolhido",
+   "para": "Perito",
+   "canal": "Celular e caixa de avisos"
+  },
+  {
+   "evento": "Código sem resposta",
+   "quando": "30 min e 2 h; com prazo em até 3 dias, também ao assistente",
+   "para": "Perito e assistente",
+   "canal": "Celular e e-mail"
+  },
+  {
+   "evento": "Leitura não conferida ou tela do tribunal mudou",
+   "quando": "Na hora",
+   "para": "HoldUp e perito",
+   "canal": "E-mail e painel"
+  },
+  {
+   "evento": "Leitura falhou",
+   "quando": "No mesmo dia",
+   "para": "Administrador",
+   "canal": "E-mail"
+  },
+  {
+   "evento": "Certificado digital, cadastro no tribunal ou ART vencendo",
+   "quando": "D-30, D-7",
+   "para": "Perito",
+   "canal": "E-mail"
+  },
+  {
+   "evento": "Processo parado na etapa do perito",
+   "quando": "Após N dias sem evento",
+   "para": "Perito",
+   "canal": "Resumo semanal"
+  },
+  {
+   "evento": "Resumo diário",
+   "quando": "7h",
+   "para": "Perito",
+   "canal": "Celular ou e-mail"
+  }
+ ],
+ "requisitos_arquivo": [
+  {
+   "tribunal": "TJSC",
+   "sistema": "eproc",
+   "documento": "Petição e laudo",
+   "formatos": [
+    "PDF"
+   ],
+   "tamanho": "11 MB por arquivo",
+   "pagina": "A4, texto pesquisável",
+   "fonte": "Manual do eproc do TJSC",
+   "conferido": "exemplo, a conferir na fonte"
+  },
+  {
+   "tribunal": "TRF4",
+   "sistema": "eproc",
+   "documento": "Petição e laudo",
+   "formatos": [
+    "PDF"
+   ],
+   "tamanho": "11 MB por arquivo",
+   "pagina": "A4, texto pesquisável",
+   "fonte": "Manual do eproc do TRF4",
+   "conferido": "exemplo, a conferir na fonte"
+  },
+  {
+   "tribunal": "TRT12",
+   "sistema": "PJe-JT",
+   "documento": "Petição e laudo",
+   "formatos": [
+    "PDF"
+   ],
+   "tamanho": "3 MB por arquivo",
+   "pagina": "A4, texto pesquisável",
+   "fonte": "Manual do PJe",
+   "conferido": "exemplo, a conferir na fonte"
+  }
+ ],
+ "falta_decidir": [
+  {
+   "item": "Fornecedor do modelo de linguagem",
+   "quem": "Bruno",
+   "por_que": "Lê decisões e redige trechos. O custo por perito entra só com a aprovação escrita."
+  },
+  {
+   "item": "Parecer jurídico antes da venda",
+   "quem": "Bruno",
+   "por_que": "Guardar a senha e a chave do autenticador e ler o tribunal por robô não tem autorização dos tribunais."
+  },
+  {
+   "item": "Regime tributário da perita de referência",
+   "quem": "Perita e contador",
+   "por_que": "Pessoa física, Simples ou lucro presumido muda o imposto de cada parcela."
+  },
+  {
+   "item": "22 regras de imposto não confirmadas na fonte oficial",
+   "quem": "Contador",
+   "por_que": "Entre elas: quem retém o IR no alvará, o ISS fixo de Criciúma e o mês da receita do adiantamento."
+  },
+  {
+   "item": "Alíquota da CBS de 2027",
+   "quem": "HoldUp",
+   "por_que": "Depende de resolução do Senado. Até lá, a conta de 2027 do lucro presumido fica \"regra em revisão\"."
+  },
+  {
+   "item": "Requisitos de arquivo de cada tribunal",
+   "quem": "HoldUp",
+   "por_que": "Os valores desta página são exemplo. Cada requisito entra com a fonte e a data, a começar pelo TJSC."
+  },
+  {
+   "item": "Tratamento no declínio",
+   "quem": "Perita",
+   "por_que": "O texto de origem usa \"o Requerente\" e \"o profissional\". Confirmar \"a Perita\" e a sigla \"IBAPE/SC\"."
+  },
+  {
+   "item": "Citação no aceite com proposta",
+   "quem": "Perita",
+   "por_que": "Conferir a citação dos arts. 156 e 469 do CPC."
+  },
+  {
+   "item": "Cores dos estados",
+   "quem": "Bruno",
+   "por_que": "\"Sem leitura\" usa vermelho e \"Vencido\" usa vinho, para os 2 estados não terem a mesma cor."
+  },
+  {
+   "item": "Planos e valores da assinatura",
+   "quem": "Bruno",
+   "por_que": "A tela \"Assinatura\" mostra o plano de demonstração até a decisão."
+  }
+ ],
+ "ligacoes": [
+  [
+   "tribunais",
+   "robo"
   ],
-  "regra_custo": "Nada é contratado sem a aprovação escrita do Bruno, no modelo \"aprovo a implementação X com o aumento de custo Y\".",
-  "integracoes": [
-    {"opcao": "A. Robô no servidor, com a senha no cofre", "entrega": "Lê o painel do perito, as intimações pendentes e os prazos. Roda sozinho todo dia", "limite": "Pede o código quando a sessão vence. O tribunal pode bloquear acesso de servidor", "situacao": "Caminho principal"},
-    {"opcao": "B. Leitura no aparelho do perito", "entrega": "O aplicativo abre o tribunal numa janela interna. A senha não sai do aparelho", "limite": "Só lê quando o perito abre o aplicativo", "situacao": "Contingência"},
-    {"opcao": "C. Fontes oficiais abertas (DJEN, Comunica API)", "entrega": "Publicações com o nome do perito. Grátis, sem senha", "limite": "Não mostra o painel do perito. Parte das intimações não é publicada", "situacao": "Conferência diária de todo perito"},
-    {"opcao": "D. Acesso oficial por tribunal (MNI, PDPJ)", "entrega": "Dado oficial por contrato", "limite": "Exige credenciamento em cada tribunal", "situacao": "Fora por enquanto"},
-    {"opcao": "E. API comercial de processos", "entrega": "Movimentação pública por número do processo", "limite": "Não vê painel, intimação pendente nem segredo de justiça. Cobra por consulta", "situacao": "Fora"},
-    {"opcao": "ViaCEP", "entrega": "Endereço a partir do CEP no cadastro", "limite": "Serviço público sem garantia de disponibilidade", "situacao": "Em uso nesta página, com limite de tempo e lista de reserva"}
+  [
+   "djen",
+   "robo"
   ],
-  "camadas_leitura": [
-    "Robô uma vez por dia por tribunal conectado, só os processos do perito.",
-    "Menos pedidos de código: o robô registrado como dispositivo de uso frequente, onde o tribunal permite.",
-    "DJEN todo dia, mesmo com o tribunal sem leitura.",
-    "Leitura no aparelho quando o robô está bloqueado ou a senha falhou.",
-    "Planilha exportada pelo tribunal como último recurso."
+  [
+   "viacep",
+   "web"
   ],
-  "ordem_leitores": "eproc (TJSC é o piloto), PJe, e-SAJ, Projudi. Um leitor de eproc serve a todos os tribunais que usam eproc.",
-  "avisos": [
-    {"evento": "Nova nomeação", "quando": "Na hora", "para": "Perito e assistente", "canal": "Celular e e-mail"},
-    {"evento": "Intimação que abre sozinha", "quando": "D-5, D-2, D-0", "para": "Perito", "canal": "Celular"},
-    {"evento": "Prazo de manifestação, proposta, laudo ou complementar", "quando": "D-15 (laudo), D-7, D-3, D-1, D-0", "para": "Perito e responsável da tarefa", "canal": "Celular e e-mail"},
-    {"evento": "Documento pronto para aprovar", "quando": "Na hora", "para": "Perito", "canal": "Caixa de avisos"},
-    {"evento": "Vistoria", "quando": "D-7, D-2, D-1, com roteiro", "para": "Perito e equipe", "canal": "Celular"},
-    {"evento": "Depósito feito", "quando": "Na hora, com o pedido de alvará pronto", "para": "Perito", "canal": "Celular"},
-    {"evento": "Alvará liberado e não recebido em 5 dias", "quando": "D+5", "para": "Financeiro", "canal": "E-mail"},
-    {"evento": "Divergência financeira", "quando": "Na hora", "para": "Financeiro", "canal": "Caixa de avisos"},
-    {"evento": "Pedido de código de segurança", "quando": "Quando a sessão vence, no horário escolhido", "para": "Perito", "canal": "Celular e caixa de avisos"},
-    {"evento": "Código sem resposta", "quando": "30 min e 2 h; com prazo em até 3 dias, também ao assistente", "para": "Perito e assistente", "canal": "Celular e e-mail"},
-    {"evento": "Leitura não conferida ou tela do tribunal mudou", "quando": "Na hora", "para": "HoldUp e perito", "canal": "E-mail e painel"},
-    {"evento": "Leitura falhou", "quando": "No mesmo dia", "para": "Administrador", "canal": "E-mail"},
-    {"evento": "Certificado digital, cadastro no tribunal ou ART vencendo", "quando": "D-30, D-7", "para": "Perito", "canal": "E-mail"},
-    {"evento": "Processo parado na etapa do perito", "quando": "Após N dias sem evento", "para": "Perito", "canal": "Resumo semanal"},
-    {"evento": "Resumo diário", "quando": "7h", "para": "Perito", "canal": "Celular ou e-mail"}
+  [
+   "fiscais",
+   "robo"
   ],
-  "requisitos_arquivo": [
-    {"tribunal": "TJSC", "sistema": "eproc", "documento": "Petição e laudo", "formatos": ["PDF"], "tamanho": "11 MB por arquivo", "pagina": "A4, texto pesquisável", "fonte": "Manual do eproc do TJSC", "conferido": "exemplo, a conferir na fonte"},
-    {"tribunal": "TRF4", "sistema": "eproc", "documento": "Petição e laudo", "formatos": ["PDF"], "tamanho": "11 MB por arquivo", "pagina": "A4, texto pesquisável", "fonte": "Manual do eproc do TRF4", "conferido": "exemplo, a conferir na fonte"},
-    {"tribunal": "TRT12", "sistema": "PJe-JT", "documento": "Petição e laudo", "formatos": ["PDF"], "tamanho": "3 MB por arquivo", "pagina": "A4, texto pesquisável", "fonte": "Manual do PJe", "conferido": "exemplo, a conferir na fonte"}
+  [
+   "robo",
+   "cofre"
   ],
-  "falta_decidir": [
-    {"item": "Nome do produto", "quem": "Bruno", "por_que": "O nome entra na página, no domínio e no registro da marca."},
-    {"item": "Guardar no cofre a chave do aplicativo autenticador", "quem": "Bruno", "por_que": "Com autorização separada do perito, o robô gera o código sozinho e o perito deixa de receber pedidos."},
-    {"item": "Parecer jurídico antes da venda", "quem": "Bruno", "por_que": "Guardar a senha do perito e ler o tribunal por robô não tem autorização dos tribunais."},
-    {"item": "Requisitos de arquivo de cada tribunal", "quem": "HoldUp", "por_que": "Os valores desta página são exemplo. Cada requisito entra com a fonte e a data, a começar pelo TJSC."},
-    {"item": "Tratamento no declínio", "quem": "Perita", "por_que": "O texto de origem usa \"o Requerente\" e \"o profissional\". Confirmar \"a Perita\" e a sigla \"IBAPE/SC\"."},
-    {"item": "Citação no aceite com proposta", "quem": "Perita", "por_que": "Conferir a citação dos arts. 156 e 469 do CPC."},
-    {"item": "Cores dos estados", "quem": "Bruno", "por_que": "\"Sem leitura\" usa vermelho e \"Vencido\" usa vinho, para os 2 estados não terem a mesma cor."}
+  [
+   "robo",
+   "banco"
+  ],
+  [
+   "modelo-linguagem",
+   "banco"
+  ],
+  [
+   "banco",
+   "regras"
+  ],
+  [
+   "regras",
+   "web"
+  ],
+  [
+   "regras",
+   "app"
+  ],
+  [
+   "banco",
+   "gerador"
+  ],
+  [
+   "gerador",
+   "web"
+  ],
+  [
+   "banco",
+   "avisos"
+  ],
+  [
+   "avisos",
+   "app"
+  ],
+  [
+   "avisos",
+   "web"
+  ],
+  [
+   "apple",
+   "app"
+  ],
+  [
+   "google",
+   "app"
+  ],
+  [
+   "dominio",
+   "web"
+  ],
+  [
+   "dominio",
+   "avisos"
+  ],
+  [
+   "cobranca",
+   "web"
   ]
+ ],
+ "decisao_integracao": "Decisão: o robô no servidor (opção A) é o caminho principal, porque só ele lê o painel do perito, a intimação pendente e o prazo. O DJEN (opção C) confere todo dia. A leitura no aparelho (opção B) entra quando o robô está bloqueado. As opções D e E ficam fora.",
+ "decisao_autenticador": "Decisão do Bruno em 06/12/2026: no tribunal com aplicativo autenticador, o perito escolhe se a plataforma gera o código. Com a autorização separada, a chave fica no cofre, longe da senha, e cada uso fica na trilha. O perito retira a autorização quando quiser. O tribunal que manda o código por e-mail continua pedindo o código ao perito."
 }

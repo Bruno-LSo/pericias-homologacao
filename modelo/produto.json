@@ -1,24 +1,34 @@
 {
   "nome": "Plataforma de Perícias",
   "assinatura": "HoldUp",
-  "versao": "0.1",
+  "versao": "0.2",
   "data": "06/12/2026",
   "hoje": "2026-12-06",
   "aviso_ficticio": "Todos os nomes, processos, datas e valores desta página são fictícios.",
+  "comentarios": {
+    "url": "https://jhfqcuabjbcxxftuqnpi.supabase.co/rest/v1/rpc/homologacao_registrar_comentario",
+    "chave_publica": "sb_publishable_dMmZhOFIXPisrk3ZR1Oe8Q_8keefwSW",
+    "projeto": "pericias",
+    "limite_caracteres": 2000,
+    "intervalo_envio_ms": 1000,
+    "reenvio_ms": 60000,
+    "reenvio_max_ms": 900000,
+    "espera_frequencia_ms": 2000
+  },
   "perfis": [
     {"id": "perito", "nome": "Perito", "quem": "Dono da conta", "tela_inicial": 3,
      "ve": "Tudo da conta", "nao_ve": "Outras contas",
      "barra": [3, 4, 7, 12], "email_demo": "perita@pericias.example"},
     {"id": "assistente", "nome": "Assistente", "quem": "Convidado pelo perito", "tela_inicial": 3,
-     "ve": "Perícias, agenda, documentos em rascunho", "nao_ve": "Dinheiro, senha de tribunal, dado bancário",
+     "ve": "Perícias, agenda, vistoria, documentos em rascunho", "nao_ve": "Dinheiro, senha de tribunal, dado bancário",
      "barra": [3, 4, 7, 12], "email_demo": "assistente@pericias.example"},
     {"id": "financeiro", "nome": "Financeiro", "quem": "Contador ou responsável", "tela_inicial": 9,
-     "ve": "Honorários, lançamentos, fechamento", "nao_ve": "Laudo, evidência, dado sensível do processo",
+     "ve": "Honorários, lançamentos, imposto, fechamento", "nao_ve": "Laudo, evidência, dado sensível do processo",
      "barra": [9, 12, 13], "email_demo": "financeiro@pericias.example"},
     {"id": "admin", "nome": "Administrador da plataforma", "quem": "HoldUp", "tela_inicial": 14,
-     "ve": "Contas, assinaturas, saúde das conexões, modelos padrão, parâmetros",
+     "ve": "Contas, assinaturas, saúde das conexões, modelos padrão, parâmetros, regras fiscais, trilha",
      "nao_ve": "Conteúdo de processo, documento e senha de qualquer conta",
-     "barra": [14, 15, 16, 18], "email_demo": "admin@pericias.example"}
+     "barra": [14, 15, 16, 17], "email_demo": "admin@pericias.example"}
   ],
   "senha_demo": "demo2026",
   "estados": [
@@ -29,13 +39,14 @@
     {"id": "concluido", "nome": "Concluído"}
   ],
   "plataformas": [
-    {"id": "web", "nome": "Web", "largura": 1366, "altura": 768},
-    {"id": "ios", "nome": "iOS", "largura": 390, "altura": 844},
-    {"id": "android", "nome": "Android", "largura": 412, "altura": 915}
+    {"id": "web", "nome": "Web", "largura": 1366, "altura": 768, "minima": 800},
+    {"id": "ios", "nome": "iOS", "largura": 390, "altura": 844, "minima": 280},
+    {"id": "android", "nome": "Android", "largura": 412, "altura": 915, "minima": 280}
   ],
-  "visoes": [
-    {"id": "ambos", "nome": "Tela e fluxo"},
-    {"id": "tela", "nome": "Só a tela"},
-    {"id": "fluxo", "nome": "Só o fluxo"}
+  "guia": [
+    {"titulo": "Escolha o perfil e a plataforma", "texto": "No topo, escolha quem usa (perito, assistente, financeiro ou administrador) e onde (Web, iOS, Android ou as 3 lado a lado). Cada perfil vê só as próprias telas."},
+    {"titulo": "Use a tela como no aparelho", "texto": "A tela no palco funciona: toque, preencha e navegue. Use \"Expandir\" para ver a tela inteira em tamanho grande."},
+    {"titulo": "Siga o fluxo do sistema", "texto": "Embaixo ou ao lado fica o fluxo, do tribunal até o aviso. O passo atual tem a marca \"Você está aqui\". Toque num passo para ver a tela ou a explicação. As setas do teclado andam entre os passos."},
+    {"titulo": "Aprove ou comente", "texto": "Em cada tela e em cada passo, toque em \"Aprovo\", \"Pedir ajuste\" ou \"Comentar\". O comentário vai direto para a HoldUp. Em \"Meus comentários\" você vê o que já enviou."}
   ]
 }
