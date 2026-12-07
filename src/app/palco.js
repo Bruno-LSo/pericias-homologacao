@@ -172,7 +172,7 @@ function renderApp(ctx, n) {
   if (n === 1 || n === 2) return `<div class="app sem-casca">${corpo}</div>`;
   const destinos = NAV_TELAS.filter((x) => podeVer(x));
   const linksTopo = destinos.map((x) => `<a href="#tela-${x}" class="app-link" ${x === n ? 'aria-current="page"' : ''}>${esc(telaPorNumero.get(x).nome)}</a>`).join('');
-  const barra = perfil.barra.map((x) => `<a href="#tela-${x}" class="barra-item" ${x === n ? 'aria-current="page"' : ''}>${icone(ICONE_TELA[x])}<span>${esc(telaPorNumero.get(x).nome)}</span></a>`).join('')
+  const barra = perfil.barra.map((x) => `<a href="#tela-${x}" class="barra-item" ${x === n ? 'aria-current="page"' : ''}>${icone(ICONE_TELA[x])}<span>${esc(telaPorNumero.get(x).nome_curto || telaPorNumero.get(x).nome)}</span></a>`).join('')
     + `<button type="button" class="barra-item" data-acao="app-mais">${icone('mais')}<span>Mais</span></button>`;
   const usuario = S.perfil === 'perito' ? D.perita.nome : perfil.nome;
   return `<div class="app">

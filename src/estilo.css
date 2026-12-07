@@ -215,6 +215,7 @@ body[data-modo="estreito"] .caminho-barra { display: flex; }
 @media (max-width: 339px) {
   body[data-modo="estreito"] .btn-lado { display: none; }
   body[data-modo="estreito"] .mesa-controles .btn-pagina { padding: 4px 5px; font-size: 12px; }
+  .cb-abrir .ico { display: none; }
 }
 
 /* TELA DO PRODUTO: linha do passo e a mesa */

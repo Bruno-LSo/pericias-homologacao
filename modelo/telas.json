@@ -790,7 +790,7 @@
   },
   {
    "numero": 14,
-   "nome": "Painel da plataforma",
+   "nome": "Painel da plataforma", "nome_curto": "Painel",
    "parte": 2,
    "endereco": "painel",
    "perfis": [
@@ -828,7 +828,7 @@
   },
   {
    "numero": 15,
-   "nome": "Contas e assinaturas",
+   "nome": "Contas e assinaturas", "nome_curto": "Contas",
    "parte": 2,
    "endereco": "contas",
    "perfis": [
@@ -857,7 +857,7 @@
   },
   {
    "numero": 16,
-   "nome": "Tribunais e leitores",
+   "nome": "Tribunais e leitores", "nome_curto": "Leitores",
    "parte": 2,
    "endereco": "leitores",
    "perfis": [
@@ -895,7 +895,7 @@
   },
   {
    "numero": 17,
-   "nome": "Modelos padrão e parâmetros",
+   "nome": "Modelos padrão e parâmetros", "nome_curto": "Parâmetros",
    "parte": 2,
    "endereco": "parametros",
    "perfis": [

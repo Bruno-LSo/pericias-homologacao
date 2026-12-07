@@ -2,7 +2,7 @@
 # Provas no navegador real (Chromium do Playwright), com 1 navegador só. Rodar pelo ferramentas/na_vez.ps1.
 # Uso: py -3.12 ferramentas/conferir.py [pagina] [caminho] [janelas] [homologar] [parte1] [filtros] [comentarios]
 #      [defeitos] [navegacao] [capturas] [desempenho]
-# Sem argumento roda tudo. Resultado em capturas/conferencia.json e na tela. Capturas em capturas/finais.
+# Sem argumento roda tudo. Resultado em capturas/conferencia.json e na tela. Capturas em capturas/finais-b2.
 # "envio-real" manda 1 comentário de verdade (revisor teste-onda-b); só roda quando pedido pelo nome.
 # Nas outras provas o serviço de comentários é simulado: nenhum pedido sai para a rede.
 import json
@@ -18,7 +18,7 @@ from olhar import ORIGEM, servir  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 CAPTURAS = RAIZ / 'capturas'
-FINAIS = CAPTURAS / 'finais'
+FINAIS = CAPTURAS / 'finais-b2'
 CHAVE = 'pericias-homologacao-v1'
 CHAVE_COM = 'pericias-homologacao-comentarios-v1'
 URL_COM = 'https://jhfqcuabjbcxxftuqnpi.supabase.co/rest/v1/rpc/homologacao_registrar_comentario'
@@ -200,6 +200,16 @@ def pagina(b, con, res):
                 ok = ok_medida(m)
                 pv.conferir(ok, f'{w}x{h} {tema} {alvo}: {m}')
                 linhas.append({'tamanho': f'{w}x{h}', 'tema': tema, 'alvo': alvo, **{k: m[k] for k in ('modo', 'sw', 'sh', 'blocos', 'fora', 'cruzam', 'nPequenos', 'nCortes', 'cortes', 'topoFora', 'moldura', 'sobra', 'caminhoRola', 'rotulos')}, 'ok': ok})
+            # cada perfil na sua tela inicial
+            for perfil, inicial in pg.evaluate("P.perfis.map(p => [p.id, p.tela_inicial])"):
+                con.onde = f'pagina {w}x{h} {tema} perfil {perfil}'
+                pg.evaluate(f"ACOES['topo-perfil']('{perfil}')")
+                ir(pg, f'tela-{inicial}')
+                m = pg.evaluate(MEDIR)
+                ok = ok_medida(m)
+                pv.conferir(ok, f'{w}x{h} {tema} perfil {perfil} tela {inicial}: {m}')
+                linhas.append({'tamanho': f'{w}x{h}', 'tema': tema, 'alvo': f'{perfil} tela-{inicial}', **{k: m[k] for k in ('modo', 'sw', 'sh', 'blocos', 'fora', 'cruzam', 'nPequenos', 'nCortes', 'cortes', 'topoFora', 'moldura', 'sobra', 'caminhoRola', 'rotulos')}, 'ok': ok})
+            pg.evaluate("ACOES['topo-perfil']('perito')")
             ir(pg, 'tela-3')
             foto(pg, f'pagina-{tema}-{w}x{h}-tela3')
             ir(pg, f'passo-{sem}')
@@ -817,7 +827,7 @@ def navegacao(b, con, res):
         con.onde = f'navegacao passo {p["id"]}'
         ir(pg, f"passo-{p['id']}")
         marcado = pg.evaluate(f"document.querySelectorAll('#caminho .caminho-passo.atual').length === 1 && !!document.querySelector('#caminho .caminho-passo.atual[data-arg=\"{p['id']}\"]')")
-        nome = pg.inner_text('#linha-passo .lp-nome')
+        nome = pg.evaluate("document.querySelector('#linha-passo .lp-nome').firstChild.textContent.trim()")
         palco = pg.locator('#palco .tela-app').count() > 0 if p['tela'] else pg.locator('#palco .cartao-passo').count() == 1
         caixas = pg.locator('#portras .pt-caixa').count()
         passos_ok += pv.conferir(marcado and nome == p['nome'] and palco and caixas == 5, f"passo {p['id']}: {marcado} {nome!r} {palco} {caixas}")
