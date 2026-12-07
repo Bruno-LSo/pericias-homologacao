@@ -1,6 +1,7 @@
 # testes/test_mapa_zoom.py
 # Mapa completo: em qualquer zoom (botão, roda com Ctrl e ao redimensionar), todo cartão à vista mostra nome e detalhe,
-# com 11 px ou mais na tela, sem sair do cartão e sem sobrepor. Chromium do Playwright, 1 navegador só.
+# visíveis, dentro do cartão e sem sobrepor; o texto encolhe junto com o cartão. Na escala inicial, o nome tem 11 px ou mais.
+# No zoom mínimo, o mapa inteiro cabe na área (ou a escala está no piso de 0,12). Chromium do Playwright, 1 navegador só.
 import json
 import subprocess
 import sys
@@ -22,7 +23,7 @@ MEDIR = r"""() => {
   const area = document.getElementById('fluxo-desenho').getBoundingClientRect();
   const svg = document.getElementById('fluxo-svg');
   const k = svg.getScreenCTM().a;
-  const falhas = []; let vistos = 0, menor = 99;
+  const falhas = []; let vistos = 0, menorNome = 99, menorTipo = 99;
   for (const g of svg.querySelectorAll('.passo')) {
     const c = g.querySelector('.caixa').getBoundingClientRect();
     if (c.right <= area.left || c.left >= area.right || c.bottom <= area.top || c.top >= area.bottom) continue;
@@ -35,10 +36,9 @@ MEDIR = r"""() => {
     for (const t of textos) {
       const s = getComputedStyle(t);
       const px = parseFloat(s.fontSize) * k;
-      menor = Math.min(menor, px);
+      if (t.classList.contains('nome')) menorNome = Math.min(menorNome, px); else menorTipo = Math.min(menorTipo, px);
       const r = t.getBoundingClientRect();
       if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < 1 || !t.textContent.trim() || r.width === 0) falhas.push(g.dataset.id + ': texto escondido ' + t.textContent);
-      if (px < 10.995) falhas.push(g.dataset.id + ': ' + px.toFixed(2) + ' px ' + t.textContent);
       if (r.left < c.left - 0.5 || r.right > c.right + 0.5 || r.top < c.top - 0.5 || r.bottom > c.bottom + 0.5) falhas.push(g.dataset.id + ': texto fora do cartão ' + t.textContent);
       // a caixa do texto inclui a entrelinha; vale a altura da letra (o tamanho da fonte), no centro da caixa
       const folga = Math.max(0, (r.height - px) / 2);
@@ -54,8 +54,19 @@ MEDIR = r"""() => {
   if (marcaEl) { const mr = marcaEl.getBoundingClientRect(); const atual = svg.querySelector('.passo.atual');
     for (const g of svg.querySelectorAll('.passo')) { if (g === atual) continue; const c = g.querySelector('.caixa').getBoundingClientRect();
       if (mr.left < c.right - 0.5 && c.left < mr.right - 0.5 && mr.top < c.bottom - 0.5 && c.top < mr.bottom - 0.5) falhas.push('marca cobre ' + g.dataset.id); } }
+  // rótulo de cada faixa à vista: inteiro dentro da faixa (encolhe junto com ela)
+  for (const el of document.querySelectorAll('#fluxo-faixas .faixa-rotulo')) {
+    const f = el.getBoundingClientRect();
+    if (f.bottom <= area.top || f.top >= area.bottom) continue;
+    const sp = [...el.querySelectorAll('span')].find((x) => x.checkVisibility() && x.getBoundingClientRect().width > 0);
+    if (!sp) { falhas.push('rótulo sem texto ' + el.textContent); continue; }
+    const r = sp.getBoundingClientRect();
+    if (r.left < f.left - 0.5 || r.right > f.right + 0.5 || r.top < f.top - 0.5 || r.bottom > f.bottom + 0.5) falhas.push('rótulo cortado ' + sp.textContent);
+  }
   const menos = document.querySelector('#janela [data-acao="fluxo-menos"]'), mais = document.querySelector('#janela [data-acao="fluxo-mais"]');
-  return { escala: F.escala, min: escalaMin(), vistos, menor, falhas, zoom: document.getElementById('fluxo-zoom').textContent,
+  const sb = svg.getBoundingClientRect(), cont = { w: F.cont.w * F.escala, h: F.cont.h * F.escala };
+  return { escala: F.escala, min: escalaMin(), vistos, menorNome, menorTipo, falhas,
+    mapaCabe: cont.w <= sb.width + 1 && cont.h <= sb.height + 1, mapa: [Math.round(cont.w), Math.round(cont.h)], area: [Math.round(sb.width), Math.round(sb.height)], zoom: document.getElementById('fluxo-zoom').textContent,
     atualVisivel: (() => { const a = svg.querySelector('.passo.atual .caixa'); if (!a) return false; const r = a.getBoundingClientRect(); const mk = document.querySelector('#voce-esta-aqui rect').getBoundingClientRect();
       const dentro = (x) => x.left >= area.left - 1 && x.right <= area.right + 1 && x.top >= area.top - 1 && x.bottom <= area.bottom + 1; return dentro(r) && dentro(mk); })(),
     menosDesab: menos.disabled, maisDesab: mais.disabled, marca: !!document.querySelector('#voce-esta-aqui') && document.querySelector('#voce-esta-aqui').getBoundingClientRect().width > 0,
@@ -91,7 +102,6 @@ def abrir_mapa(b, w, h):
 def conferir(m, onde):
     # no zoom maior, a área pequena pode estar entre cartões (o mapa tem células vazias): vale o que estiver à vista
     assert not m['falhas'], (onde, m['falhas'][:5])
-    assert m['menor'] >= 10.995, (onde, m['menor'])
     assert m['escala'] >= m['min'] - 1e-6, (onde, m)
     assert m['zoom'] == f"{round(m['escala'] * 100)}%", (onde, m['zoom'])
     assert m['rotulosVisiveis'], onde
@@ -102,6 +112,7 @@ def test_conteudo_do_cartao_em_todo_zoom_pelo_botao(navegador, w, h):
     ctx, pg, erros = abrir_mapa(navegador, w, h)
     m = pg.evaluate(MEDIR)
     conferir(m, f'{w} inicial')
+    assert m['menorNome'] >= 10.995, ('nome abaixo de 11 px na escala inicial', m)
     assert m['vistos'] >= 1 and m['atualVisivel'], ('passo atual e Você está aqui à vista', m)
     niveis = 0
     while not pg.evaluate("document.querySelector('#janela [data-acao=\"fluxo-menos\"]').disabled"):
@@ -113,6 +124,11 @@ def test_conteudo_do_cartao_em_todo_zoom_pelo_botao(navegador, w, h):
     m = pg.evaluate(MEDIR)
     assert abs(m['escala'] - m['min']) < 1e-6 and m['menosDesab'] and not m['maisDesab'], m
     assert m['vistos'] >= 1 and m['marca'], ('zoom mínimo', m)
+    # no mínimo, o mapa inteiro cabe na área; em tela estreita, o piso de 0,12 vale antes
+    assert m['mapaCabe'] or abs(m['escala'] - 0.12) < 1e-9, ('mapa inteiro no mínimo', m)
+    if w == 1366:
+        assert m['mapaCabe'], m
+    print(f"{w}: mínimo {m['escala']:.3f}, mapa {m['mapa']} px, área {m['area']} px, cabe {m['mapaCabe']}, nome {m['menorNome']:.2f} px, tipo {m['menorTipo']:.2f} px")
     while not pg.evaluate("document.querySelector('#janela [data-acao=\"fluxo-mais\"]').disabled"):
         pg.click('#janela [data-acao="fluxo-mais"]')
         pg.wait_for_timeout(60)
@@ -142,6 +158,8 @@ def test_roda_com_ctrl_e_redimensionar_nao_passam_do_minimo(navegador, w, h):
     pg.wait_for_timeout(400)
     conferir(pg.evaluate(MEDIR), f'{w} redimensionada')
     # arrastar anda pelo mapa maior que a janela
+    pg.click('#janela [data-acao="fluxo-mais"]')
+    pg.wait_for_timeout(450)
     antes = pg.evaluate('F.vb.x')
     caixa = pg.locator('#fluxo-desenho').bounding_box()
     pg.mouse.move(caixa['x'] + caixa['width'] - 20, caixa['y'] + caixa['height'] / 2)

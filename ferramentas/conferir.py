@@ -571,10 +571,7 @@ def parte1(b, con, res):
         foto(pg, f'parte1-mapa-{w}')
         pv.conferir(mapa[str(w)]['atual_visivel'] and mapa[str(w)]['passos_sob_rotulos'] == 0, f'mapa {w}: {mapa[str(w)]}')
         if w == 1366:
-            # desde a 0.5 o zoom nunca fica abaixo da escala legível: faixas inteiras só quando cabem nela
-            cabem = pg.evaluate('F.cont.h * escalaMin() <= areaFluxo().height + 1')
-            mapa[str(w)]['faixas_cabem_na_escala_legivel'] = cabem
-            pv.conferir(mapa[str(w)]['faixas_inteiras'] or not cabem, f'mapa {w}: faixas cortadas {mapa[str(w)]}')
+            pv.conferir(mapa[str(w)]['faixas_inteiras'], f'mapa {w}: faixas cortadas {mapa[str(w)]}')
             # clicar num passo do mapa fecha a janela e leva ao passo
             pg.evaluate("escolherPasso('hoje')")
             pg.wait_for_timeout(300)
@@ -834,10 +831,13 @@ def mapa_zoom(b, con, res):
             parado(pg)
             pg.wait_for_timeout(350)
             niveis[nome] = pg.evaluate('F.escala')
+            if nome == 'minimo':
+                niveis['mapa_inteiro_no_minimo'] = pg.evaluate("(() => { const b = document.getElementById('fluxo-svg').getBoundingClientRect(); return F.cont.w * F.escala <= b.width + 1 && F.cont.h * F.escala <= b.height + 1; })()")
             pg.screenshot(path=str(B5 / f'mapa-{w}-{nome}.png'))
-        niveis['zoom_min_px_do_tipo'] = pg.evaluate('escalaMin() * FONTE_TIPO')
         d[str(w)] = niveis
-        pv.conferir(niveis['minimo'] <= niveis['inicial'] <= niveis['maximo'] and niveis['zoom_min_px_do_tipo'] >= 11, f'{w}: {niveis}')
+        # no mínimo, o mapa inteiro cabe na área; em tela estreita vale antes o piso de 0,12
+        pv.conferir(niveis['minimo'] <= niveis['inicial'] <= niveis['maximo'] == 2
+                    and (niveis['mapa_inteiro_no_minimo'] or abs(niveis['minimo'] - 0.12) < 1e-9), f'{w}: {niveis}')
         ctx.close()
     pv.dados = d
     res[pv.nome] = pv
