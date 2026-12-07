@@ -1,8 +1,9 @@
 {
   "nome": "Plataforma de Perícias",
-  "assinatura": "HoldUp",
-  "versao": "0.3",
-  "data": "06/12/2026",
+  "nome_curto": "Perícias",
+  "assinatura": "Desenvolvido pela HoldUp",
+  "versao": "0.4",
+  "data": "07/12/2026",
   "hoje": "2026-12-06",
   "aviso_ficticio": "Todos os nomes, processos, datas e valores desta página são fictícios.",
   "comentarios": {
@@ -25,7 +26,7 @@
     {"id": "financeiro", "nome": "Financeiro", "quem": "Contador ou responsável", "tela_inicial": 9,
      "ve": "Honorários, lançamentos, imposto, fechamento", "nao_ve": "Laudo, evidência, dado sensível do processo",
      "barra": [9, 12, 13], "email_demo": "financeiro@pericias.example"},
-    {"id": "admin", "nome": "Administrador da plataforma", "quem": "HoldUp", "tela_inicial": 14,
+    {"id": "admin", "nome": "Administrador da plataforma", "quem": "Administrador da plataforma", "tela_inicial": 14,
      "ve": "Contas, assinaturas, saúde das conexões, modelos padrão, parâmetros, regras fiscais, trilha",
      "nao_ve": "Conteúdo de processo, documento e senha de qualquer conta",
      "barra": [14, 15, 16, 17], "email_demo": "admin@pericias.example"}
@@ -46,6 +47,6 @@
   "guia": [
     {"titulo": "A página tem 3 áreas", "esquema": true, "texto": "CAMINHO: a jornada em capítulos, à esquerda (no celular, na barra de cima). TELA DO PRODUTO: a tela que funciona, dentro da moldura do aparelho. POR TRÁS DESTA TELA: o que acontece no tribunal, nas regras, no banco e nos avisos."},
     {"titulo": "Escolha no Caminho e mexa na tela", "texto": "Toque num passo do Caminho, ou use Anterior e Próximo. A tela dentro da moldura funciona: toque, preencha e navegue. Troque Web, iOS e Android na borda da mesa. O perfil fica no topo."},
-    {"titulo": "Comente em Homologar", "texto": "O botão Homologar fica na borda de cima da mesa, à direita. Ele abre Aprovo, Pedir ajuste e Comentar, e mostra o que você já disse sobre a tela. O comentário vai direto para a HoldUp."}
+    {"titulo": "Comente em Homologar", "texto": "O botão Homologar fica na borda de cima da mesa, à direita. Ele abre Aprovo, Pedir ajuste e Comentar, e mostra o que você já disse sobre a tela. O comentário vai direto para a equipe do projeto."}
   ]
 }

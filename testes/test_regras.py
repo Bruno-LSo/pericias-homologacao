@@ -103,6 +103,25 @@ def test_cep():
     conferir('CEP', 'validarCEP', [['88801-000'], ['01001000'], ['70040-010']], [['8880100'], ['00000000'], [''], ['abcde-fgh'], ['888010001']])
 
 
+def test_dados_para_receber():
+    conferir('Agência', 'validarAgencia', [['1234'], ['0001']], [['123'], ['12345'], [''], ['12a4']])
+    conferir('Conta', 'validarConta', [['56789-0'], ['567890'], ['1234-X'], ['12-3']], [['56789-'], ['-0'], [''], ['abc-1'], ['5'], ['1234567890123-4']])
+    r = rodar([{'fn': 'validarConta', 'args': ['567890']}])
+    assert r[0]['valor'] == '56789-0'
+
+
+def test_pix_por_tipo():
+    cpf, cnpj = dv_cpf('390533447'), dv_cnpj('114447770001')
+    validos = [['cpf', cpf], ['cnpj', cnpj], ['email', 'perita@example.com'], ['telefone', '(48) 99999-0000'], ['telefone', '+55 48 99999-0000'],
+               ['aleatoria', '123e4567-e89b-42d3-a456-426614174000']]
+    # a mesma chave com o tipo errado é recusada: o tipo decide a regra
+    invalidos = [['cpf', cnpj], ['cnpj', cpf], ['email', cpf], ['telefone', 'perita@example.com'], ['telefone', '(48) 3333-0000'],
+                 ['aleatoria', cpf], ['aleatoria', '123e4567e89b42d3a456426614174000'], ['', cpf], ['cpf', '123.456.789-00']]
+    res = conferir('Pix', 'validarPix', validos, invalidos)
+    assert res[3]['valor'] == '+5548999990000' and res[4]['valor'] == '+5548999990000'
+    assert rodar([{'fn': 'mascarar', 'args': ['56789-0']}])[0] == '56•••-0'
+
+
 def test_estado_do_prazo():
     r = rodar([{'fn': 'estadoPrazo', 'args': [f, '2026-12-06']} for f in ['2026-12-05', '2026-12-06', '2026-12-08', '2026-12-09', '2027-01-10']])
     assert r == ['vencido', 'vence_breve', 'vence_breve', 'no_prazo', 'no_prazo']
@@ -113,4 +132,4 @@ def test_zz_contagem(capsys):
     total_i = sum(i for _, i in CONTAGEM.values())
     with capsys.disabled():
         print('\n' + '; '.join(f'{k}: {v} válidos, {i} inválidos' for k, (v, i) in CONTAGEM.items()) + f'. Total: {total_v} válidos, {total_i} inválidos.')
-    assert len(CONTAGEM) == 5
+    assert len(CONTAGEM) == 8

@@ -1,5 +1,5 @@
 // src/app/tecnica.js
-// Parte técnica em janela: tabelas, ecossistema, integração, perfis e telas, lista de telas e o que falta decidir.
+// Parte técnica em janela: tabelas, ecossistema, integração, perfis e telas, lista de telas, o que falta decidir e a identidade visual.
 // Também a lista de telas e o guia de 3 passos.
 'use strict';
 
@@ -13,9 +13,9 @@ ACOES.tecnica = (aba) => {
 };
 function tecnicaView() {
   const T = S._tec;
-  const lista = [['tabelas', 'Tabelas'], ['ecossistema', 'Ecossistema'], ['integracao', 'Integração'], ['perfis', 'Perfis e telas'], ['telas', 'Lista de telas'], ['falta', 'O que falta decidir']];
+  const lista = [['tabelas', 'Tabelas'], ['ecossistema', 'Ecossistema'], ['integracao', 'Integração'], ['perfis', 'Perfis e telas'], ['telas', 'Lista de telas'], ['falta', 'O que falta decidir'], ['identidade', 'Identidade visual']];
   const ctx = criarCtx('tec');
-  const corpo = { tabelas: tecTabelas, ecossistema: tecEcossistema, integracao: tecIntegracao, perfis: tecPerfis, telas: listaTelasView, falta: tecFalta }[T.aba]();
+  const corpo = { tabelas: tecTabelas, ecossistema: tecEcossistema, integracao: tecIntegracao, perfis: tecPerfis, telas: listaTelasView, falta: tecFalta, identidade: tecIdentidade }[T.aba]();
   return `<div class="tec">${abas(ctx, 'Parte técnica', lista, T.aba, 'tecnica-aba')}<div class="tec-corpo" data-rola="tec">${corpo}</div></div>`;
 }
 ACOES['tecnica-aba'] = (k) => { S._tec.aba = k; atualizarJanela(); const c = $('[data-rola="tec"]'); if (c) c.scrollTop = 0; };
@@ -62,13 +62,28 @@ function tecIntegracao() {
 function tecPerfis() {
   return `<p class="suave">Cada perfil vê só as próprias telas. Toque numa tela para abrir.</p><table class="tabela matriz"><thead><tr><th scope="col">Tela</th>${P.perfis.map((p) => `<th scope="col" class="centro">${esc(p.nome)}</th>`).join('')}</tr></thead><tbody>
     ${M.telas.map((t) => `<tr><th scope="row"><button type="button" class="btn-link" data-acao="ir-tela" data-arg="${t.numero}">${t.numero}. ${esc(t.nome)}</button></th>${P.perfis.map((p) => `<td class="centro">${t.perfis.includes(p.id) ? icone('ok', 'Vê') : '<span class="so-leitor">Não vê</span><span aria-hidden="true">-</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table>
-    <ul class="lista-linhas">${P.perfis.map((p) => linhaLista({ titulo: esc(p.nome), sub: `${esc(p.quem)}. Vê: ${esc(p.ve)}. Não vê: ${esc(p.nao_ve)}.` })).join('')}</ul>`;
+    <ul class="lista-linhas">${P.perfis.map((p) => linhaLista({ titulo: esc(p.nome), sub: `${p.quem === p.nome ? "" : esc(p.quem) + ". "}Vê: ${esc(p.ve)}. Não vê: ${esc(p.nao_ve)}.` })).join('')}</ul>`;
 }
 function tecFalta() {
   return `<ul class="lista-linhas">${E.falta_decidir.map((f) => linhaLista({ titulo: esc(f.item), sub: esc(f.por_que), lado: chip(`Decide: ${f.quem}`) })).join('')}</ul>`;
 }
 
 // ---------- lista de telas com a situação de cada uma
+// Identidade visual: lida de modelo/identidade.json, a mesma fonte do bloco "Identidade" do estilo. Base do design system da conta.
+function tecIdentidade() {
+  const I = M.identidade;
+  const amostra = (v) => `<span class="amostra-cor" style="background:${esc(v)}" aria-hidden="true"></span><code>${esc(v)}</code>`;
+  const cores = I.cores.map((c) => `<tr><td data-rotulo="Papel">${esc(c.papel)}</td><td data-rotulo="Variável"><code>${esc(c.var)}</code></td><td data-rotulo="Claro" class="tabular">${amostra(c.claro)}</td><td data-rotulo="Escuro" class="tabular">${amostra(c.escuro)}</td></tr>`).join('');
+  const simbolo = [16, 32, 64].map((s) => `<span class="marca-simbolo" style="width:${s}px;height:${s}px" aria-hidden="true"></span>`).join('');
+  return `<section class="tec-grupo"><h3>Caráter</h3><p>${esc(I.carater)}</p></section>
+    <section class="tec-grupo"><h3>Símbolo e nome</h3><div class="ident-simbolo"><div class="ident-simbolo-amostra">${simbolo}<span class="forte">${esc(I.nome)}</span></div><p>${esc(I.simbolo)}</p></div></section>
+    <section class="tec-grupo"><h3>Cores, nos 2 temas</h3><table class="tabela tabela-lista ident-cores"><thead><tr><th scope="col">Papel</th><th scope="col">Variável</th><th scope="col">Tema claro</th><th scope="col">Tema escuro</th></tr></thead><tbody>${cores}</tbody></table></section>
+    <section class="tec-grupo"><h3>Fonte</h3><p><b>${esc(I.fonte.familia)}</b>, licença ${esc(I.fonte.licenca)}. Pesos ${I.fonte.pesos.join(', ')}. ${esc(I.fonte.numeros)}</p>
+      <p class="ident-pesos">${I.fonte.pesos.map((w) => `<span style="font-weight:${w}">Perícia 037, R$ 4.380,00, 08/12/2026 (${w})</span>`).join('')}</p>
+      <ul class="lista-marcada">${I.tamanhos.map((x) => `<li>${esc(x.uso)}: ${esc(x.px)} px</li>`).join('')}</ul></section>
+    <section class="tec-grupo"><h3>Forma</h3><p>${esc(I.forma)}</p><ul class="lista-marcada">${I.comuns.map((c) => `<li><code>${esc(c.var)}</code>: ${esc(c.valor)}. ${esc(c.papel)}.</li>`).join('')}</ul></section>
+    <section class="tec-grupo"><h3>Efeitos</h3><ul class="lista-marcada">${I.efeitos.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></section>`;
+}
 ACOES['lista-telas'] = () => abrirJanela({ titulo: 'Lista de telas', largura: 'larga', view: listaTelasView });
 function listaTelasView() {
   const vistas = M.telas.filter((t) => S.vistas['tela-' + t.numero]).length;

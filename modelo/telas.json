@@ -714,16 +714,19 @@
     "assistente",
     "financeiro"
    ],
-   "descricao": "Dados profissionais, empresa e regime tributário, equipe, assinatura, segurança e privacidade.",
+   "descricao": "Dados profissionais, dados para receber, empresa e regime tributário, equipe, assinatura, segurança e privacidade.",
    "funcionalidades": [
     "Dados profissionais",
+    "Dados para receber: banco em lista com busca, agência, conta, tipo e chave Pix validada pelo tipo",
     "Empresa e regime tributário, com mudança a partir de uma data, sem alterar o passado",
     "Equipe: convite por e-mail e papel em lista",
     "Assinatura",
     "Segurança",
-    "Privacidade: autorizações dadas, com \"Retirar\""
+    "Privacidade: autorizações dadas, com \"Retirar\"",
+    "Sobre: versão do aplicativo e quem desenvolveu"
    ],
    "acoes": [
+    "Salvar dados para receber",
     "Convidar",
     "Mudar regime",
     "Retirar autorização"
@@ -737,6 +740,16 @@
       "como_preencher": "Toque em \"Alterar\" para corrigir um dado.",
       "exemplo": "CREA-SC 999999-9.",
       "para_que": "Identificar você, assinar os documentos e mandar os avisos."
+     }
+    },
+    {
+     "id": "receber",
+     "titulo": "Dados para receber",
+     "ajuda": {
+      "para_que": "A plataforma usa estes dados na proposta de honorários e no pedido de alvará, para o juiz mandar pagar na sua conta.",
+      "o_que_e": "A conta em que você recebe os honorários e a chave Pix.",
+      "como_preencher": "Escolha o banco na lista; digite a agência com 4 dígitos e a conta com o dígito. Escolha o tipo da chave Pix antes de digitar a chave.",
+      "exemplo": "Banco do Brasil (001), agência 1234, conta corrente 56789-0, chave Pix do tipo CPF."
      }
     },
     {
@@ -785,12 +798,22 @@
       "como_preencher": "Toque em \"Retirar\" para cancelar uma autorização. A retirada vale na hora.",
       "exemplo": "Guardar a senha do TJSC no cofre."
      }
+    },
+    {
+     "id": "sobre",
+     "titulo": "Sobre",
+     "ajuda": {
+      "o_que_e": "A versão do aplicativo e quem o desenvolveu.",
+      "como_preencher": "Nada a preencher. Informe a versão quando pedir ajuda.",
+      "exemplo": "Versão 0.4, de 07/12/2026."
+     }
     }
    ]
   },
   {
    "numero": 14,
-   "nome": "Painel da plataforma", "nome_curto": "Painel",
+   "nome": "Painel da plataforma",
+   "nome_curto": "Painel",
    "parte": 2,
    "endereco": "painel",
    "perfis": [
@@ -828,7 +851,8 @@
   },
   {
    "numero": 15,
-   "nome": "Contas e assinaturas", "nome_curto": "Contas",
+   "nome": "Contas e assinaturas",
+   "nome_curto": "Contas",
    "parte": 2,
    "endereco": "contas",
    "perfis": [
@@ -857,7 +881,8 @@
   },
   {
    "numero": 16,
-   "nome": "Tribunais e leitores", "nome_curto": "Leitores",
+   "nome": "Tribunais e leitores",
+   "nome_curto": "Leitores",
    "parte": 2,
    "endereco": "leitores",
    "perfis": [
@@ -895,7 +920,8 @@
   },
   {
    "numero": 17,
-   "nome": "Modelos padrão e parâmetros", "nome_curto": "Parâmetros",
+   "nome": "Modelos padrão e parâmetros",
+   "nome_curto": "Parâmetros",
    "parte": 2,
    "endereco": "parametros",
    "perfis": [

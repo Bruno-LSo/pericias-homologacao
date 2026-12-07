@@ -1,0 +1,401 @@
+{
+ "carater": "Instrumento de precisão: limpo, frio, exato, com muito espaço.",
+ "cores": [
+  {
+   "var": "--fundo",
+   "papel": "Fundo da página",
+   "claro": "#F5F7FA",
+   "escuro": "#0B1220"
+  },
+  {
+   "var": "--superficie",
+   "papel": "Superfície: cartão, janela, topo e Caminho",
+   "claro": "#FFFFFF",
+   "escuro": "#111B2E"
+  },
+  {
+   "var": "--superficie-2",
+   "papel": "Superfície 2: campo, item de lista, faixa",
+   "claro": "#E9EDF3",
+   "escuro": "#0E1627"
+  },
+  {
+   "var": "--mesa",
+   "papel": "Mesa da tela do produto",
+   "claro": "#E9EDF3",
+   "escuro": "#0E1627"
+  },
+  {
+   "var": "--borda",
+   "papel": "Borda fina",
+   "claro": "#DCE2EA",
+   "escuro": "#1F2C44"
+  },
+  {
+   "var": "--borda-forte",
+   "papel": "Borda forte e borda de controle",
+   "claro": "#B8C2D0",
+   "escuro": "#33435F"
+  },
+  {
+   "var": "--borda-controle",
+   "papel": "Borda de controle: campo, botão de contorno, seletor (3:1 sobre a superfície)",
+   "claro": "#74819A",
+   "escuro": "#64769A"
+  },
+  {
+   "var": "--texto",
+   "papel": "Texto",
+   "claro": "#0E1726",
+   "escuro": "#E7ECF5"
+  },
+  {
+   "var": "--texto-suave",
+   "papel": "Texto suave",
+   "claro": "#55617A",
+   "escuro": "#9AA8C0"
+  },
+  {
+   "var": "--primario",
+   "papel": "Botão principal (fundo)",
+   "claro": "#0E1726",
+   "escuro": "#E7ECF5"
+  },
+  {
+   "var": "--primario-hover",
+   "papel": "Botão principal ao passar o ponteiro",
+   "claro": "#1C2A44",
+   "escuro": "#FFFFFF"
+  },
+  {
+   "var": "--primario-texto",
+   "papel": "Botão principal (texto)",
+   "claro": "#FFFFFF",
+   "escuro": "#0B1220"
+  },
+  {
+   "var": "--acento",
+   "papel": "Acento: passo atual, link, foco, linha ativa",
+   "claro": "#2B59E0",
+   "escuro": "#7C9BFF"
+  },
+  {
+   "var": "--acento-suave",
+   "papel": "Acento suave: fundo de item ativo",
+   "claro": "#E6ECFD",
+   "escuro": "rgb(124 155 255 / .14)"
+  },
+  {
+   "var": "--moldura",
+   "papel": "Moldura do aparelho (neutra)",
+   "claro": "#1E2533",
+   "escuro": "#05080F"
+  },
+  {
+   "var": "--veu",
+   "papel": "Fundo escurecido atrás da janela",
+   "claro": "rgb(14 23 38 / .42)",
+   "escuro": "rgb(3 6 12 / .62)"
+  },
+  {
+   "var": "--sombra-janela",
+   "papel": "Sombra da janela",
+   "claro": "0 18px 48px rgb(14 23 38 / .22)",
+   "escuro": "0 18px 48px rgb(0 0 0 / .5)"
+  },
+  {
+   "var": "--sombra-moldura",
+   "papel": "Sombra da moldura do aparelho",
+   "claro": "0 8px 24px rgb(14 23 38 / .16)",
+   "escuro": "0 8px 24px rgb(0 0 0 / .45)"
+  },
+  {
+   "var": "--esqueleto",
+   "papel": "Varredura do esqueleto de carregamento",
+   "claro": "rgb(255 255 255 / .55)",
+   "escuro": "rgb(255 255 255 / .05)"
+  },
+  {
+   "var": "--no_prazo",
+   "papel": "Estado: no prazo",
+   "claro": "#1F5FB8",
+   "escuro": "#8DB4FF"
+  },
+  {
+   "var": "--no_prazo-fundo",
+   "papel": "Estado: no prazo (fundo)",
+   "claro": "#E4EDFB",
+   "escuro": "#16274A"
+  },
+  {
+   "var": "--vence_breve",
+   "papel": "Estado: vence em breve; ajuste pedido",
+   "claro": "#8A5A00",
+   "escuro": "#F2C46B"
+  },
+  {
+   "var": "--vence_breve-fundo",
+   "papel": "Estado: vence em breve (fundo)",
+   "claro": "#FBF0D9",
+   "escuro": "#2B2614"
+  },
+  {
+   "var": "--vencido",
+   "papel": "Estado: vencido",
+   "claro": "#A3264B",
+   "escuro": "#F29BB5"
+  },
+  {
+   "var": "--vencido-fundo",
+   "papel": "Estado: vencido (fundo)",
+   "claro": "#FBE6EC",
+   "escuro": "#2E1A2A"
+  },
+  {
+   "var": "--sem_leitura",
+   "papel": "Estado: sem leitura; erro",
+   "claro": "#B42318",
+   "escuro": "#FF8F80"
+  },
+  {
+   "var": "--sem_leitura-fundo",
+   "papel": "Estado: sem leitura (fundo)",
+   "claro": "#FDE8E6",
+   "escuro": "#301A1F"
+  },
+  {
+   "var": "--concluido",
+   "papel": "Estado: concluído; aprovado",
+   "claro": "#1B7A4A",
+   "escuro": "#6FD69E"
+  },
+  {
+   "var": "--concluido-fundo",
+   "papel": "Estado: concluído (fundo)",
+   "claro": "#E2F3E9",
+   "escuro": "#12302A"
+  },
+  {
+   "var": "--fixo",
+   "papel": "Trecho fixo",
+   "claro": "#55617A",
+   "escuro": "#B4C0D2"
+  },
+  {
+   "var": "--fixo-fundo",
+   "papel": "Trecho fixo (fundo)",
+   "claro": "#ECEFF4",
+   "escuro": "#1A2438"
+  },
+  {
+   "var": "--variavel",
+   "papel": "Trecho variável",
+   "claro": "#0F6E78",
+   "escuro": "#6FD3DB"
+  },
+  {
+   "var": "--variavel-fundo",
+   "papel": "Trecho variável (fundo)",
+   "claro": "#DFF1F3",
+   "escuro": "#0F2B36"
+  },
+  {
+   "var": "--calculado",
+   "papel": "Trecho calculado",
+   "claro": "#4D6B14",
+   "escuro": "#BFDD7A"
+  },
+  {
+   "var": "--calculado-fundo",
+   "papel": "Trecho calculado (fundo)",
+   "claro": "#ECF3DD",
+   "escuro": "#1D2A1C"
+  },
+  {
+   "var": "--redigido",
+   "papel": "Trecho redigido",
+   "claro": "#4F5590",
+   "escuro": "#B9BDF0"
+  },
+  {
+   "var": "--redigido-fundo",
+   "papel": "Trecho redigido (fundo)",
+   "claro": "#ECEDF8",
+   "escuro": "#1E2140"
+  },
+  {
+   "var": "--julgamento",
+   "papel": "Trecho de julgamento",
+   "claro": "#5E43A8",
+   "escuro": "#C3B0F5"
+  },
+  {
+   "var": "--julgamento-fundo",
+   "papel": "Trecho de julgamento (fundo)",
+   "claro": "#EEE9F8",
+   "escuro": "#231E40"
+  },
+  {
+   "var": "--cam-tribunal",
+   "papel": "Camada Tribunal e fontes de fora",
+   "claro": "#5B4BA0",
+   "escuro": "#C3B0F5"
+  },
+  {
+   "var": "--cam-tribunal-f",
+   "papel": "Camada Tribunal (fundo)",
+   "claro": "#EEEBF8",
+   "escuro": "#231E40"
+  },
+  {
+   "var": "--cam-regras",
+   "papel": "Camada Regras e cálculos",
+   "claro": "#4D6B14",
+   "escuro": "#BFDD7A"
+  },
+  {
+   "var": "--cam-regras-f",
+   "papel": "Camada Regras (fundo)",
+   "claro": "#ECF3DD",
+   "escuro": "#1D2A1C"
+  },
+  {
+   "var": "--cam-banco",
+   "papel": "Camada Banco",
+   "claro": "#0F6E78",
+   "escuro": "#6FD3DB"
+  },
+  {
+   "var": "--cam-banco-f",
+   "papel": "Camada Banco (fundo)",
+   "claro": "#DFF1F3",
+   "escuro": "#0F2B36"
+  },
+  {
+   "var": "--cam-avisos",
+   "papel": "Camada Avisos",
+   "claro": "#8A5A00",
+   "escuro": "#F2C46B"
+  },
+  {
+   "var": "--cam-avisos-f",
+   "papel": "Camada Avisos (fundo)",
+   "claro": "#FBF0D9",
+   "escuro": "#2B2614"
+  },
+  {
+   "var": "--cam-tela",
+   "papel": "Camada Tela",
+   "claro": "#0E1726",
+   "escuro": "#E7ECF5"
+  },
+  {
+   "var": "--cam-tela-f",
+   "papel": "Camada Tela (fundo)",
+   "claro": "#E9EDF3",
+   "escuro": "#1A2438"
+  }
+ ],
+ "comuns": [
+  {
+   "var": "--fonte",
+   "papel": "Família de fonte",
+   "valor": "\"IBM Plex Sans\", Arial, Helvetica, sans-serif"
+  },
+  {
+   "var": "--raio",
+   "papel": "Raio de canto",
+   "valor": "10px"
+  },
+  {
+   "var": "--raio-peq",
+   "papel": "Raio de canto pequeno",
+   "valor": "6px"
+  },
+  {
+   "var": "--traco-icone",
+   "papel": "Traço dos ícones",
+   "valor": "1.5"
+  },
+  {
+   "var": "--t-rapido",
+   "papel": "Movimento rápido: realce, item de lista, saída da janela",
+   "valor": "120ms"
+  },
+  {
+   "var": "--t-tema",
+   "papel": "Troca de tema",
+   "valor": "160ms"
+  },
+  {
+   "var": "--t-medio",
+   "papel": "Movimento médio: entrada da janela, marcador do Caminho",
+   "valor": "200ms"
+  },
+  {
+   "var": "--t-lento",
+   "papel": "Movimento lento: troca de passo, linha do Por trás, contagem",
+   "valor": "240ms"
+  },
+  {
+   "var": "--curva",
+   "papel": "Curva do movimento",
+   "valor": "cubic-bezier(.2, 0, 0, 1)"
+  }
+ ],
+ "fonte": {
+  "familia": "IBM Plex Sans",
+  "licenca": "SIL Open Font License 1.1",
+  "pesos": [
+   400,
+   500,
+   600
+  ],
+  "subconjuntos": [
+   "latin",
+   "latin-ext"
+  ],
+  "numeros": "Algarismos de largura igual (tabular-nums) em valor, data, prazo e número de processo."
+ },
+ "tamanhos": [
+  {
+   "uso": "Rótulo de área e etiqueta",
+   "px": 11
+  },
+  {
+   "uso": "Texto suave e nota",
+   "px": 12
+  },
+  {
+   "uso": "Texto da página",
+   "px": 14
+  },
+  {
+   "uso": "Nome do passo",
+   "px": 17
+  },
+  {
+   "uso": "Título de janela",
+   "px": 17
+  },
+  {
+   "uso": "Título do cartão sem tela",
+   "px": "22 a 45"
+  }
+ ],
+ "forma": "Raio de 10 px (6 px no pequeno), borda de 1 px, sombra só na janela e na moldura do aparelho. Ícones de traço de 1,5 px, um conjunto só.",
+ "simbolo": "Quadrado de canto arredondado com um visto de traço reto no interior, encostado numa linha de base: conferido com precisão. Uma cor, sem degradê.",
+ "nome": "Perícias",
+ "rodape": "A linha de autoria fica em produto.json (assinatura) e aparece só no rodapé de Mais e em Minha conta, Sobre.",
+ "efeitos": [
+  "Troca de passo: a tela sai e a nova entra com desvanecer e deslize de 8 px na direção do avanço.",
+  "Por trás desta tela: a linha que liga as caixas se desenha da esquerda para a direita, e cada caixa ativa acende na ordem, com 60 ms entre elas.",
+  "Janela: entra com escala de 0,98 para 1; o fundo atrás escurece e desfoca de leve; sai mais rápido do que entra.",
+  "Caminho: o marcador do passo atual desliza até o novo passo.",
+  "Números: o número que muda conta do valor antigo ao novo em 240 ms, uma vez.",
+  "Carregando: esqueleto com varredura lenta e de baixo contraste.",
+  "Controles: realce de foco que cresce de 0 a 2 px; botão que afunda 1 px; item de lista com fundo que aparece em 120 ms; faixa Homologar que abre com altura animada.",
+  "Tema: as cores trocam em 160 ms.",
+  "Com movimento reduzido no aparelho, tudo vira troca imediata."
+ ]
+}

@@ -152,16 +152,17 @@ ACOES['aviso-horario'] = (v) => { S.app.avisos.pref.horario = v; avisar('Horári
 // =====================================================================
 function abasConta() {
   const l = [['dados', 'Dados']];
+  if (ehPerito()) l.push(['receber', 'Dados para receber']);
   if (S.perfil !== 'assistente') l.push(['regime', 'Empresa e regime']);
   if (ehPerito()) l.push(['equipe', 'Equipe'], ['assinatura', 'Assinatura']);
-  l.push(['seguranca', 'Segurança'], ['privacidade', 'Privacidade']);
+  l.push(['seguranca', 'Segurança'], ['privacidade', 'Privacidade'], ['sobre', 'Sobre']);
   return l;
 }
 function telaConta(ctx) {
   const Co = S.app.conta;
   const lista = abasConta();
   if (!lista.some(([k]) => k === Co.aba)) Co.aba = 'dados';
-  const f = { dados: contaDados, regime: contaRegime, equipe: contaEquipe, assinatura: contaAssinatura, seguranca: contaSeguranca, privacidade: contaPrivacidade }[Co.aba];
+  const f = { dados: contaDados, receber: contaReceber, sobre: contaSobre, regime: contaRegime, equipe: contaEquipe, assinatura: contaAssinatura, seguranca: contaSeguranca, privacidade: contaPrivacidade }[Co.aba];
   return { cabeca: `<div class="tela-titulo"><h1>Minha conta</h1></div>${abas(ctx, 'Partes da conta', lista, Co.aba, 'conta-aba')}`, miolo: f(ctx) };
 }
 ACOES['conta-aba'] = (k) => { S.app.conta.aba = k; renderTudo(); };
@@ -171,6 +172,67 @@ function contaDados() {
   if (ehPerito()) linhas.push(['Registro', D.perita.registro], ['Empresa', D.perita.empresa]);
   return `${tituloSecao(13, 'dados')}<dl class="resumo">${linhas.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     ${ehPerito() ? '<div class="linha-acoes"><button type="button" class="btn btn-secundario btn-peq" data-acao="ir-tela" data-arg="2">Editar os dados profissionais</button></div>' : ''}`;
+}
+// ---------- Dados para receber: banco em lista com busca, agência, conta, tipo e chave Pix validada pelo tipo.
+// Depois de salvo, aparece mascarado; "Mostrar" abre o número. Só o número é campo aberto.
+const TIPOS_CONTA = [['corrente', 'Conta corrente'], ['poupanca', 'Conta poupança']];
+const TIPOS_PIX = [['cpf', 'CPF'], ['cnpj', 'CNPJ'], ['email', 'E-mail'], ['telefone', 'Telefone celular'], ['aleatoria', 'Chave aleatória']];
+const EXEMPLO_PIX = { cpf: '000.000.000-00', cnpj: '00.000.000/0000-00', email: 'nome@dominio.com.br', telefone: '(48) 99999-0000', aleatoria: 'Copie a chave do aplicativo do banco' };
+const rotuloBanco = (c) => { const b = D.bancos.find((x) => x.codigo === c); return b ? `${b.codigo} ${b.nome}` : ''; };
+const nomeDe = (lista, v) => (lista.find(([k]) => k === v) || ['', ''])[1];
+function estadoReceber() {
+  const Co = S.app.conta;
+  return (Co.receber = Co.receber || { salvo: clone(D.conta_receber), ed: null, erros: {}, mostrar: false });
+}
+function contaReceber(ctx) {
+  const Rc = estadoReceber();
+  if (!Rc.ed) {
+    const s = Rc.salvo;
+    const ver = (x) => (Rc.mostrar ? x : R.mascarar(x));
+    const linhas = [['Banco', rotuloBanco(s.banco)], ['Agência', ver(s.agencia)], ['Conta', `${ver(s.conta)}, ${nomeDe(TIPOS_CONTA, s.tipo).toLowerCase()}`],
+      ['Chave Pix', `${nomeDe(TIPOS_PIX, s.pix_tipo)}: ${ver(s.pix)}`]];
+    return `${tituloSecao(13, 'receber')}<dl class="resumo">${linhas.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd class="tabular">${esc(x)}</dd></div>`).join('')}</dl>
+      <div class="linha-acoes"><button type="button" class="btn btn-secundario btn-peq" data-acao="receber-mostrar" aria-pressed="${Rc.mostrar}">${Rc.mostrar ? 'Ocultar' : 'Mostrar'}</button>
+      <button type="button" class="btn btn-secundario btn-peq" data-acao="receber-alterar">Alterar</button></div>`;
+  }
+  const d = Rc.ed, e = Rc.erros;
+  const lista = `<datalist id="${ctx.id('bancos')}">${D.bancos.map((b) => `<option value="${esc(b.codigo + ' ' + b.nome)}"></option>`).join('')}</datalist>`;
+  return `${tituloSecao(13, 'receber')}<form class="grade-form" data-enviar="receber-salvar" novalidate>
+    ${campo(ctx, { nome: 'banco', rotulo: 'Banco', valor: d.banco_texto, erro: e.banco, dica: `Digite o código ou o nome para buscar entre ${num(D.bancos.length)} bancos.`, attrs: `data-campo="rc.banco_texto" list="${ctx.id('bancos')}" autocomplete="off"`, classe: 'largo' })}${lista}
+    ${campo(ctx, { nome: 'agencia', rotulo: 'Agência', valor: d.agencia, erro: e.agencia, dica: '4 dígitos, sem o dígito.', attrs: 'data-campo="rc.agencia" inputmode="numeric" maxlength="4" autocomplete="off"' })}
+    ${campo(ctx, { nome: 'conta', rotulo: 'Conta com dígito', valor: d.conta, erro: e.conta, dica: 'Exemplo: 56789-0.', attrs: 'data-campo="rc.conta" autocomplete="off"' })}
+    ${campo(ctx, { nome: 'tipo', rotulo: 'Tipo de conta', valor: d.tipo, opcoes: TIPOS_CONTA, attrs: 'data-mudar="rc-campo" data-nome="tipo"' })}
+    ${campo(ctx, { nome: 'pix_tipo', rotulo: 'Tipo da chave Pix', valor: d.pix_tipo, vazio: 'Escolha', opcoes: TIPOS_PIX, erro: e.pix_tipo, attrs: 'data-mudar="rc-campo" data-nome="pix_tipo"' })}
+    ${campo(ctx, { nome: 'pix', rotulo: 'Chave Pix', valor: d.pix, erro: e.pix, dica: d.pix_tipo ? `Exemplo: ${EXEMPLO_PIX[d.pix_tipo]}.` : 'Escolha o tipo da chave primeiro.', attrs: `data-campo="rc.pix" autocomplete="off" ${d.pix_tipo ? '' : 'disabled'}`, classe: 'largo' })}
+    <div class="linha-acoes largo"><button type="button" class="btn btn-texto btn-peq" data-acao="receber-cancelar">Cancelar</button><button type="submit" class="btn btn-primario btn-peq">Salvar</button></div>
+  </form>`;
+}
+ACOES['receber-mostrar'] = () => { const Rc = estadoReceber(); Rc.mostrar = !Rc.mostrar; renderTudo(); };
+ACOES['receber-alterar'] = () => { const Rc = estadoReceber(); Rc.ed = { ...clone(Rc.salvo), banco_texto: rotuloBanco(Rc.salvo.banco) }; Rc.erros = {}; renderTudo(); };
+ACOES['receber-cancelar'] = () => { const Rc = estadoReceber(); Rc.ed = null; Rc.erros = {}; renderTudo(); };
+CAMPOS['rc.*'] = (el) => { estadoReceber().ed[el.dataset.campo.slice(3)] = el.value; };
+ACOES['rc-campo'] = (v, el) => { const Rc = estadoReceber(); Rc.ed[el.dataset.nome] = v; if (el.dataset.nome === 'pix_tipo') { Rc.ed.pix = ''; delete Rc.erros.pix; } renderTudo(); };
+ACOES['receber-salvar'] = () => {
+  const Rc = estadoReceber();
+  const d = Rc.ed;
+  const erros = {};
+  const txt = String(d.banco_texto || '').trim().toLowerCase();
+  const banco = D.bancos.find((b) => `${b.codigo} ${b.nome}`.toLowerCase() === txt || b.codigo === txt || b.nome.toLowerCase() === txt);
+  if (!banco) erros.banco = 'Escolha o banco na lista.';
+  const ag = R.validarAgencia(d.agencia); if (!ag.ok) erros.agencia = ag.msg;
+  const ct = R.validarConta(d.conta); if (!ct.ok) erros.conta = ct.msg;
+  const px = R.validarPix(d.pix_tipo, d.pix); if (!d.pix_tipo) erros.pix_tipo = 'Escolha o tipo da chave Pix na lista.'; else if (!px.ok) erros.pix = px.msg;
+  Rc.erros = erros;
+  if (Object.keys(erros).length) { renderTudo(); return; }
+  Rc.salvo = { banco: banco.codigo, agencia: ag.valor, conta: ct.valor, tipo: d.tipo, pix_tipo: d.pix_tipo, pix: px.valor };
+  Rc.ed = null; Rc.mostrar = false;
+  renderTudo();
+  avisar('Dados para receber salvos.');
+};
+// Sobre: versão do aplicativo e a única menção a quem desenvolveu, discreta.
+function contaSobre() {
+  return `${tituloSecao(13, 'sobre')}<dl class="resumo"><div><dt>Aplicativo</dt><dd>${esc(P.nome)}</dd></div><div><dt>Versão</dt><dd class="tabular">${esc(P.versao)}, de ${esc(P.data)}</dd></div></dl>
+    <p class="rodape-autoria">${esc(P.assinatura)}</p>`;
 }
 function contaRegime() {
   const lista = [...S.app.dinheiro.regime].reverse();

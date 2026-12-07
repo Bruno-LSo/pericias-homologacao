@@ -38,7 +38,7 @@ PERIODOS = {'mensal': 1, 'trimestral': 3, 'anual': 12}
 
 def carregar():
     m = {}
-    for nome in ['produto', 'telas', 'fluxo', 'banco', 'ecossistema', 'dados', 'dados2']:
+    for nome in ['produto', 'telas', 'fluxo', 'banco', 'ecossistema', 'dados', 'dados2', 'identidade']:
         m[nome] = json.loads((MODELO / f'{nome}.json').read_text(encoding='utf-8'))
     m['telas'] = m['telas']['telas']
     repetidas = set(m['dados']) & set(m['dados2'])
@@ -260,6 +260,33 @@ def validar(m):
     return erros
 
 
+def bloco_identidade(css):
+    """Lê o bloco "Identidade" de src/estilo.css: {tema: {variável: valor}}."""
+    ini, fim = css.index('/* ===== Identidade: início'), css.index('/* ===== Identidade: fim')
+    bloco = css[ini:fim]
+    temas = {}
+    for nome, corpo in re.findall(r'(:root|\[data-tema="escuro"\])\s*\{([^}]*)\}', bloco):
+        temas['claro' if nome == ':root' else 'escuro'] = dict(re.findall(r'(--[\w-]+):\s*([^;]+);', corpo))
+    return temas, css[:ini] + css[fim:]
+
+
+def validar_identidade(ident, css):
+    """O bloco do CSS e modelo/identidade.json têm os mesmos valores; nenhuma cor fica fora do bloco."""
+    erros = []
+    temas, fora = bloco_identidade(css)
+    for c in ident['cores']:
+        for tema in ('claro', 'escuro'):
+            if temas.get(tema, {}).get(c['var']) != c[tema]:
+                erros.append(f"identidade: {c['var']} ({tema}) difere entre estilo.css e identidade.json")
+    for c in ident['comuns']:
+        if temas.get('claro', {}).get(c['var']) != c['valor']:
+            erros.append(f"identidade: {c['var']} difere entre estilo.css e identidade.json")
+    soltas = re.findall(r'#[0-9A-Fa-f]{3,8}\b|rgba?\(', fora)
+    if soltas:
+        erros.append(f'identidade: cor escrita fora do bloco no estilo.css: {soltas[:5]}')
+    return erros
+
+
 def esc(s):
     return html.escape(str(s), quote=True)
 
@@ -346,7 +373,8 @@ def json_seguro(obj):
 
 def montar():
     m = carregar()
-    erros = validar(m)
+    css = (SRC / 'estilo.css').read_text(encoding='utf-8')
+    erros = validar(m) + validar_identidade(m['identidade'], css)
     if erros:
         for e in erros:
             print('ERRO no modelo:', e, file=sys.stderr)
@@ -354,12 +382,16 @@ def montar():
     prod = m['produto']
     svg, faixas, legenda = gerar_svg(m)
     modelo_js = {'produto': prod, 'telas': m['telas'], 'fluxo': m['fluxo'], 'dados': m['dados'], 'banco': m['banco'],
-                 'ecossistema': m['ecossistema'], 'parametros': m['parametros'], 'vistoria': m['vistoria']}
+                 'ecossistema': m['ecossistema'], 'parametros': m['parametros'], 'vistoria': m['vistoria'], 'identidade': m['identidade']}
     js = '\n'.join((SRC / f).read_text(encoding='utf-8') for f in ORDEM_JS)
     if '</script' in js.lower():
         print('ERRO: o código tem "</script"', file=sys.stderr)
         return 1
-    css = (SRC / 'estilo.css').read_text(encoding='utf-8')
+    # Símbolo da marca embutido (máscara do CSS e ícone da aba): a página abre igual por arquivo local e pelo GitHub Pages.
+    def svg_uri(nome):
+        return 'data:image/svg+xml;base64,' + base64.b64encode((RAIZ / 'marca' / nome).read_bytes()).decode('ascii')
+    for nome in sorted(set(re.findall(r'url\("marca/([\w-]+\.svg)"\)', css))):
+        css = css.replace(f'url("marca/{nome}")', f'url("{svg_uri(nome)}")')
     # Fontes embutidas: a página abre igual por arquivo local e pelo GitHub Pages.
     for fonte in sorted((RAIZ / 'fonts').glob('*.woff2')):
         dado = base64.b64encode(fonte.read_bytes()).decode('ascii')
@@ -373,7 +405,8 @@ def montar():
         '{{OPCOES_PERFIL}}': ''.join(f'<option value="{p["id"]}">{esc(p["nome"])}</option>' for p in prod['perfis']),
         '{{SVG}}': svg, '{{FAIXAS}}': faixas, '{{LEGENDA}}': legenda,
         '{{MODELO}}': json_seguro(modelo_js), '{{MUNICIPIOS}}': json_seguro(m['municipios']['municipios']),
-        '{{CSS}}': css, '{{JS}}': js,
+        '{{CSS}}': css, '{{JS}}': js, '{{FAVICON}}': svg_uri('favicon.svg'),
+        '{{COR_FUNDO}}': next(c['claro'] for c in m['identidade']['cores'] if c['var'] == '--fundo'),
     }
     pagina = (SRC / 'pagina.html').read_text(encoding='utf-8')
     for k in GRANDES:

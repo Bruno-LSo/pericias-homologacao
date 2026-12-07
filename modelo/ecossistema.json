@@ -292,7 +292,7 @@
   {
    "evento": "Leitura não conferida ou tela do tribunal mudou",
    "quando": "Na hora",
-   "para": "HoldUp e perito",
+   "para": "Administrador da plataforma e perito",
    "canal": "E-mail e painel"
   },
   {
@@ -381,12 +381,12 @@
   },
   {
    "item": "Alíquota da CBS de 2027",
-   "quem": "HoldUp",
+   "quem": "Administrador da plataforma",
    "por_que": "Depende de resolução do Senado. Até lá, a conta de 2027 do lucro presumido fica \"regra em revisão\"."
   },
   {
    "item": "Requisitos de arquivo de cada tribunal",
-   "quem": "HoldUp",
+   "quem": "Administrador da plataforma",
    "por_que": "Os valores desta página são exemplo. Cada requisito entra com a fonte e a data, a começar pelo TJSC."
   },
   {

@@ -28,8 +28,16 @@ def test_sem_nome_de_fornecedor_de_modelo():
     assert 'claude' not in texto().lower()
 
 
+def sem_dados_embutidos(t):
+    # fonte e símbolo vão em base64; um trecho de base64 pode parecer token por acaso. O SVG é decodificado e conferido; a fonte é binária.
+    import base64
+    svgs = [base64.b64decode(x).decode('utf-8') for x in re.findall(r'data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)', t)]
+    return re.sub(r'data:(?:font/woff2|image/svg\+xml);base64,[A-Za-z0-9+/=]+', 'data:embutido', t) + '\n'.join(svgs)
+
+
 def test_sem_segredo_e_so_a_chave_publica():
-    t = texto()
+    t = sem_dados_embutidos(texto())
+    assert 'data:embutido' in t
     for padrao in [r'eyJ[A-Za-z0-9_-]{10,}', r'sk-ant-', r'sk-[A-Za-z0-9]{20}', r'ghp_', r'AIza', r'AKIA', r'PWD=', r'service_role']:
         assert not re.search(padrao, t), padrao
     assert re.findall(r'sb_(?:publishable|secret)_[A-Za-z0-9_-]+', t) == [CHAVE_PUBLICA]

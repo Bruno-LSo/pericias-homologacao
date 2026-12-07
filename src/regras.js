@@ -69,6 +69,45 @@
     return { ok: true, valor: s };
   }
 
+  // ---------- dados para receber: agência, conta com dígito e chave Pix validada pelo tipo
+  function validarAgencia(entrada) {
+    const d = soDigitos(entrada);
+    if (!/^\d{4}$/.test(d)) return { ok: false, msg: 'Digite a agência com 4 dígitos, sem o dígito. Exemplo: 1234.' };
+    return { ok: true, valor: d };
+  }
+  // Conta: número e dígito, separados por hífen. O dígito pode ser X.
+  function validarConta(entrada) {
+    const s = String(entrada || '').trim().toUpperCase().replace(/\s/g, '');
+    const m = s.match(/^(\d{1,12})-?([\dX])$/);
+    if (!m || s.replace(/\D/g, '').length < 2) return { ok: false, msg: 'Digite a conta com o dígito. Exemplo: 56789-0.' };
+    return { ok: true, valor: `${m[1]}-${m[2]}` };
+  }
+  // tipo: cpf, cnpj, email, telefone ou aleatoria. Devolve a chave no formato que o Pix usa.
+  function validarPix(tipo, entrada) {
+    const s = String(entrada || '').trim();
+    if (tipo === 'cpf') { const r = validarCPF(s); return r.ok ? r : { ok: false, msg: 'Chave do tipo CPF: ' + r.msg.charAt(0).toLowerCase() + r.msg.slice(1) }; }
+    if (tipo === 'cnpj') { const r = validarCNPJ(s); return r.ok ? r : { ok: false, msg: 'Chave do tipo CNPJ: ' + r.msg.charAt(0).toLowerCase() + r.msg.slice(1) }; }
+    if (tipo === 'email') return validarEmail(s);
+    if (tipo === 'telefone') {
+      let d = soDigitos(s);
+      if (d.length === 13 && d.startsWith('55')) d = d.slice(2);
+      if (!/^[1-9]{2}9\d{8}$/.test(d)) return { ok: false, msg: 'Chave do tipo telefone: DDD e celular com 9 dígitos. Exemplo: (48) 99999-0000.' };
+      return { ok: true, valor: '+55' + d };
+    }
+    if (tipo === 'aleatoria') {
+      const c = s.toLowerCase();
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(c)) return { ok: false, msg: 'Chave aleatória tem 32 letras e números em 5 grupos. Copie a chave do aplicativo do banco.' };
+      return { ok: true, valor: c };
+    }
+    return { ok: false, msg: 'Escolha o tipo da chave Pix na lista.' };
+  }
+  // Mostra só o começo e o fim; o resto vira pontos. Usado depois de salvar.
+  function mascarar(s, inicio = 2, fim = 2) {
+    const t = String(s || '');
+    if (t.length <= inicio + fim) return '•'.repeat(t.length);
+    return t.slice(0, inicio) + '•'.repeat(t.length - inicio - fim) + t.slice(-fim);
+  }
+
   // Estado do prazo a partir das datas ISO (aaaa-mm-dd). Uma regra para todas as telas.
   function estadoPrazo(fim, hoje) {
     const dias = Math.round((Date.parse(fim + 'T00:00:00Z') - Date.parse(hoje + 'T00:00:00Z')) / 86400000);
@@ -102,7 +141,7 @@
   }
 
   const Regras = {
-    soDigitos, validarCPF, validarCNPJ, validarTelefone, validarCEP, validarEmail,
+    soDigitos, validarCPF, validarCNPJ, validarTelefone, validarCEP, validarEmail, validarAgencia, validarConta, validarPix, mascarar,
     estadoPrazo, diasAte, moeda, data, dataCurta, mascaraCPF, mascaraCNPJ, mascaraCEP, mascaraTelefone
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = Regras;

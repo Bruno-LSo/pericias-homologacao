@@ -15,7 +15,8 @@ const L = { modo: '', enc: null, agendado: 0, lado: false, ladoCabe: false };
 function renderCasca() {
   document.documentElement.dataset.tema = S.tema;
   document.documentElement.style.colorScheme = S.tema === 'escuro' ? 'dark' : 'light';
-  $('meta[name="theme-color"]').setAttribute('content', S.tema === 'escuro' ? '#0B1822' : '#EFEBE3');
+  // a cor da barra do navegador vem da identidade (variável --fundo), nunca escrita aqui
+  $('meta[name="theme-color"]').setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--fundo').trim());
   $('#sel-perfil').value = S.perfil;
 }
 // O que não cabe sai em ordem: nome longo, a palavra "Perfil" e a versão, e por fim o perfil (vai para "Mais").
@@ -42,7 +43,7 @@ function topoMaisView() {
     ['guia', 'Guia', 'Como usar esta página, em 3 passos'],
     ['tema', S.tema === 'escuro' ? 'Tema claro' : 'Tema escuro', 'Troca as cores da página e das telas']
   ];
-  return `${perfil}<ul class="lista-simples">${itens.map(([a, t, d]) => `<li><button type="button" class="linha-botao" data-acao="${a}"><span><span class="forte">${esc(t)}</span><br><span class="suave">${esc(d)}</span></span></button></li>`).join('')}</ul><p class="suave">${esc(P.aviso_ficticio)}</p>`;
+  return `${perfil}<ul class="lista-simples">${itens.map(([a, t, d]) => `<li><button type="button" class="linha-botao" data-acao="${a}"><span><span class="forte">${esc(t)}</span><br><span class="suave">${esc(d)}</span></span></button></li>`).join('')}</ul><p class="suave">${esc(P.aviso_ficticio)}</p><p class="rodape-autoria">${esc(P.assinatura)}</p>`;
 }
 ACOES['topo-perfil'] = (v) => { S.perfil = v; guardar(); log('perfil: ' + v); renderTudo(); };
 ACOES.tema = () => { S.tema = S.tema === 'escuro' ? 'claro' : 'escuro'; guardar(); renderTudo(); };

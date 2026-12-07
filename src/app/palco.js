@@ -178,7 +178,7 @@ function renderApp(ctx, n) {
   const usuario = S.perfil === 'perito' ? D.perita.nome : perfil.nome;
   return `<div class="app">
     <header class="app-topo">
-      <a class="app-marca" href="#tela-${perfil.tela_inicial}" aria-label="${esc(P.nome)}, tela inicial"><span class="marca-simbolo" aria-hidden="true"></span><span class="app-nome">${esc(P.nome)}</span></a>
+      <a class="app-marca" href="#tela-${perfil.tela_inicial}" aria-label="${esc(P.nome)}, tela inicial"><span class="marca-simbolo" aria-hidden="true"></span><span class="app-nome">${esc(P.nome_curto)}</span></a>
       <nav class="app-nav" aria-label="Menu principal">${linksTopo}</nav>
       <button type="button" class="app-usuario" data-acao="app-mais" title="${esc(perfil.nome)}">${esc(usuario)}</button>
     </header>

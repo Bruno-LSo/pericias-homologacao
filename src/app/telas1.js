@@ -10,7 +10,7 @@ function telaEntrar(ctx) {
   const perfis = P.perfis.map((p) => `<button type="button" class="btn btn-secundario demo-perfil" data-acao="preencher-demo" data-arg="${p.id}">${esc(p.nome)}</button>`).join('');
   return `<div class="entrar">
     <section class="cartao entrar-form" aria-labelledby="${ctx.id('entrar-t')}">
-      <div class="entrar-marca"><span class="marca-simbolo grande" aria-hidden="true"></span><div><p class="entrar-produto">${esc(P.nome)}</p><p class="suave">${esc(P.assinatura)}</p></div></div>
+      <div class="entrar-marca"><span class="marca-simbolo grande" aria-hidden="true"></span><p class="entrar-produto">${esc(P.nome_curto)}</p></div>
       <div class="secao-topo"><h1 id="${ctx.id('entrar-t')}">Acesso à conta</h1>${botaoAjuda(1, 'login')}</div>
       <form data-enviar="login" novalidate>
         ${campo(ctx, { nome: 'email', rotulo: 'E-mail', tipo: 'email', valor: Lg.email, attrs: 'data-campo="login.email" autocomplete="username" inputmode="email"' })}
@@ -328,7 +328,7 @@ function conectarView(ctx, origem) {
       ${impl ? `<div class="alerta alerta-aviso" role="status"><b>Leitura em implantação.</b> O leitor do ${esc(trib.sistema)} ainda não está pronto. Enquanto isso, a plataforma confere o DJEN todo dia e aceita a planilha exportada do tribunal.</div>` : ''}
       <div class="grade-campos">
       ${campo(ctx, { nome: `usuario-${origem}`, rotulo: `Usuário no ${trib.sigla}`, valor: c.usuario, attrs: 'data-campo="conectar.usuario" autocomplete="off"' })}
-      ${campo(ctx, { nome: `senha-${origem}`, rotulo: `Senha do ${trib.sigla}`, tipo: 'password', valor: c.senha, dica: 'A senha vai para o cofre. Ninguém vê a senha, nem a HoldUp.', attrs: 'data-campo="conectar.senha" autocomplete="new-password"' })}
+      ${campo(ctx, { nome: `senha-${origem}`, rotulo: `Senha do ${trib.sigla}`, tipo: 'password', valor: c.senha, dica: 'A senha vai para o cofre. Ninguém vê a senha, nem a equipe da plataforma.', attrs: 'data-campo="conectar.senha" autocomplete="new-password"' })}
       </div>
       ${forma}
       <label class="check"><input type="checkbox" data-campo="conectar.autorizo" ${c.autorizo ? 'checked' : ''}> Autorizo a plataforma a guardar a senha no cofre e a usar a senha só para ler os meus processos.</label>
@@ -565,7 +565,7 @@ ACOES['trocar-senha'] = (sigla) => abrirJanela({
     <div class="campo"><label for="nova-senha">Senha nova</label><input id="nova-senha" type="password" autocomplete="new-password" autofocus></div>
     <div class="campo"><label for="nova-senha2">Repita a senha nova</label><input id="nova-senha2" type="password" autocomplete="new-password"></div>
     <p class="campo-erro" id="senha-erro" hidden></p>
-    <p class="suave">A senha vai para o cofre. Ninguém vê a senha, nem a HoldUp.</p>
+    <p class="suave">A senha vai para o cofre. Ninguém vê a senha, nem a equipe da plataforma.</p>
     <div class="janela-acoes"><button type="submit" class="btn btn-primario">Salvar senha</button></div></form>`
 });
 ACOES['senha-salvar'] = (sigla) => {

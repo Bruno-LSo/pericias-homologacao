@@ -29,6 +29,6 @@ window.addEventListener('hashchange', () => {
   } catch (err) {
     console.error('[homologacao] falha ao iniciar', err);
     const p = document.getElementById('palco');
-    if (p) p.innerHTML = '<p class="alerta alerta-erro" role="alert">A página não abriu. Recarregue. Se repetir, avise a HoldUp.</p>';
+    if (p) p.innerHTML = '<p class="alerta alerta-erro" role="alert">A página não abriu. Recarregue. Se repetir, avise quem enviou o link.</p>';
   }
 })();

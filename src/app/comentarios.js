@@ -1,5 +1,5 @@
 // src/app/comentarios.js
-// Homologação (Aprovo, Pedir ajuste, Comentar) e o envio dos comentários para a HoldUp.
+// Homologação (Aprovo, Pedir ajuste, Comentar) e o envio dos comentários para a equipe do projeto.
 // Sem conexão, o comentário fica guardado neste aparelho e é reenviado com espera crescente.
 'use strict';
 

@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F7F5F0">
+<meta name="theme-color" content="{{COR_FUNDO}}">
+<link rel="icon" type="image/svg+xml" href="{{FAVICON}}">
 <title>{{NOME}}: homologação</title>
 <style>
 {{CSS}}
@@ -20,8 +21,6 @@
 <!-- Topo da página de homologação: marca, perfil e "Mais". A marca do produto aparece só dentro da moldura. -->
 <header id="topo" class="topo">
   <div class="topo-marca">
-    <img class="logo logo-claro" src="marca/holdup-simbolo-cor.svg" alt="" width="18" height="25">
-    <img class="logo logo-escuro" src="marca/holdup-simbolo-negativo.svg" alt="" width="18" height="25">
     <p class="topo-nome"><span class="nome-longo">Homologação da {{NOME}}</span><span class="nome-curto">Homologação</span> <span class="topo-versao">versão {{VERSAO}}</span></p>
   </div>
   <div class="topo-itens">
@@ -68,7 +67,7 @@
   </div>
 </div>
 <template id="legenda-tipos"><ul class="legenda-tipos" aria-label="Tipos de passo">{{LEGENDA}}</ul></template>
-<p class="so-leitor">{{AVISO}} {{NOME}}, {{ASSINATURA}}.</p>
+<p class="so-leitor">{{AVISO}}</p>
 
 <!-- Janela única: nunca abre uma janela sobre outra; o conteúdo troca dentro dela, com "Voltar" -->
 <dialog id="janela" class="janela" aria-labelledby="janela-titulo">

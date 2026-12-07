@@ -152,7 +152,7 @@ ACOES['mudanca-aplicar'] = (id) => {
   velhas.forEach((p) => { p.fim = m.aplicar.fim_antiga; });
   const base = velhas[velhas.length - 1];
   F_.params.push({ ...base, ...m.aplicar.nova, id: `${m.aplicar.chave}@${m.aplicar.nova.inicio}`, fim: '', nota: `Aplicada em ${R.data(HOJE)} pela mudança detectada em ${R.data(m.detectada)}`, conferido_em: HOJE });
-  Object.assign(m, { situacao: 'aplicada', aplicada_em: HOJE, por: 'HoldUp' });
+  Object.assign(m, { situacao: 'aplicada', aplicada_em: HOJE, por: 'Administrador da plataforma' });
   F_.versao += 1;
   atingidas.forEach((p) => { p.recalculoMudanca = { em: HOJE, antes: antes.get(p.id), depois: calcParcela(p).calc.total, motivo: m.depois }; });
   S.app.admin.trilha.unshift({ id: 't' + Date.now().toString(36), quando: `${HOJE} 11:00`, conta: '-', quem: 'Administrador', acao: 'Regra fiscal aplicada', objeto: m.aplicar.chave, resultado: `Versão ${F_.versao}; ${plural(atingidas.length, 'parcela recalculada', 'parcelas recalculadas')}` });

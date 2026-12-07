@@ -89,7 +89,7 @@
    "antes": "CBS de teste em 2026: 0,9% (LC 214/2025, art. 346).",
    "depois": "CBS de 2027 pela alíquota de referência fixada por resolução do Senado (LC 214/2025, arts. 347 e 349). Valor ainda não conferido.",
    "atinge": {"regime": "lucro_presumido", "desde": "2027-01-01", "motivo": "Mudança fiscal em análise: a alíquota da CBS de 2027 depende de resolução do Senado e ainda não foi conferida."}},
-  {"id": "mf-reducao-ir", "fonte": "ff2", "detectada": "2026-01-02", "regra": "irpf_reducao_mensal_ate", "situacao": "aplicada", "aplicada_em": "2026-01-05", "por": "HoldUp",
+  {"id": "mf-reducao-ir", "fonte": "ff2", "detectada": "2026-01-02", "regra": "irpf_reducao_mensal_ate", "situacao": "aplicada", "aplicada_em": "2026-01-05", "por": "Administrador da plataforma",
    "antes": "Sem redução do IR mensal.",
    "depois": "Lei 15.270/2025: redução do IR mensal para rendimento de até R$ 7.350,00, a partir de janeiro de 2026.",
    "regras_novas": ["irpf_reducao_mensal_ate", "irpf_reducao_mensal_transicao"]}
@@ -250,5 +250,29 @@
   {"id": "m11", "nome": "Laudo de inspeção predial", "versao": 1, "vigencia": "2026-08-30", "fonte": "NBR 16747"},
   {"id": "m14", "nome": "Resposta a pedido de esclarecimentos", "versao": 1, "vigencia": "2026-03-01", "fonte": "CPC, art. 477, § 2º"},
   {"id": "m16", "nome": "Declínio da nomeação", "versao": 1, "vigencia": "2026-03-01", "fonte": "CPC, art. 157"}
- ]
+ ],
+ "bancos_origem": "20 bancos de exemplo, com o código de compensação; a lista inteira vem do Banco Central e é conferida na fonte.",
+ "bancos": [
+  {"codigo": "001", "nome": "Banco do Brasil"},
+  {"codigo": "033", "nome": "Santander"},
+  {"codigo": "041", "nome": "Banrisul"},
+  {"codigo": "070", "nome": "BRB, Banco de Brasília"},
+  {"codigo": "077", "nome": "Banco Inter"},
+  {"codigo": "085", "nome": "Ailos"},
+  {"codigo": "104", "nome": "Caixa Econômica Federal"},
+  {"codigo": "136", "nome": "Unicred"},
+  {"codigo": "208", "nome": "BTG Pactual"},
+  {"codigo": "212", "nome": "Banco Original"},
+  {"codigo": "237", "nome": "Bradesco"},
+  {"codigo": "260", "nome": "Nu Pagamentos"},
+  {"codigo": "290", "nome": "PagSeguro"},
+  {"codigo": "318", "nome": "Banco BMG"},
+  {"codigo": "336", "nome": "Banco C6"},
+  {"codigo": "341", "nome": "Itaú Unibanco"},
+  {"codigo": "389", "nome": "Banco Mercantil do Brasil"},
+  {"codigo": "422", "nome": "Banco Safra"},
+  {"codigo": "748", "nome": "Sicredi"},
+  {"codigo": "756", "nome": "Sicoob"}
+ ],
+ "conta_receber": {"banco": "756", "agencia": "3021", "conta": "48217-3", "tipo": "corrente", "pix_tipo": "email", "pix": "ana.perita@example.com"}
 }

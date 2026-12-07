@@ -250,7 +250,7 @@
   {
    "nome": "administrador",
    "grupo": "conta",
-   "para_que": "Pessoa da HoldUp com acesso ao painel",
+   "para_que": "Pessoa da equipe da plataforma com acesso ao painel",
    "campos": "usuário, desde",
    "le": "Administrador",
    "grava": "Administrador"
