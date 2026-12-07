@@ -243,7 +243,18 @@ body[data-modo="estreito"] .linha-passo, body[data-modo="deitado"] .linha-passo 
 .mesa { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--mesa); border-radius: 12px; box-shadow: inset 0 0 0 1px var(--mesa-borda); }
 .mesa-cab { flex: none; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between; padding: 6px 8px 6px 12px; }
 .mesa-cab .area-rotulo { color: var(--mesa-texto); }
-.mesa-controles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; margin-left: auto; }
+.mesa-controles { flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: flex-end; }
+.mesa-tela-ctl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+/* "Homologar" separado, à direita, depois de um traço fino */
+.mesa-controles .btn-homologar { margin-left: 4px; position: relative; }
+.mesa-tela-ctl + .btn-homologar::before { content: ""; position: absolute; left: -8px; top: 4px; bottom: 4px; border-left: 1px solid var(--mesa-borda); }
+/* seletor único de aparelho: as opções coladas numa peça só; a opção em uso fica marcada */
+.seg-aparelho { display: inline-flex; align-items: stretch; border: 1px solid var(--mesa-texto); border-radius: 8px; overflow: hidden; }
+.seg-opcao { display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent; color: var(--texto); padding: 5px 11px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 32px; white-space: nowrap; }
+.seg-opcao + .seg-opcao { border-left: 1px solid var(--mesa-borda); }
+.seg-opcao[aria-pressed="true"] { background: var(--superficie); box-shadow: inset 0 -2px 0 var(--foco); }
+.seg-opcao:focus-visible { outline-offset: -3px; }
+.expansao-barra .seg-aparelho { border-color: var(--borda-forte); }
 .mesa .btn-pagina { border-color: var(--mesa-texto); color: var(--texto); }
 .btn-homologar { gap: 6px; }
 .hom-estado { font-weight: 400; font-size: 12px; color: var(--texto-suave); }
@@ -252,13 +263,14 @@ body[data-modo="estreito"] .mesa-controles .rotulo-botao, body[data-modo="deitad
 body[data-modo="estreito"] .mesa-cab { padding: 5px 6px 5px 10px; gap: 4px 6px; }
 body[data-modo="estreito"] .mesa-controles { gap: 4px; }
 body[data-modo="estreito"] .mesa-controles .btn-pagina { padding: 4px 7px; }
-/* celular em pé: rótulo e Homologar na 1ª linha; seletor e Expandir na 2ª */
+/* celular em pé: rótulo e Homologar na 1ª linha; aparelho e Ampliar a tela na 2ª */
 body[data-modo="estreito"] .mesa-controles { display: contents; }
 body[data-modo="estreito"] .mesa-cab::after { content: ""; order: 3; flex-basis: 100%; height: 0; }
 body[data-modo="estreito"] #mesa-rotulo { order: 1; flex: 1 1 auto; }
 body[data-modo="estreito"] .mesa-controles .btn-homologar { order: 2; }
-body[data-modo="estreito"] .mesa-controles .seg-pagina { order: 4; }
-body[data-modo="estreito"] .mesa-controles [data-acao="palco-expandir"] { order: 5; margin-left: auto; }
+body[data-modo="estreito"] .mesa-controles .mesa-tela-ctl { order: 4; flex: 1 1 100%; justify-content: space-between; }
+body[data-modo="estreito"] .mesa-tela-ctl + .btn-homologar::before { display: none; }
+body[data-modo="estreito"] .seg-opcao { padding: 4px 9px; font-size: 12px; min-height: 30px; }
 @media (max-width: 340px) { body[data-modo="estreito"] .hom-estado { display: none; } }
 .mesa-corpo { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; padding: 0 10px 10px; gap: 10px; }
 .mesa.homologar-lado .mesa-corpo { grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: minmax(0, 1fr); }
@@ -2023,7 +2035,7 @@ function ligarLayout() {
 // src/app/palco.js
 // TELA DO PRODUTO: a mesa com a moldura Web, iOS ou Android e o aplicativo que funciona. Uma implementação por tela;
 // a largura da moldura decide o desenho. A tela tem cabeça e pé fixos; só o miolo rola, como no aparelho.
-// Os controles da página (moldura, "Lado a lado", "Expandir", "Homologar") ficam na borda da mesa, fora da moldura.
+// Os controles da página (aparelho, "Ampliar a tela", "Homologar") ficam na borda da mesa, fora da moldura.
 'use strict';
 
 function criarCtx(plat, prefixo = '') {
@@ -2074,18 +2086,20 @@ function renderPalco() {
   restaurarFoco(guardado);
 }
 
-// Controles da página na borda da mesa: moldura em uso, "Lado a lado", "Expandir" e "Homologar" com o estado da tela
+// Controles da página na borda da mesa: 1 seletor de aparelho (Web, iOS, Android e, quando as 3 cabem na mesa, "Lado a lado"),
+// "Ampliar a tela" (a tela grande; ali as 3 aparecem lado a lado também em janela pequena) e, separado à direita, "Homologar".
+function seletorAparelho(acao, emUso, lado, comLado, acaoLado) {
+  return `<div class="seg-aparelho" role="group" aria-label="Aparelho">${P.plataformas.map((pl) => `<button type="button" class="seg-opcao" data-acao="${acao}" data-arg="${pl.id}" aria-pressed="${!lado && pl.id === emUso}">${esc(pl.nome)}</button>`).join('')}${comLado ? `<button type="button" class="seg-opcao" data-acao="${acaoLado}" aria-pressed="${lado}">${icone('lado')}<span>Lado a lado</span></button>` : ''}</div>`;
+}
 function renderMesaControles() {
   const cartao = S._palcoCartao;
   $('#mesa-rotulo').textContent = cartao ? 'Sem tela: acontece sozinho' : 'Tela do produto';
-  const seg = cartao ? '' : `<div class="seg-pagina" role="group" aria-label="Moldura em uso">${P.plataformas.map((pl) => `<button type="button" class="btn-pagina" data-acao="moldura" data-arg="${pl.id}" aria-pressed="${!L.lado && pl.id === S.plataforma}">${esc(pl.nome)}</button>`).join('')}
-    <button type="button" class="btn-pagina btn-lado" data-acao="lado-a-lado" aria-pressed="${L.lado}" ${L.ladoCabe ? '' : 'aria-haspopup="dialog"'} aria-label="${L.ladoCabe ? 'Mostrar as 3 lado a lado' : 'Abrir as 3 lado a lado em tamanho grande'}">${icone('lado')}<span class="rotulo-botao">Lado a lado</span></button></div>
-    ${!L.ladoCabe && L.modo === 'largo' ? '<span class="seg-nota">Uma por vez</span>' : ''}`;
-  const expandir = cartao ? '' : `<button type="button" class="btn-pagina" data-acao="palco-expandir" aria-haspopup="dialog" aria-label="Expandir a tela">${icone('expandir')}<span class="rotulo-botao">Expandir</span></button>`;
+  const tela = cartao ? '' : `<div class="mesa-tela-ctl">${seletorAparelho('moldura', S.plataforma, L.lado, L.ladoCabe, 'lado-a-lado')}
+    <button type="button" class="btn-pagina" data-acao="palco-expandir" aria-haspopup="dialog" aria-label="Ampliar a tela${L.ladoCabe ? '' : '; na tela ampliada as 3 aparecem lado a lado'}">${icone('expandir')}<span class="rotulo-botao">Ampliar a tela</span></button></div>`;
   const m = marcaAlvo(alvoAtual());
   const estado = m ? m.texto : 'sem resposta';
   const naPagina = L.modo === 'largo';
-  $('#mesa-controles').innerHTML = `${seg}${expandir}<button type="button" class="btn-pagina btn-homologar ${m ? m.classe : ''}" data-acao="homologar" ${naPagina ? `aria-expanded="${!!S.homologarAberto}" aria-controls="homologar"` : 'aria-haspopup="dialog"'}>${icone(m ? m.ico : 'comentar')}<span>Homologar</span><span class="hom-estado">${esc(estado)}</span></button>`;
+  $('#mesa-controles').innerHTML = `${tela}<button type="button" class="btn-pagina btn-homologar ${m ? m.classe : ''}" data-acao="homologar" ${naPagina ? `aria-expanded="${!!S.homologarAberto}" aria-controls="homologar"` : 'aria-haspopup="dialog"'}>${icone(m ? m.ico : 'comentar')}<span>Homologar</span><span class="hom-estado">${esc(estado)}</span></button>`;
 }
 ACOES.moldura = (id) => { S.plataforma = id; S.lado = false; guardar(); renderTudo(); };
 ACOES['lado-a-lado'] = () => {
@@ -2117,8 +2131,7 @@ function expansaoRedimensionar() {
   E.naoCabe = E.lado && !encaixar(P.plataformas, r.width - 8, r.height - 8, 12, true);
   const plats = platsExpansao();
   S._encExpansao = encaixar(plats, r.width - 8, r.height - 8, 12, plats.length > 1);
-  $('#expansao-barra').innerHTML = `<div class="seg-pagina" role="group" aria-label="Moldura em uso">${P.plataformas.map((pl) => `<button type="button" class="btn-pagina" data-acao="exp-moldura" data-arg="${pl.id}" aria-pressed="${plats.length === 1 && pl.id === E.plat}">${esc(pl.nome)}</button>`).join('')}
-    <button type="button" class="btn-pagina" data-acao="exp-lado" aria-pressed="${plats.length > 1}">${icone('lado')}<span>Lado a lado</span></button></div>
+  $('#expansao-barra').innerHTML = `${seletorAparelho('exp-moldura', E.plat, plats.length > 1, true, 'exp-lado')}
     ${E.naoCabe ? '<span class="seg-nota">As 3 não cabem com leitura boa nesta janela: uma por vez.</span>' : ''}`;
   renderPalco();
 }

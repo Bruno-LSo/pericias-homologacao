@@ -1,7 +1,7 @@
 // src/app/palco.js
 // TELA DO PRODUTO: a mesa com a moldura Web, iOS ou Android e o aplicativo que funciona. Uma implementação por tela;
 // a largura da moldura decide o desenho. A tela tem cabeça e pé fixos; só o miolo rola, como no aparelho.
-// Os controles da página (moldura, "Lado a lado", "Expandir", "Homologar") ficam na borda da mesa, fora da moldura.
+// Os controles da página (aparelho, "Ampliar a tela", "Homologar") ficam na borda da mesa, fora da moldura.
 'use strict';
 
 function criarCtx(plat, prefixo = '') {
@@ -52,18 +52,20 @@ function renderPalco() {
   restaurarFoco(guardado);
 }
 
-// Controles da página na borda da mesa: moldura em uso, "Lado a lado", "Expandir" e "Homologar" com o estado da tela
+// Controles da página na borda da mesa: 1 seletor de aparelho (Web, iOS, Android e, quando as 3 cabem na mesa, "Lado a lado"),
+// "Ampliar a tela" (a tela grande; ali as 3 aparecem lado a lado também em janela pequena) e, separado à direita, "Homologar".
+function seletorAparelho(acao, emUso, lado, comLado, acaoLado) {
+  return `<div class="seg-aparelho" role="group" aria-label="Aparelho">${P.plataformas.map((pl) => `<button type="button" class="seg-opcao" data-acao="${acao}" data-arg="${pl.id}" aria-pressed="${!lado && pl.id === emUso}">${esc(pl.nome)}</button>`).join('')}${comLado ? `<button type="button" class="seg-opcao" data-acao="${acaoLado}" aria-pressed="${lado}">${icone('lado')}<span>Lado a lado</span></button>` : ''}</div>`;
+}
 function renderMesaControles() {
   const cartao = S._palcoCartao;
   $('#mesa-rotulo').textContent = cartao ? 'Sem tela: acontece sozinho' : 'Tela do produto';
-  const seg = cartao ? '' : `<div class="seg-pagina" role="group" aria-label="Moldura em uso">${P.plataformas.map((pl) => `<button type="button" class="btn-pagina" data-acao="moldura" data-arg="${pl.id}" aria-pressed="${!L.lado && pl.id === S.plataforma}">${esc(pl.nome)}</button>`).join('')}
-    <button type="button" class="btn-pagina btn-lado" data-acao="lado-a-lado" aria-pressed="${L.lado}" ${L.ladoCabe ? '' : 'aria-haspopup="dialog"'} aria-label="${L.ladoCabe ? 'Mostrar as 3 lado a lado' : 'Abrir as 3 lado a lado em tamanho grande'}">${icone('lado')}<span class="rotulo-botao">Lado a lado</span></button></div>
-    ${!L.ladoCabe && L.modo === 'largo' ? '<span class="seg-nota">Uma por vez</span>' : ''}`;
-  const expandir = cartao ? '' : `<button type="button" class="btn-pagina" data-acao="palco-expandir" aria-haspopup="dialog" aria-label="Expandir a tela">${icone('expandir')}<span class="rotulo-botao">Expandir</span></button>`;
+  const tela = cartao ? '' : `<div class="mesa-tela-ctl">${seletorAparelho('moldura', S.plataforma, L.lado, L.ladoCabe, 'lado-a-lado')}
+    <button type="button" class="btn-pagina" data-acao="palco-expandir" aria-haspopup="dialog" aria-label="Ampliar a tela${L.ladoCabe ? '' : '; na tela ampliada as 3 aparecem lado a lado'}">${icone('expandir')}<span class="rotulo-botao">Ampliar a tela</span></button></div>`;
   const m = marcaAlvo(alvoAtual());
   const estado = m ? m.texto : 'sem resposta';
   const naPagina = L.modo === 'largo';
-  $('#mesa-controles').innerHTML = `${seg}${expandir}<button type="button" class="btn-pagina btn-homologar ${m ? m.classe : ''}" data-acao="homologar" ${naPagina ? `aria-expanded="${!!S.homologarAberto}" aria-controls="homologar"` : 'aria-haspopup="dialog"'}>${icone(m ? m.ico : 'comentar')}<span>Homologar</span><span class="hom-estado">${esc(estado)}</span></button>`;
+  $('#mesa-controles').innerHTML = `${tela}<button type="button" class="btn-pagina btn-homologar ${m ? m.classe : ''}" data-acao="homologar" ${naPagina ? `aria-expanded="${!!S.homologarAberto}" aria-controls="homologar"` : 'aria-haspopup="dialog"'}>${icone(m ? m.ico : 'comentar')}<span>Homologar</span><span class="hom-estado">${esc(estado)}</span></button>`;
 }
 ACOES.moldura = (id) => { S.plataforma = id; S.lado = false; guardar(); renderTudo(); };
 ACOES['lado-a-lado'] = () => {
@@ -95,8 +97,7 @@ function expansaoRedimensionar() {
   E.naoCabe = E.lado && !encaixar(P.plataformas, r.width - 8, r.height - 8, 12, true);
   const plats = platsExpansao();
   S._encExpansao = encaixar(plats, r.width - 8, r.height - 8, 12, plats.length > 1);
-  $('#expansao-barra').innerHTML = `<div class="seg-pagina" role="group" aria-label="Moldura em uso">${P.plataformas.map((pl) => `<button type="button" class="btn-pagina" data-acao="exp-moldura" data-arg="${pl.id}" aria-pressed="${plats.length === 1 && pl.id === E.plat}">${esc(pl.nome)}</button>`).join('')}
-    <button type="button" class="btn-pagina" data-acao="exp-lado" aria-pressed="${plats.length > 1}">${icone('lado')}<span>Lado a lado</span></button></div>
+  $('#expansao-barra').innerHTML = `${seletorAparelho('exp-moldura', E.plat, plats.length > 1, true, 'exp-lado')}
     ${E.naoCabe ? '<span class="seg-nota">As 3 não cabem com leitura boa nesta janela: uma por vez.</span>' : ''}`;
   renderPalco();
 }
