@@ -19,7 +19,7 @@ A página inteira cabe numa tela só, de 280 a 3.840 px, nas 2 orientações. El
 - Imposto da parcela calculado pelas regras de `modelo/imposto/parametros.csv`, com memória de cálculo, fonte, versão da regra, "regra em revisão" e recálculo com a diferença.
 - Guia de 3 passos na primeira visita: as 3 áreas, o Caminho e o Homologar.
 
-- Nome de passo e de capítulo em linguagem do cliente, sem código de etapa e sem nome de fornecedor. O código da etapa (E0 a E13) aparece no "?" do passo, na linha "Etapa do processo".
+- Nome de passo e de capítulo em linguagem do cliente, sem código de etapa e sem nome de fornecedor. O código da etapa (E0 a E13) aparece no "?" do passo, na linha "Etapa do processo". Fornecedor nosso (consulta de CEP, banco, avisos) só aparece pelo nome na Parte técnica, aba Ecossistema; nome de sistema do tribunal (eproc, PJe, DJEN) aparece onde o perito o usa.
 - Minha conta, "Dados para receber" (perito): banco com busca, agência, conta com dígito, tipo e Pix por tipo, com conferência; depois de salvar, os dados ficam mascarados, com "Mostrar". "Sobre" mostra nome, versão e a linha de autoria.
 
 Cada tela tem endereço próprio (`#tela-3`) e cada passo também (`#passo-e5`).
@@ -67,7 +67,7 @@ Os testes usam o Python 3.12 com pytest e o Node.js para rodar o mesmo `src/regr
 py -3.12 -m pytest -q
 ```
 
-- `testes/test_modelo.py`: coerência do modelo e contagens (18 telas, 65 passos, 73 ligações, 78 tabelas); nome de passo e de capítulo sem código de etapa e sem fornecedor; as 14 etapas E0 a E13 no campo `etapa`; toda tela tem passo e ajuda em cada seção; os 72 parâmetros fiscais têm ato, link e vigência; todo passo está em 1 dos 12 capítulos; todo passo com tela tem 1 camada além da Tela; nenhum texto de camada passa de 60 caracteres.
+- `testes/test_modelo.py`: coerência do modelo e contagens (18 telas, 65 passos, 73 ligações, 78 tabelas); nome de passo e de capítulo sem código de etapa e sem fornecedor; nenhum fornecedor nosso no modelo fora do Ecossistema; as 14 etapas E0 a E13 no campo `etapa`; toda tela tem passo e ajuda em cada seção; os 72 parâmetros fiscais têm ato, link e vigência; todo passo está em 1 dos 12 capítulos; todo passo com tela tem 1 camada além da Tela; nenhum texto de camada passa de 60 caracteres.
 - `testes/test_regras.py`: CPF, CNPJ, telefone, DDD, CEP, agência, conta, Pix por tipo, máscara e estado do prazo.
 - `testes/test_imposto.py`: exemplos A, B1, B2 e C, conferidos com `modelo/imposto/conferir_exemplos.py`; memória e fonte em cada item; mudar a vigência muda o resultado; nenhum número fiscal no código.
 - `testes/test_pagina.py`: nenhuma tela "em desenho", nenhuma menção ao fornecedor do modelo de linguagem, nenhum segredo, peso sem fontes até 2 MB e 18 telas.
