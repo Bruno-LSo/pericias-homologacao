@@ -34,15 +34,25 @@ function telaHoje(ctx) {
     assist ? '' : cartaoNumero({ acao: 'hoje-lista', arg: 'revisar', n: Lh.revisar.length, rotulo: 'Itens para revisar' }),
     cartaoNumero({ acao: 'hoje-lista', arg: 'semleitura', n: Lh.semLeitura.length, rotulo: 'Tribunal sem leitura', detalhe: Lh.semLeitura.length ? chipEstado('sem_leitura', `${Lh.semLeitura[0].tribunal}, desde ${Lh.semLeitura[0].ultima.replace(' às ', ', ')}`) : chipEstado('concluido', 'Todos lidos e conferidos'), estado: Lh.semLeitura.length ? 'sem_leitura' : '' })
   ].join('');
+  // Em moldura estreita, os números ficam numa faixa compacta na cabeça fixa: todos à vista na primeira dobra.
+  const curtos = [
+    assist ? ['tarefas', Lh.tarefas.length, 'Tarefas', ''] : null,
+    ['prazos', Lh.prazos.length, 'Prazos', Lh.prazos.some((x) => x.estado === 'vencido') ? 'vencido' : ''],
+    ['intimacoes', Lh.intim.length, 'Intimações', ''],
+    ['documentos', Lh.docs.length, assist ? 'Rascunhos' : 'Documentos', ''],
+    assist ? null : ['revisar', Lh.revisar.length, 'Revisar', ''],
+    ['semleitura', Lh.semLeitura.length, 'Sem leitura', Lh.semLeitura.length ? 'sem_leitura' : '']
+  ].filter(Boolean).map(([k, n, r, e]) => `<button type="button" class="numero-curto ${e ? 'borda-' + e : ''}" data-acao="hoje-lista" data-arg="${k}" aria-label="${n} ${esc(r)}"><span class="numero tabular">${n}</span><span class="nc-rotulo">${esc(r)}</span></button>`).join('');
   const leitura = S.app.conexoes.map((c) => `<li class="leitura-linha"><span class="forte">${esc(c.tribunal)}</span><span class="suave">${esc(c.sistema)}</span>${situacaoConexao(c)}</li>`).join('');
   return {
-    cabeca: '<div class="tela-titulo tela-titulo-linha"><h1>Hoje</h1><p class="suave">Domingo, 06/12/2026</p></div>',
+    cabeca: `<div class="tela-titulo tela-titulo-linha"><h1>Hoje</h1><p class="suave">Domingo, 06/12/2026</p></div>
+      <div class="numeros-curtos" role="group" aria-label="Resumo do dia">${curtos}${botaoAjuda(3, 'numeros')}</div>`,
     miolo: `<section class="proxima" aria-labelledby="${ctx.id('px')}">
       <div class="secao-topo"><h2 id="${ctx.id('px')}" class="rotulo-pequeno">Próxima ação</h2>${botaoAjuda(3, 'proxima')}</div>
       <p class="proxima-texto">${esc(proxima.texto)}</p><p class="suave">${esc(proxima.sub)}</p>
       <button type="button" class="btn btn-primario btn-peq" data-acao="${proxima.acao}" data-arg="${proxima.arg}">${esc(proxima.botao)}</button>
     </section>
-    <section aria-labelledby="${ctx.id('nm')}">${tituloSecao(3, 'numeros').replace('<h2>', `<h2 id="${ctx.id('nm')}">`)}<div class="numeros">${cards}</div></section>
+    <section class="numeros-cheios" aria-labelledby="${ctx.id('nm')}">${tituloSecao(3, 'numeros').replace('<h2>', `<h2 id="${ctx.id('nm')}">`)}<div class="numeros">${cards}</div></section>
     <section aria-labelledby="${ctx.id('lt')}">${tituloSecao(3, 'leitura').replace('<h2>', `<h2 id="${ctx.id('lt')}">`)}<ul class="lista-leitura">${leitura}</ul></section>`
   };
 }

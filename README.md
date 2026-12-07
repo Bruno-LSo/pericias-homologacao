@@ -6,22 +6,20 @@ Todo dado da página é fictício. A perita do exemplo é Ana Beatriz Moreira, C
 
 ## O que a página mostra
 
-A página inteira cabe numa tela só, de 280 a 3.840 px, nas 2 orientações. Ela não rola. Só rola o miolo de uma tela ou de uma janela.
+A página inteira cabe numa tela só, de 280 a 3.840 px, nas 2 orientações. Ela não rola. Só rola o miolo de uma tela ou de uma janela. Ela tem 3 áreas, cada uma com um rótulo fixo.
 
-- Topo numa linha: perfil, plataforma, tema, parte técnica, lista de telas, guia e "Meus comentários". O que não cabe vai para "Mais", que abre numa janela.
-- Palco com a tela que funciona, em 3 molduras: Web, iOS e Android, ou as 3 lado a lado. Em tela pequena, o palco mostra uma moldura por vez, com um seletor.
-- Painel da tela: nome, descrição curta, "Aprovo", "Pedir ajuste" e "Comentar".
-- Fluxograma do sistema em 6 faixas, do tribunal até o aviso. O passo atual fica marcado com "Você está aqui". Em área baixa, o fluxograma vira uma faixa com o passo anterior, o atual e o próximo.
-- "Expandir" abre o palco ou o fluxograma numa janela grande. No fluxograma, a janela aproxima, afasta e anda com o mouse, o teclado e o toque.
-- Passo sem tela mostra um cartão: o que faz, quando roda, o que lê, o que grava e o que acontece se falhar.
-- Toda janela abre no centro e fecha pelo botão "Fechar", pela tecla Esc e pelo clique fora. Clicar dentro e arrastar para fora não fecha.
+- Topo: a palavra "Homologação", a versão, o perfil e "Mais" (parte técnica, lista de telas, meus comentários, guia e tema). A marca do produto aparece só dentro da moldura.
+- CAMINHO: o uso do produto em 12 capítulos. Só o capítulo atual fica aberto. Cada passo mostra se tem tela ou se acontece sozinho, e a marca de aprovado, ajuste pedido ou comentado. "Anterior", "Próximo" e as setas do teclado andam na ordem do uso. Se o capítulo não cabe, ele aparece em partes. "Mapa completo" abre o fluxograma inteiro numa janela.
+- TELA DO PRODUTO: a linha do passo (nome, 1 frase e "O dia, passo 1 de 3") e a mesa com a moldura. O seletor Web, iOS e Android fica na borda da mesa. "Lado a lado" mostra as 3 quando elas cabem com leitura boa; senão abre as 3 em tamanho grande. Passo sem tela mostra um cartão: o que acontece, quando e o que a pessoa percebe, com link para a tela.
+- POR TRÁS DESTA TELA: 5 caixas, sempre na mesma ordem e cor (Tribunal, Regras e cálculos, Banco, Avisos, Tela). A camada que não participa do passo fica apagada. Cada caixa abre uma janela com a explicação, as tabelas e os passos vizinhos.
+- "Homologar", no canto da mesa, mostra a situação da tela. No modo largo abre uma faixa na mesa, com "Aprovo", "Pedir ajuste", "Comentar" e os registros da tela; no celular abre numa janela. A escolha aberta ou recolhida fica guardada.
+- Celular em pé: barra do Caminho em 1 linha ("Capítulo, passo 3 de 9", setas e "Caminho"), a tela e a linha do Por trás. Celular deitado: Caminho estreito à esquerda, a tela no meio e o Por trás à direita.
+- Janela única: nunca abre uma janela sobre outra. O conteúdo troca dentro dela, com "Voltar" e o nome da origem, em até 2 níveis. Ela fecha por "Fechar e voltar", pela tecla Esc, pelo clique fora e pelo botão Voltar do navegador, e o foco volta ao botão que a abriu. Clicar dentro e arrastar para fora não fecha.
 - Listas com filtros fixos: cada filtro ativo vira uma etiqueta com o valor e um "x", "Limpar filtros" e a contagem "4 de 11". No celular, "Filtros (2)" abre uma janela.
 - Imposto da parcela calculado pelas regras de `modelo/imposto/parametros.csv`, com memória de cálculo, fonte, versão da regra, "regra em revisão" e recálculo com a diferença.
-- Tela 17, Regras fiscais: fontes, mudanças, agenda de 01/01/2027 e "Conferir e aplicar".
-- Parte técnica numa janela: tabelas por grupo com busca, ecossistema, integração, perfis e telas, lista de telas e o que falta decidir.
-- Guia de 4 passos na primeira visita e pelo "?".
+- Guia de 3 passos na primeira visita: as 3 áreas, o Caminho e o Homologar.
 
-Cada tela tem endereço próprio (`#tela-3`) e cada passo também (`#passo-e5`). As setas do teclado andam entre os passos.
+Cada tela tem endereço próprio (`#tela-3`) e cada passo também (`#passo-e5`).
 
 ## Comentários do revisor
 
@@ -55,7 +53,7 @@ Os testes usam o Python 3.12 com pytest e o Node.js para rodar o mesmo `src/regr
 py -3.12 -m pytest -q
 ```
 
-- `testes/test_modelo.py`: coerência do modelo e contagens (18 telas, 65 passos, 73 ligações, 78 tabelas); toda tela tem passo e ajuda em cada seção; os 72 parâmetros fiscais têm ato, link e vigência.
+- `testes/test_modelo.py`: coerência do modelo e contagens (18 telas, 65 passos, 73 ligações, 78 tabelas); toda tela tem passo e ajuda em cada seção; os 72 parâmetros fiscais têm ato, link e vigência; todo passo está em 1 dos 12 capítulos; todo passo com tela tem 1 camada além da Tela; nenhum texto de camada passa de 60 caracteres.
 - `testes/test_regras.py`: CPF, CNPJ, telefone, DDD, CEP e estado do prazo.
 - `testes/test_imposto.py`: exemplos A, B1, B2 e C, conferidos com `modelo/imposto/conferir_exemplos.py`; memória e fonte em cada item; mudar a vigência muda o resultado; nenhum número fiscal no código.
 - `testes/test_pagina.py`: nenhuma tela "em desenho", nenhuma menção ao fornecedor do modelo de linguagem, nenhum segredo, peso sem fontes até 2 MB e 18 telas.
@@ -66,12 +64,16 @@ Provas no navegador (Chromium do Playwright, 1 navegador por vez):
 powershell -File ferramentas/na_vez.ps1 py -3.12 ferramentas/conferir.py
 ```
 
-- `parte0`: 9 tamanhos, 2 temas e 3 telas, sem rolagem da página, blocos dentro da janela e sem cruzamento, nenhum texto abaixo de 11 px, área vazia abaixo de 15%; as formas de fechar a janela e o foco.
+- `pagina`: 9 tamanhos, 2 temas e 4 alvos (3 telas e 1 passo sem tela): sem rolagem da página, blocos dentro da janela e sem cruzamento, nenhum texto abaixo de 11 px, nenhum texto cortado por um ancestral com `overflow` diferente de `visible`, controles do topo dentro da janela, moldura com 70% ou mais da altura do palco, Caminho sem rolar, os 3 rótulos de área com 11 px ou mais e a diferença de luminosidade entre a mesa e a página.
+- `caminho`: primeiro e último passo de cada um dos 12 capítulos, nos 9 tamanhos; setas do teclado; Caminho em janela no celular.
+- `janelas`: cada tipo de janela em 390 e 1.366 px; clica em tudo o que é clicável dentro dela e confere que nunca há 2 janelas, nem mais de 2 níveis, nem "Expandir" dentro; as 4 formas de fechar voltam ao mesmo passo, com a mesma moldura e o foco na origem; "Voltar" com o nome da origem.
+- `homologar`: recolhida e aberta em 390, 1.366 e 1.920 px, nos 2 temas; a faixa não cobre a tela; a escolha fica guardada.
+- `parte1`: números de Hoje na primeira dobra nas 3 molduras e nos 9 tamanhos; Web estreita em 390 e 280 px; lado a lado em 1.366, 1.920 e 2.560 px; mapa completo com faixas inteiras e o passo atual à vista.
 - `filtros`: 2 filtros, tirar 1, trocar 1, limpar, e a barra fixa ao rolar, em 390 e 1.366 px.
-- `comentarios`: servidor simulado (200, 54000, outro 400, sem conexão), 1 envio por segundo, limite de caracteres e "Meus comentários".
-- `defeitos`: os 5 defeitos da parte 1.
-- `navegacao`: 18 telas em cada perfil, os 4 estados, cada número, cada aba, cada passo.
-- `capturas`: imagens em `capturas/finais` (2 temas; 390, 768, 1.366 e 1.920 px; Dinheiro também em 280 e 2.560 px).
+- `comentarios`: servidor simulado (200, 54000, outro 400, sem conexão), 1 envio por segundo, limite de caracteres, situação no "Homologar" e marca no Caminho.
+- `defeitos`: barra fixa da tela 6 nas 3 molduras, nenhum nome de fornecedor e o código do autenticador.
+- `navegacao`: 18 telas em cada perfil, os 4 estados, cada número, cada aba, cada passo com o Caminho e as 5 caixas.
+- `capturas`: telas 7 a 10 e 12 a 18 nas 3 molduras, nos 2 temas, no topo e no fim do miolo; parte técnica e guia em 390 e 1.366 px.
 - `desempenho`: peso do `index.html` e tempo até a página ficar usável.
 - `envio-real`: só roda quando pedido pelo nome; manda 1 comentário de verdade.
 
@@ -79,13 +81,13 @@ O resultado fica em `capturas/conferencia.json`. A pasta `capturas/` não vai pa
 
 ## Estrutura do modelo
 
-Um modelo só alimenta o palco, o fluxograma e a parte técnica.
+Um modelo só alimenta a tela, o Caminho, o Por trás, o mapa completo e a parte técnica.
 
 | Arquivo | Conteúdo |
 |---|---|
 | `modelo/produto.json` | Nome, versão, perfis com a tela inicial e a barra de cada um, estados com a cor, plataformas e visões |
 | `modelo/telas.json` | 18 telas: nome, parte, endereço, perfis, funcionalidades, ações e seções com a ajuda do "?" |
-| `modelo/fluxo.json` | 6 faixas, 7 tipos, 65 passos (com a explicação dos passos sem tela) e 73 ligações |
+| `modelo/fluxo.json` | 6 faixas, 7 tipos, 5 camadas, 12 capítulos, 65 passos (cada um com capítulo e o texto de cada camada; os sem tela com a explicação e a tela em que a pessoa percebe) e 73 ligações |
 | `modelo/banco.json` | Regras gerais e 78 tabelas em 9 grupos: para que serve, campos, quem lê e quem grava |
 | `modelo/ecossistema.json` | Serviços com situação e custo, integrações, camadas de leitura, matriz de avisos, requisitos de arquivo e o que falta decidir |
 | `modelo/dados.json` | Dados fictícios da parte 1: referência, perícias, prazos, conexões, documentos e cálculo |
@@ -100,21 +102,23 @@ Código da página:
 | Arquivo | Papel |
 |---|---|
 | `src/pagina.html` | Esqueleto da página com os marcadores que o `montar.py` preenche |
-| `src/estilo.css` | Cores dos 2 temas, cor fixa de cada estado, blocos, molduras, telas, filtros, fluxograma e janela |
+| `src/estilo.css` | Cores dos 2 temas, cor fixa de cada estado e de cada camada, as 3 áreas, molduras, telas, filtros, mapa e janela |
 | `src/regras.js` | Regras do cadastro e do prazo; a página e os testes usam o mesmo arquivo |
 | `src/imposto.js` | Cálculo do imposto da parcela pelas regras vigentes na data; a página e os testes usam o mesmo arquivo |
-| `src/app/base.js` | Estado, janela no centro, rotas e topo |
+| `src/app/base.js` | Estado, janela única com níveis e histórico, rotas |
 | `src/app/componentes.js` | Campo, abas, passos, cartão de número, filtros, lista e estados |
-| `src/app/layout.js` | Arranjo dos blocos pela medida da janela e escala das molduras |
-| `src/app/palco.js` | Palco, molduras, carrossel e expandir |
+| `src/app/layout.js` | Topo, modo (largo, deitado, estreito) pela medida da janela e escala das molduras |
+| `src/app/palco.js` | Mesa, molduras, seletor, lado a lado e tela ampliada |
 | `src/app/telas1.js` | Telas 1, 2 e 11 |
 | `src/app/telas2.js` | Telas 3 a 6 |
 | `src/app/telas3.js` | Telas 7 e 8: agenda e vistoria |
 | `src/app/dinheiro.js` | Tela 9: parcelas, imposto, recebimentos e fechamento |
 | `src/app/telas4.js` | Telas 10, 12 e 13: modelos, avisos e minha conta |
 | `src/app/admin.js` | Telas 14 a 18 do administrador |
-| `src/app/fluxo.js` | Fluxograma: passo atual, aproximar, afastar, arrastar e faixa compacta |
-| `src/app/comentarios.js` | Painel, comentários, fila no aparelho e "Meus comentários" |
+| `src/app/caminho.js` | Caminho, barra do celular, Anterior e Próximo, setas e linha do passo |
+| `src/app/portras.js` | Por trás desta tela: 5 caixas, janela de cada camada e cartão do passo sem tela |
+| `src/app/fluxo.js` | Mapa completo: passo atual, aproximar, afastar e arrastar |
+| `src/app/comentarios.js` | Homologar, comentários, fila no aparelho e "Meus comentários" |
 | `src/app/tecnica.js` | Parte técnica, lista de telas e guia |
 | `src/app/inicio.js` | Liga as partes e abre o endereço pedido |
 
@@ -124,3 +128,4 @@ Código da página:
 |---|---|---|---|
 | 0.1 | 06/12/2026 | Primeira versão da página de homologação, parte 1: telas 1 a 6 e 11, fluxograma, homologação e parte técnica | Bruno-LSO |
 | 0.2 | 06/12/2026 | Parte 2: página numa tela só, telas 7 a 18, imposto por regra vigente, regras fiscais, comentários enviados ao servidor, filtros fixos e correção dos 5 defeitos da parte 1 | Bruno-LSO |
+| 0.3 | 06/12/2026 | Desenho novo em 3 áreas (Caminho, Tela do produto, Por trás desta tela), Homologar recolhida, janela única com níveis e histórico, mapa completo em janela, capítulos e camadas no modelo, rede social retirada do cadastro | Bruno-LSO |

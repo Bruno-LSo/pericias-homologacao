@@ -1,5 +1,5 @@
 // src/app/comentarios.js
-// Painel da homologação (nome, descrição, Aprovo, Pedir ajuste, Comentar) e o envio dos comentários para a HoldUp.
+// Homologação (Aprovo, Pedir ajuste, Comentar) e o envio dos comentários para a HoldUp.
 // Sem conexão, o comentário fica guardado neste aparelho e é reenviado com espera crescente.
 'use strict';
 
@@ -35,45 +35,35 @@ const decisaoDe = (alvo) => {
   return l.length ? l[l.length - 1] : null;
 };
 
-// ---------- painel da homologação
-// Descrição e extras do alvo: o painel mostra quando há espaço; a janela "Sobre" mostra sempre.
-function painelInfo(alvo) {
-  const passo = S.rota.tipo === 'passo' ? passoPorId.get(S.rota.id) : null;
-  let desc, perfis = '';
-  if (alvo.tipo === 'passo') desc = `${M.fluxo.tipos[passo.tipo]}. ${passo.explicacao.o_que_faz}`;
-  else {
-    const t = telaPorNumero.get(Number(alvo.id));
-    desc = t.descricao;
-    perfis = t.perfis.map((p) => perfilPorId.get(p).nome).join(', ');
-  }
-  const dec = decisaoDe(alvo);
-  const meus = C.lista.filter((c) => c.alvo_tipo === alvo.tipo && c.alvo_id === alvo.id).length;
-  const estados = [['normal', 'Normal'], ['carregando', 'Carregando'], ['vazio', 'Vazio'], ['erro', 'Erro'], ['sem_permissao', 'Sem permissão']];
-  const extra = `${dec ? `<li>${dec.tipo === 'aprovo' ? 'Você aprovou' : 'Você pediu ajuste'}${dec.numero ? `, nº ${esc(dec.numero)}` : dec.situacao === 'fila' ? ', guardado neste aparelho' : ''}.</li>` : ''}
-      ${meus ? `<li>${plural(meus, 'comentário seu', 'comentários seus')} aqui.</li>` : ''}
-      ${alvo.tipo === 'tela' ? `<li><label class="painel-estado"><span>Estado da tela</span><select data-mudar="estado-tela">${estados.map(([v, t]) => `<option value="${v}" ${S.estadoTela === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></li>` : ''}
-      ${perfis ? `<li class="suave">Perfis: ${esc(perfis)}.</li>` : ''}`;
-  return { desc, extra };
-}
-ACOES['painel-sobre'] = () => abrirJanela({
-  titulo: alvoAtual().nome, largura: 'estreita',
-  view: () => { const i = painelInfo(alvoAtual()); return `<p>${esc(i.desc)}</p><ul class="painel-extra painel-extra-janela">${i.extra}</ul>`; }
-});
-function renderPainel() {
-  const el = $('#painel-bloco');
+// ---------- homologação recolhida: 1 botão "Homologar" na borda da mesa, com o estado da tela.
+// No modo largo abre uma faixa na própria mesa (a mesa reduz e a moldura se ajusta); no celular abre em janela.
+// A escolha aberta ou recolhida fica guardada; o padrão é recolhida.
+function homologarHtml(naPagina) {
   const alvo = alvoAtual();
   const dec = decisaoDe(alvo);
-  const info = painelInfo(alvo);
-  el.innerHTML = `<h2 class="painel-nome"><span>${esc(alvo.nome)}</span><button type="button" class="btn-ajuda painel-sobre" data-acao="painel-sobre" aria-label="Sobre ${alvo.tipo === 'tela' ? 'esta tela' : 'este passo'}">${icone('ajuda')}</button></h2>
-    <p class="painel-desc">${esc(info.desc)}</p>
-    <div class="painel-acoes">
-      <button type="button" class="btn btn-secundario btn-peq decisao-aprovo" data-acao="comentar" data-arg="aprovo" aria-pressed="${dec && dec.tipo === 'aprovo'}">Aprovo</button>
-      <button type="button" class="btn btn-secundario btn-peq decisao-ajuste" data-acao="comentar" data-arg="ajuste" aria-pressed="${dec && dec.tipo === 'ajuste'}">Pedir ajuste</button>
-      <button type="button" class="btn btn-primario btn-peq btn-comentar" data-acao="comentar" data-arg="comentario" aria-label="Comentar">${icone('comentar')}<span class="rotulo-botao">Comentar</span></button>
+  const m = marcaAlvo(alvo);
+  const meus = C.lista.filter((c) => c.alvo_tipo === alvo.tipo && c.alvo_id === alvo.id);
+  const ultimos = meus.slice(-3).reverse();
+  return `<div class="hom-cab"><p class="hom-alvo"><span class="area-rotulo">Homologar</span> ${esc(alvo.nome)}</p>
+      <p class="hom-situacao">Situação: <b>${esc(m ? m.texto : 'sem resposta')}</b></p></div>
+    <div class="hom-acoes">
+      <button type="button" class="btn-pagina decisao-aprovo" data-acao="comentar" data-arg="aprovo" aria-pressed="${!!dec && dec.tipo === 'aprovo'}" aria-haspopup="dialog">${icone('ok')}<span>Aprovo</span></button>
+      <button type="button" class="btn-pagina decisao-ajuste" data-acao="comentar" data-arg="ajuste" aria-pressed="${!!dec && dec.tipo === 'ajuste'}" aria-haspopup="dialog">${icone('alerta')}<span>Pedir ajuste</span></button>
+      <button type="button" class="btn-pagina" data-acao="comentar" data-arg="comentario" aria-haspopup="dialog">${icone('comentar')}<span>Comentar</span></button>
     </div>
-    <ul class="painel-extra">${info.extra}</ul>`;
+    <div class="hom-lista">${meus.length ? `<p class="suave tabular">${plural(meus.length, 'registro seu', 'registros seus')} ${alvo.tipo === 'tela' ? 'nesta tela' : 'neste passo'}${meus.length > 3 ? ', os 3 últimos' : ''}:</p>
+      <ul class="lista-simples">${ultimos.map((c) => `<li class="hom-item"><span class="forte">${esc(NOME_TIPO[c.tipo])}, ${esc(NOME_PLAT[c.plataforma])}.</span> ${esc(c.texto)} ${situacaoCom(c)}</li>`).join('')}</ul>
+      ${meus.length > 3 ? `<button type="button" class="btn-link" data-acao="meus-comentarios" aria-haspopup="dialog">Ver todos (${meus.length})</button>` : ''}` : `<p class="suave">Nenhum registro seu ${alvo.tipo === 'tela' ? 'nesta tela' : 'neste passo'}.</p>`}</div>
+    ${naPagina ? `<div class="hom-pe"><button type="button" class="btn-pagina" data-acao="homologar" aria-controls="homologar" aria-expanded="true">${icone('acima')}<span>Recolher</span></button></div>` : ''}`;
 }
-ACOES['estado-tela'] = (v) => { S.estadoTela = v; renderTudo(); };
+function renderHomologar() {
+  const el = $('#homologar');
+  el.innerHTML = L.modo === 'largo' && S.homologarAberto ? homologarHtml(true) : '';
+}
+ACOES.homologar = () => {
+  if (L.modo === 'largo') { S.homologarAberto = !S.homologarAberto; guardar(); renderTudo(); return; }
+  abrirJanela({ titulo: `Homologar: ${alvoAtual().nome}`, largura: 'media', view: () => homologarHtml(false) });
+};
 
 // ---------- janela "Comentar", também usada por Aprovo e Pedir ajuste
 ACOES.comentar = (tipo) => {

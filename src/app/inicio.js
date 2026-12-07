@@ -16,6 +16,7 @@ window.addEventListener('hashchange', () => {
     ligarDelegacao();
     ligarLayout();
     ligarFluxo();
+    ligarTeclado();
     const rota = lerRota() || { tipo: 'tela', id: 1 };
     aplicarRota(rota);
     fazerLayout();

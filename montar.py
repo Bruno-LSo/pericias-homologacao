@@ -17,7 +17,7 @@ SRC = RAIZ / 'src'
 SAIDA = RAIZ / 'index.html'
 ORDEM_JS = ['regras.js', 'imposto.js', 'app/base.js', 'app/componentes.js', 'app/layout.js', 'app/palco.js',
             'app/telas1.js', 'app/telas2.js', 'app/telas3.js', 'app/dinheiro.js', 'app/telas4.js', 'app/admin.js',
-            'app/fluxo.js', 'app/comentarios.js', 'app/tecnica.js', 'app/inicio.js']
+            'app/fluxo.js', 'app/comentarios.js', 'app/caminho.js', 'app/portras.js', 'app/tecnica.js', 'app/inicio.js']
 CAMPOS_EXPLICACAO = ['o_que_faz', 'quando_roda', 'o_que_le', 'o_que_grava', 'se_falhar']
 GRANDES = ['{{CSS}}', '{{JS}}', '{{MODELO}}', '{{MUNICIPIOS}}']
 
@@ -179,6 +179,9 @@ def validar(m):
     camadas = [c['id'] for c in fl.get('camadas', [])]
     if camadas != CAMADAS:
         erros.append(f'camadas fora da ordem {CAMADAS}: {camadas}')
+    pintadas = [fx for c in fl.get('camadas', []) for fx in c['faixas']]
+    if sorted(pintadas) != sorted(faixas):
+        erros.append('camadas: toda faixa do mapa pertence a 1 camada, uma vez só')
     caps = {c['id'] for c in fl.get('capitulos', [])}
     nos_caps = [x for c in fl.get('capitulos', []) for x in c['passos']]
     if sorted(nos_caps) != sorted(ids):
@@ -281,9 +284,10 @@ def gerar_svg(m):
         y = faixa_i[p['faixa']] * FAIXA_H + (FAIXA_H - NODE_H) / 2
         geo[p['id']] = (x, y, p['col'], faixa_i[p['faixa']])
     partes = [f'<svg id="fluxo-svg" class="fluxo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {largura} {altura}" '
-              f'data-largura="{largura}" data-altura="{altura}" data-faixa="{FAIXA_H}" role="group" aria-label="Fluxograma do sistema">']
+              f'data-largura="{largura}" data-altura="{altura}" data-faixa="{FAIXA_H}" data-col="{COL_W}" data-esq="{ESQ}" role="group" aria-label="Fluxograma do sistema">']
+    camada_da_faixa = {fx: c['id'] for c in fl['camadas'] for fx in c['faixas']}
     for i, f in enumerate(fl['faixas']):
-        partes.append(f'<rect class="faixa faixa-{i % 2}" x="0" y="{i * FAIXA_H}" width="{largura}" height="{FAIXA_H}"/>')
+        partes.append(f'<rect class="faixa faixa-{i % 2} camada-{camada_da_faixa[f["id"]]}" x="0" y="{i * FAIXA_H}" width="{largura}" height="{FAIXA_H}"/>')
     partes.append('<g class="ligacoes">')
     for a, b in fl['ligacoes']:
         ax, ay, ac, af = geo[a]
@@ -325,7 +329,7 @@ def gerar_svg(m):
     partes.append('<g id="voce-esta-aqui" class="voce-esta-aqui" aria-hidden="true"><rect x="-62" y="-30" width="124" height="22" rx="11"/>'
                   '<text x="0" y="-14.5" text-anchor="middle">Você está aqui</text><path d="M-6,-8 L6,-8 L0,-1 z"/></g>')
     partes.append('</svg>')
-    faixas_html = ''.join(f'<div class="faixa-rotulo" title="{esc(f["nome"])}"><span class="faixa-longo">{esc(f["nome"])}</span>'
+    faixas_html = ''.join(f'<div class="faixa-rotulo camada-{camada_da_faixa[f["id"]]}" title="{esc(f["nome"])}"><span class="faixa-longo">{esc(f["nome"])}</span>'
                           f'<span class="faixa-curto">{esc(f["curto"])}</span></div>' for f in fl['faixas'])
     legenda = ''.join(f'<li><span class="amostra-tipo tipo-{k}" aria-hidden="true"></span>{esc(v)}</li>' for k, v in fl['tipos'].items())
     return ''.join(partes), faixas_html, legenda
@@ -358,12 +362,10 @@ def montar():
     if 'url("fonts/' in css:
         print('ERRO: fonte citada no CSS sem arquivo em fonts/', file=sys.stderr)
         return 1
-    plataformas = prod['plataformas'] + [{'id': 'lado', 'nome': 'Lado a lado'}]
     trocas = {
         '{{NOME}}': esc(prod['nome']), '{{VERSAO}}': esc(prod['versao']), '{{DATA}}': esc(prod['data']),
         '{{ASSINATURA}}': esc(prod['assinatura']), '{{AVISO}}': esc(prod['aviso_ficticio']),
         '{{OPCOES_PERFIL}}': ''.join(f'<option value="{p["id"]}">{esc(p["nome"])}</option>' for p in prod['perfis']),
-        '{{OPCOES_PLATAFORMA}}': ''.join(f'<option value="{p["id"]}">{esc(p["nome"])}</option>' for p in plataformas),
         '{{SVG}}': svg, '{{FAIXAS}}': faixas, '{{LEGENDA}}': legenda,
         '{{MODELO}}': json_seguro(modelo_js), '{{MUNICIPIOS}}': json_seguro(m['municipios']['municipios']),
         '{{CSS}}': css, '{{JS}}': js,

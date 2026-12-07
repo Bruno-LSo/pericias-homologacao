@@ -15,7 +15,9 @@ const reduzMovimento = () => window.matchMedia('(prefers-reduced-motion: reduce)
 const telaPorNumero = new Map(M.telas.map((t) => [t.numero, t]));
 const passoPorId = new Map(M.fluxo.passos.map((p) => [p.id, p]));
 const faixaIndice = new Map(M.fluxo.faixas.map((f, i) => [f.id, i]));
-const ORDEM_PASSOS = [...M.fluxo.passos].sort((a, b) => a.col - b.col || faixaIndice.get(a.faixa) - faixaIndice.get(b.faixa)).map((p) => p.id);
+// Ordem da jornada: os capítulos em sequência. Anterior, Próximo e as setas do teclado andam nesta ordem.
+const ORDEM_PASSOS = M.fluxo.capitulos.flatMap((c) => c.passos);
+const capituloPorId = new Map(M.fluxo.capitulos.map((c, i) => [c.id, { ...c, indice: i }]));
 const perfilPorId = new Map(P.perfis.map((p) => [p.id, p]));
 const etapaNome = new Map(D.etapas.map((e) => [e.id, e.nome]));
 const estadoNome = new Map(P.estados.map((e) => [e.id, e.nome]));
@@ -86,20 +88,21 @@ function estadoFiscalInicial() {
 const salvo = (() => { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; } })();
 const S = {
   perfil: salvo.perfil || 'perito',
-  plataforma: salvo.plataforma || 'web',
+  plataforma: ['web', 'ios', 'android'].includes(salvo.plataforma) ? salvo.plataforma : 'web',
+  lado: !!salvo.lado,
+  homologarAberto: !!salvo.homologarAberto,
   tema: salvo.tema || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'),
   rota: { tipo: 'tela', id: 1 },
   passoAtual: 'entrar',
   estadoTela: 'normal',
   vistas: salvo.vistas || {},
   guiaVisto: !!salvo.guiaVisto,
-  carrossel: 0,
   expandido: null,
   app: estadoInicialApp()
 };
 function guardar() {
   try {
-    localStorage.setItem(CHAVE, JSON.stringify({ perfil: S.perfil, plataforma: S.plataforma, tema: S.tema, vistas: S.vistas, guiaVisto: S.guiaVisto }));
+    localStorage.setItem(CHAVE, JSON.stringify({ perfil: S.perfil, plataforma: S.plataforma, lado: S.lado, homologarAberto: S.homologarAberto, tema: S.tema, vistas: S.vistas, guiaVisto: S.guiaVisto }));
   } catch (e) { log('não foi possível guardar no navegador', e); }
 }
 
@@ -114,96 +117,135 @@ function avisar(texto, desfazer) {
   avisoTimer = setTimeout(() => { caixa.classList.remove('visivel'); S._desfazer = null; }, desfazer ? 6000 : 3500);
 }
 
-// ---------- janelas no centro: até 2 empilhadas
-// Fecha pelo botão "Fechar", pela tecla Esc e pelo clique que desce e sobe fora da janela.
-// Clicar dentro e arrastar para fora não fecha. O foco fica preso na janela e volta para a origem.
-const JANELAS = ['janela', 'janela2'].map((id) => ({ id, view: null, aoFechar: null, origem: null, apertouFora: false }));
-const janelaAberta = () => JANELAS.filter((j) => $('#' + j.id).open);
-function abrirJanela({ titulo, view, html, largura, aoFechar, sobre, expansao }) {
-  const abertas = janelaAberta();
-  // Com a tela expandida aberta, toda janela nova abre por cima dela.
-  const J = (sobre && abertas.length) || ($('#janela').open && JANELAS[0].expansao) ? JANELAS[1] : JANELAS[0];
-  if (J === JANELAS[0]) J.expansao = !!expansao;
-  const dlg = $('#' + J.id);
-  if (J === JANELAS[0] && JANELAS[1] && $('#janela2').open) fecharJanela(JANELAS[1]);
-  const trocando = dlg.open && J.aoFechar;
-  if (trocando) { const cb = J.aoFechar; J.aoFechar = null; cb(); }
-  J.view = view || (() => html);
-  J.aoFechar = aoFechar || null;
+// ---------- janela única no centro: nunca abre uma janela sobre outra
+// Pedir outro conteúdo de dentro da janela troca o conteúdo e mostra "Voltar" com o nome de onde a pessoa veio (até 2 níveis).
+// "Fechar e voltar", a tecla Esc, o clique que desce e sobe fora e o "Voltar" do navegador fecham a janela inteira.
+// Clicar dentro e arrastar para fora não fecha. O foco fica preso na janela e volta ao botão de origem.
+const J = { pilha: [], origem: null, origemSel: '', apertouFora: false, voltando: false, depois: null };
+const janelaAberta = () => $('#janela').open;
+const nivelJanela = () => J.pilha[J.pilha.length - 1] || null;
+function abrirJanela({ titulo, view, html, largura, aoFechar, expansao, aoMostrar, menu, fixa }) {
+  const dlg = $('#janela');
+  const nivel = { titulo, view: view || (() => html), largura: largura || 'media', aoFechar: aoFechar || null, expansao: !!expansao, aoMostrar: aoMostrar || null, menu: !!menu, fixa: !!fixa };
   if (!dlg.open) {
-    J.origem = document.activeElement;
+    J.pilha = [nivel];
+    const o = document.activeElement;
+    J.origem = o;
     // se a origem for redesenhada com a janela aberta, o foco volta ao botão equivalente
-    const o = J.origem;
     J.origemSel = o && o.dataset && o.dataset.acao ? `[data-acao="${o.dataset.acao}"]${o.dataset.arg != null ? `[data-arg="${CSS.escape(o.dataset.arg)}"]` : ''}` : (o && o.id ? '#' + CSS.escape(o.id) : '');
+  } else {
+    const topo = nivelJanela();
+    // o menu "Mais" é trocado pelo item escolhido; no 2º nível, o conteúdo novo troca o 2º nível
+    if (topo.menu || J.pilha.length >= 2) { J.pilha.pop(); topo.aoFechar && topo.aoFechar(); }
+    J.pilha.push(nivel);
   }
-  dlg.dataset.largura = largura || 'media';
-  $(`#${J.id}-titulo`).textContent = titulo;
-  $(`#${J.id}-corpo`).innerHTML = J.view();
-  if (!dlg.open) dlg.showModal();
-  $(`#${J.id}-corpo`).scrollTop = 0;
-  const foco = $(`#${J.id}-corpo [autofocus]`) || $(`#${J.id}-corpo input:not([type=hidden]), #${J.id}-corpo select, #${J.id}-corpo textarea`);
-  foco ? foco.focus() : $(`#${J.id}-fechar`).focus();
-  return J;
+  // abre antes de desenhar: o conteúdo (a tela ampliada, o mapa) mede a janela já aberta
+  if (!dlg.open) {
+    dlg.showModal();
+    try { history.pushState({ janela: true }, ''); } catch (e) { log('histórico indisponível', e); }
+  }
+  mostrarNivel();
+  focarJanela();
+  return nivel;
 }
-function fecharJanela(J) {
-  if (!J || typeof J === 'string') J = janelaAberta().pop();
-  if (!J) return;
-  const dlg = $('#' + J.id);
+function mostrarNivel() {
+  const dlg = $('#janela');
+  const n = nivelJanela();
+  if (!n) return;
+  dlg.dataset.largura = n.largura;
+  $('#janela-titulo').textContent = n.titulo;
+  const ant = J.pilha.length > 1 ? J.pilha[J.pilha.length - 2] : null;
+  const voltar = $('#janela-voltar');
+  voltar.hidden = !ant;
+  voltar.innerHTML = ant ? `${icone('voltar')}<span>Voltar: ${esc(ant.titulo)}</span>` : '';
+  $('#janela-corpo').innerHTML = n.view();
+  $('#janela-corpo').scrollTop = 0;
+  n.aoMostrar && n.aoMostrar();
+}
+function focarJanela() {
+  const corpo = $('#janela-corpo');
+  const foco = $('[autofocus]', corpo) || $('input:not([type=hidden]), select, textarea', corpo);
+  (foco || $('#janela-fechar')).focus({ preventScroll: true });
+}
+// Volta 1 nível; no 1º nível, fecha.
+function voltarJanela() {
+  if (J.pilha.length < 2) { fecharTudoMesmo(); return; }
+  const n = J.pilha.pop();
+  n.aoFechar && n.aoFechar();
+  mostrarNivel();
+  focarJanela();
+}
+// Fecha o nível de cima (o de baixo volta a aparecer) ou a janela, se só houver 1 nível.
+function fecharJanela() { if (janelaAberta()) voltarJanela(); }
+function fecharTudoMesmo(peloHistorico) {
+  const dlg = $('#janela');
   if (!dlg.open) return;
-  if (J === JANELAS[0] && $('#janela2').open) fecharJanela(JANELAS[1]);
+  const pilha = J.pilha;
+  J.pilha = [];
   dlg.close();
-  const cb = J.aoFechar; J.view = null; J.aoFechar = null; J.expansao = false;
-  $(`#${J.id}-corpo`).innerHTML = '';
-  cb && cb();
+  $('#janela-corpo').innerHTML = '';
+  pilha.reverse().forEach((n) => n.aoFechar && n.aoFechar());
+  if (!peloHistorico && history.state && history.state.janela) { J.voltando = true; history.back(); }
   devolverFoco(J.origem, J.origemSel);
-  // o arranjo redesenha a barra no quadro seguinte; confere de novo depois dele
-  requestAnimationFrame(() => requestAnimationFrame(() => { if (!janelaAberta().length) devolverFoco(J.origem, J.origemSel); }));
+  // o arranjo redesenha a página no quadro seguinte; confere de novo depois dele
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (!janelaAberta()) devolverFoco(J.origem, J.origemSel); }));
+}
+// Fecha o que está sobre a tela ampliada (ela continua aberta para o uso seguir dentro dela); sem tela ampliada, fecha tudo.
+function fecharTudo() {
+  if (!janelaAberta()) return;
+  if (J.pilha[0].expansao) {
+    while (J.pilha.length > 1) { const n = J.pilha.pop(); n.aoFechar && n.aoFechar(); }
+    mostrarNivel();
+  } else fecharTudoMesmo();
 }
 function devolverFoco(origem, sel) {
   const ativo = document.activeElement;
   if (ativo && ativo !== document.body && document.contains(ativo) && !ativo.closest('dialog')) return;
-  let volta = origem && document.contains(origem) ? origem : null;
-  if (!volta && sel) volta = $$(sel).find((el) => el.checkVisibility()) || null;
+  let volta = origem && document.contains(origem) && origem.checkVisibility() ? origem : null;
+  if (!volta && sel) volta = $$(sel).find((el) => el.checkVisibility() && !el.closest('dialog')) || null;
   if (volta) volta.focus({ preventScroll: true });
 }
 function atualizarJanela() {
-  JANELAS.forEach((J) => {
-    const dlg = $('#' + J.id);
-    if (!dlg.open || !J.view) return;
-    const corpo = $(`#${J.id}-corpo`);
-    const ativo = document.activeElement;
-    const chave = ativo && ativo.closest('#' + J.id) ? (ativo.dataset.campo ? `[data-campo="${ativo.dataset.campo}"]` : ativo.id ? `#${CSS.escape(ativo.id)}` : null) : null;
-    let ini = null, fim = null;
-    try { ini = ativo.selectionStart; fim = ativo.selectionEnd; } catch (e) { /* campo sem cursor */ }
-    const rolagens = $$('[data-rola]', corpo).map((el) => [el.dataset.rola, el.scrollTop]);
-    const topo = corpo.scrollTop;
-    corpo.innerHTML = J.view();
-    corpo.scrollTop = topo;
-    rolagens.forEach(([k, v]) => { const el = $(`[data-rola="${k}"]`, corpo); if (el) el.scrollTop = v; });
-    const novo = chave && $(chave, corpo);
-    if (novo) { novo.focus({ preventScroll: true }); if (ini != null && novo.setSelectionRange) { try { novo.setSelectionRange(ini, fim); } catch (e) { /* sem cursor */ } } }
-  });
+  if (!janelaAberta()) return;
+  const n = nivelJanela();
+  if (!n || n.fixa) return;
+  const corpo = $('#janela-corpo');
+  const ativo = document.activeElement;
+  const chave = ativo && ativo.closest('#janela-corpo') ? (ativo.dataset.campo ? `[data-campo="${ativo.dataset.campo}"]` : ativo.id ? `#${CSS.escape(ativo.id)}` : null) : null;
+  let ini = null, fim = null;
+  try { ini = ativo.selectionStart; fim = ativo.selectionEnd; } catch (e) { /* campo sem cursor */ }
+  const rolagens = $$('[data-rola]', corpo).map((el) => [el.dataset.rola, el.scrollTop]);
+  const topo = corpo.scrollTop;
+  corpo.innerHTML = n.view();
+  corpo.scrollTop = topo;
+  rolagens.forEach(([k, v]) => { const el = $(`[data-rola="${k}"]`, corpo); if (el) el.scrollTop = v; });
+  const novo = chave && $(chave, corpo);
+  if (novo) { novo.focus({ preventScroll: true }); if (ini != null && novo.setSelectionRange) { try { novo.setSelectionRange(ini, fim); } catch (e) { /* sem cursor */ } } }
 }
 function ligarJanela() {
-  JANELAS.forEach((J) => {
-    const dlg = $('#' + J.id);
-    $(`#${J.id}-fechar`).addEventListener('click', () => fecharJanela(J));
-    dlg.addEventListener('cancel', (e) => { e.preventDefault(); fecharJanela(J); });
-    dlg.addEventListener('pointerdown', (e) => { J.apertouFora = e.target === dlg; });
-    dlg.addEventListener('pointerup', (e) => {
-      if (J.apertouFora && e.target === dlg) fecharJanela(J);
-      J.apertouFora = false;
-    });
-    // Tab e Shift+Tab giram dentro da janela; o foco não sai para a página nem para o navegador
-    dlg.addEventListener('keydown', (e) => {
-      if (e.key !== 'Tab') return;
-      const focaveis = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', dlg).filter((el) => !el.disabled && el.checkVisibility());
-      if (!focaveis.length) return;
-      const i = focaveis.indexOf(document.activeElement);
-      const prox = e.shiftKey ? (i <= 0 ? focaveis.length - 1 : i - 1) : (i === -1 || i === focaveis.length - 1 ? 0 : i + 1);
-      e.preventDefault();
-      focaveis[prox].focus();
-    });
+  const dlg = $('#janela');
+  $('#janela-fechar').addEventListener('click', () => fecharTudoMesmo());
+  $('#janela-voltar').addEventListener('click', () => voltarJanela());
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); fecharTudoMesmo(); });
+  dlg.addEventListener('pointerdown', (e) => { J.apertouFora = e.target === dlg; });
+  dlg.addEventListener('pointerup', (e) => {
+    if (J.apertouFora && e.target === dlg) fecharTudoMesmo();
+    J.apertouFora = false;
+  });
+  // "Voltar" do navegador e do celular fecha a janela em vez de sair da página
+  window.addEventListener('popstate', () => {
+    if (J.voltando) { J.voltando = false; const f = J.depois; J.depois = null; f && f(); return; }
+    if (janelaAberta()) fecharTudoMesmo(true);
+  });
+  // Tab e Shift+Tab giram dentro da janela; o foco não sai para a página nem para o navegador
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const focaveis = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', dlg).filter((el) => !el.disabled && el.checkVisibility());
+    if (!focaveis.length) return;
+    const i = focaveis.indexOf(document.activeElement);
+    const prox = e.shiftKey ? (i <= 0 ? focaveis.length - 1 : i - 1) : (i === -1 || i === focaveis.length - 1 ? 0 : i + 1);
+    e.preventDefault();
+    focaveis[prox].focus();
   });
 }
 
@@ -217,6 +259,8 @@ function lerRota() {
   return null;
 }
 function ir(destino, opcoes = {}) {
+  // a janela acabou de fechar e o navegador ainda está voltando 1 entrada: anda depois dele
+  if (J.voltando) { J.depois = () => ir(destino, opcoes); return; }
   const hash = destino.tipo === 'tela' ? `#tela-${destino.id}` : `#passo-${destino.id}`;
   if (location.hash === hash) aplicarRota(destino, opcoes);
   else { S._opcoesRota = opcoes; location.hash = hash; }
@@ -255,9 +299,11 @@ function tituloRota() {
 
 function renderTudo() {
   renderCasca();
+  renderCaminho();
+  renderLinhaPasso();
   renderPalco();
-  renderPainel();
-  renderFaixaFluxo();
+  renderHomologar();
+  renderPorTras();
   atualizarJanela();
   agendarLayout();
 }
@@ -297,7 +343,6 @@ function ligarDelegacao() {
 
 ACOES.desfazer = () => { const fn = S._desfazer; S._desfazer = null; $('#aviso').classList.remove('visivel'); fn && fn(); };
 ACOES['ir-tela'] = (n) => { fecharTudo(); irTela(Number(n)); };
-ACOES['ir-passo'] = (id) => { fecharTudo(); ir({ tipo: 'passo', id }); };
+// escolher um passo fecha a janela inteira (também a tela ampliada) e mostra o passo na página
+ACOES['ir-passo'] = (id) => { fecharTudoMesmo(); ir({ tipo: 'passo', id }); };
 ACOES.fechar = () => fecharJanela();
-// Fecha as janelas de cima; a tela expandida continua aberta para o uso seguir dentro dela.
-function fecharTudo() { let j; while ((j = janelaAberta().pop()) && !j.expansao) fecharJanela(j); }

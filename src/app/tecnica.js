@@ -1,6 +1,6 @@
 // src/app/tecnica.js
 // Parte técnica em janela: tabelas, ecossistema, integração, perfis e telas, lista de telas e o que falta decidir.
-// Também a lista de telas do topo e o guia de 4 passos.
+// Também a lista de telas e o guia de 3 passos.
 'use strict';
 
 const B = M.banco;
@@ -80,12 +80,13 @@ function listaTelasView() {
   }).join('')}</ul>`;
 }
 
-// ---------- guia de 4 passos: abre na primeira visita e pelo botão "Guia"
+// ---------- guia de 3 passos: abre na primeira visita e pelo "Guia" em "Mais"
 ACOES.guia = () => { S._guia = 0; abrirJanela({ titulo: 'Guia', largura: 'media', view: guiaView, aoFechar: () => { S.guiaVisto = true; guardar(); } }); };
 function guiaView() {
   const i = S._guia;
   const g = P.guia[i];
-  return `<div class="guia"><p class="rotulo-pequeno">Passo ${i + 1} de ${P.guia.length}</p><h3>${esc(g.titulo)}</h3><p>${esc(g.texto)}</p>
+  const esquema = g.esquema ? `<div class="guia-esquema" aria-hidden="true"><span class="ge-topo">Homologação</span><span class="ge-caminho">Caminho</span><span class="ge-mesa">Tela do produto<em>Homologar</em></span><span class="ge-portras">Por trás desta tela</span></div>` : '';
+  return `<div class="guia"><p class="rotulo-pequeno">Passo ${i + 1} de ${P.guia.length}</p><h3>${esc(g.titulo)}</h3>${esquema}<p>${esc(g.texto)}</p>
     <div class="passos-pontos" aria-hidden="true">${P.guia.map((x, k) => `<span class="passo-ponto ${k < i ? 'feito' : ''}" ${k === i ? 'aria-current="step"' : ''}></span>`).join('')}</div>
     <div class="janela-acoes">${i > 0 ? '<button type="button" class="btn btn-texto" data-acao="guia-passo" data-arg="-1">Voltar</button>' : '<button type="button" class="btn btn-texto" data-acao="fechar">Pular o guia</button>'}
     ${i < P.guia.length - 1 ? '<button type="button" class="btn btn-primario" data-acao="guia-passo" data-arg="1">Seguir</button>' : '<button type="button" class="btn btn-primario" data-acao="fechar">Começar</button>'}</div></div>`;

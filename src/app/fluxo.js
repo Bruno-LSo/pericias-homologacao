@@ -1,10 +1,10 @@
 // src/app/fluxo.js
-// Fluxograma: o SVG vem pronto do montar.py. Aqui ficam o passo atual, aproximar, afastar, arrastar e expandir.
-// Os nomes das faixas ficam numa coluna fora do desenho; o arraste para nas bordas do desenho, e nada fica cortado.
-// Zoom por nível de leitura: texto que ficaria abaixo de 11 px some, e a caixa do passo continua com o nome no "title".
+// Mapa completo: o fluxograma de raias (SVG pronto do montar.py) abre só na janela "Mapa completo",
+// com aproximar, afastar e arrastar. As raias aparecem inteiras na altura; o passo atual fica marcado e à vista.
+// A borda esquerda do desenho sempre começa numa coluna: nenhum passo fica cortado junto da coluna dos rótulos.
 'use strict';
 
-const F = { vb: null, escala: 1, cont: null, ponteiros: new Map(), arrasto: null, pinca: null, anim: null, modo: 'cheio', iniciado: false };
+const F = { vb: null, escala: 1, cont: null, ponteiros: new Map(), arrasto: null, pinca: null, anim: null, iniciado: false };
 const FONTE_NOME = 13; // px do nome do passo na escala 1
 const FONTE_TIPO = 11; // px do tipo e da etiqueta da tela na escala 1
 const LEGIVEL = 11;
@@ -13,7 +13,7 @@ const areaFluxo = () => $('#fluxo-desenho').getBoundingClientRect();
 function ligarFluxo() {
   const caixa = $('#fluxo-desenho');
   const svg = $('#fluxo-svg');
-  F.cont = { w: Number(svg.dataset.largura), h: Number(svg.dataset.altura), faixa: Number(svg.dataset.faixa) };
+  F.cont = { w: Number(svg.dataset.largura), h: Number(svg.dataset.altura), faixa: Number(svg.dataset.faixa), col: Number(svg.dataset.col), esq: Number(svg.dataset.esq) };
   caixa.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     F.ponteiros.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -50,17 +50,19 @@ function ligarFluxo() {
     if (F.ponteiros.size < 2) F.pinca = null;
     caixa.classList.remove('arrastando');
     if (g && !g.moveu && g.alvo && e.type === 'pointerup') escolherPasso(g.alvo.dataset.id);
+    else if (g && g.moveu) { encaixarColuna(true); }
     if (F.ponteiros.size === 0) F.arrasto = null;
   };
   caixa.addEventListener('pointerup', soltar);
   caixa.addEventListener('pointercancel', soltar);
   caixa.addEventListener('wheel', (e) => {
     const r = areaFluxo();
-    if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoomEm(F.escala * Math.exp(-e.deltaY * 0.0025), e.clientX - r.left, e.clientY - r.top); return; }
     e.preventDefault();
+    if (e.ctrlKey || e.metaKey) { zoomEm(F.escala * Math.exp(-e.deltaY * 0.0025), e.clientX - r.left, e.clientY - r.top); return; }
     if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) F.vb.x += (e.deltaX || e.deltaY) / F.escala;
     else F.vb.y += e.deltaY / F.escala;
     limitarVB(); aplicarVB();
+    clearTimeout(F.rodaT); F.rodaT = setTimeout(() => encaixarColuna(true), 160);
   }, { passive: false });
   svg.addEventListener('keydown', (e) => {
     const g = e.target.closest('.passo');
@@ -71,24 +73,22 @@ function ligarFluxo() {
     if (!k) return;
     e.preventDefault();
     const prox = ORDEM_PASSOS[Math.min(ORDEM_PASSOS.length - 1, Math.max(0, i + k))];
-    const el = $(`.passo[data-id="${prox}"]`, svg);
-    el.focus({ preventScroll: true });
+    $(`.passo[data-id="${prox}"]`, svg).focus({ preventScroll: true });
     centralizarPasso(prox, true);
   });
   F.iniciado = true;
 }
 
+// Escolher um passo no mapa fecha a janela e leva até ele.
 function escolherPasso(id) {
-  // com o fluxo expandido, escolher um passo fecha a janela e mostra o passo no palco
-  if (S.expandido === 'fluxo') fecharTudoMesmo();
+  fecharTudoMesmo();
   ir({ tipo: 'passo', id });
 }
-function fecharTudoMesmo() { let j; while ((j = janelaAberta().pop())) fecharJanela(j); }
 
 // ---------- escala e janela de visão
 const escalaMin = () => { const a = areaFluxo(); return Math.min(1, Math.max(0.12, Math.min(a.width / F.cont.w, a.height / F.cont.h))); };
-// Escala inicial: o desenho cobre a caixa (sem área vazia) e o nome do passo continua legível (13 px x 0,85 = 11 px).
-function escalaInicial() { const a = areaFluxo(); return Math.min(2, Math.max(LEGIVEL / FONTE_NOME, a.height / F.cont.h, a.width / F.cont.w)); }
+// Escala inicial: as 6 raias inteiras na altura da janela, sem passar de 2x.
+function escalaInicial() { const a = areaFluxo(); return Math.min(2, a.height / F.cont.h); }
 function zoomEm(nova, px, py) {
   const c = areaFluxo();
   if (!c.width) return;
@@ -102,10 +102,17 @@ function zoomEm(nova, px, py) {
 }
 // O desenho nunca sai da caixa: maior que a caixa, anda até a borda; menor, fica no centro.
 function limitarVB() {
-  const m = 8 / F.escala;
-  const lim = (v, tam, cont) => (tam >= cont + 2 * m ? (cont - tam) / 2 : Math.min(Math.max(v, -m), cont - tam + m));
+  const lim = (v, tam, cont) => (tam >= cont ? (cont - tam) / 2 : Math.min(Math.max(v, 0), cont - tam));
   F.vb.x = lim(F.vb.x, F.vb.w, F.cont.w);
   F.vb.y = lim(F.vb.y, F.vb.h, F.cont.h);
+}
+// A borda esquerda vai para o começo da coluna mais próxima: o primeiro passo à vista aparece inteiro.
+function encaixarColuna(animar) {
+  if (!F.vb || F.vb.w >= F.cont.w) return;
+  const k = Math.max(0, Math.round(F.vb.x / F.cont.col));
+  const alvo = { ...F.vb, x: k ? F.cont.esq + k * F.cont.col - F.cont.esq : 0 };
+  const salvo = F.vb; F.vb = alvo; limitarVB(); const x = F.vb.x; F.vb = salvo;
+  animarPara(x, F.vb.y, animar);
 }
 function aplicarVB() {
   const svg = $('#fluxo-svg');
@@ -122,10 +129,11 @@ function aplicarVB() {
     el.style.height = (F.cont.faixa * F.escala) + 'px';
     el.classList.toggle('baixa', F.cont.faixa * F.escala < 40);
   });
-  $('#fluxo-zoom').textContent = Math.round(F.escala * 100) + '%';
+  const z = $('#fluxo-zoom');
+  if (z) z.textContent = Math.round(F.escala * 100) + '%';
 }
 function ajustarFluxo(recentrar) {
-  if (!F.iniciado || F.modo !== 'cheio' && S.expandido !== 'fluxo') return;
+  if (!F.iniciado) return;
   const c = areaFluxo();
   if (!c.width || !c.height) return;
   if (!F.vb || recentrar) {
@@ -138,41 +146,48 @@ function ajustarFluxo(recentrar) {
   const cx = F.vb.x + F.vb.w / 2, cy = F.vb.y + F.vb.h / 2;
   F.vb.w = c.width / F.escala; F.vb.h = c.height / F.escala;
   F.vb.x = cx - F.vb.w / 2; F.vb.y = cy - F.vb.h / 2;
-  limitarVB(); aplicarVB();
+  limitarVB(); aplicarVB(); encaixarColuna(false);
 }
-ACOES['fluxo-mais'] = () => zoomEm(F.escala * 1.25);
-ACOES['fluxo-menos'] = () => zoomEm(F.escala / 1.25);
-ACOES['ajuda-fluxo'] = () => abrirJanela({
-  titulo: 'Fluxo do sistema', largura: 'media', sobre: true,
-  html: `<dl class="ajuda"><dt>O que é</dt><dd>O caminho do dado, do tribunal até a tela e o aviso. Cada caixa é um passo. A cor diz o tipo do passo.</dd>
-    <dt>Como usar</dt><dd>Toque num passo para ver a tela ou a explicação. Arraste para andar. Use + e -, Ctrl com a roda do mouse ou 2 dedos. As setas do teclado andam entre os passos. Afastado, o nome do passo some para não ficar pequeno demais: aproxime para ler.</dd>
-    <dt>Exemplo</dt><dd>Toque em "Pedido de código" para ver o que acontece quando o tribunal pede o código de segurança.</dd></dl>
-    <h3>Tipos de passo</h3>${$('#legenda-tipos').innerHTML}`
-});
+ACOES['fluxo-mais'] = () => { zoomEm(F.escala * 1.25); encaixarColuna(true); };
+ACOES['fluxo-menos'] = () => { zoomEm(F.escala / 1.25); encaixarColuna(true); };
 
 function centroPasso(id) {
   const g = $(`#fluxo-svg .passo[data-id="${id}"]`);
   return g ? { x: Number(g.dataset.cx), y: Number(g.dataset.cy), topo: Number(g.dataset.topo) } : null;
 }
+// Põe o passo no meio, com a borda esquerda no começo de uma coluna.
 function centralizarPasso(id, animar) {
   if (!F.vb || !areaFluxo().width) return;
   const c = centroPasso(id);
   if (!c) return;
-  const alvo = { x: c.x - F.vb.w / 2, y: c.y - F.vb.h / 2, w: F.vb.w, h: F.vb.h };
-  const salvo = F.vb; F.vb = alvo; limitarVB(); F.vb = salvo;
+  const salvo = F.vb;
+  F.vb = { ...salvo, x: c.x - salvo.w / 2, y: c.y - salvo.h / 2 };
+  limitarVB();
+  if (F.vb.w < F.cont.w) {
+    const k = Math.max(0, Math.floor(F.vb.x / F.cont.col));
+    F.vb.x = k * F.cont.col;
+    // o passo atual continua inteiro à vista
+    if (c.x + F.cont.col / 2 > F.vb.x + F.vb.w) F.vb.x += F.cont.col;
+    limitarVB();
+  }
+  const alvo = { x: F.vb.x, y: F.vb.y };
+  F.vb = salvo;
+  animarPara(alvo.x, alvo.y, animar);
+}
+function animarPara(x, y, animar) {
   cancelAnimationFrame(F.anim);
-  if (!animar || reduzMovimento()) { F.vb.x = alvo.x; F.vb.y = alvo.y; aplicarVB(); return; }
+  if (!animar || reduzMovimento()) { F.vb.x = x; F.vb.y = y; aplicarVB(); return; }
   const de = { x: F.vb.x, y: F.vb.y }, t0 = performance.now();
   const passo = (t) => {
-    const k = Math.min(1, (t - t0) / 380), e = 1 - Math.pow(1 - k, 3);
-    F.vb.x = de.x + (alvo.x - de.x) * e; F.vb.y = de.y + (alvo.y - de.y) * e;
+    const k = Math.min(1, (t - t0) / 320), e = 1 - Math.pow(1 - k, 3);
+    F.vb.x = de.x + (x - de.x) * e; F.vb.y = de.y + (y - de.y) * e;
     aplicarVB();
     if (k < 1) F.anim = requestAnimationFrame(passo);
   };
   F.anim = requestAnimationFrame(passo);
 }
 
-function marcarPassoAtual(rolar) {
+function marcarPassoAtual() {
   const svg = $('#fluxo-svg');
   if (!svg) return;
   const id = S.passoAtual;
@@ -186,56 +201,23 @@ function marcarPassoAtual(rolar) {
   const marca = $('#voce-esta-aqui', svg);
   const c = centroPasso(id);
   marca.dataset.x = c.x; marca.dataset.y = c.topo - 2;
-  marca.classList.remove('aparece');
-  void marca.getBoundingClientRect();
-  marca.classList.add('aparece');
-  $('#fluxo-atual-nome').textContent = passoPorId.get(id).nome;
-  renderFaixaFluxo();
-  if (rolar) centralizarPasso(id, true); else aplicarVB();
 }
 
-// ---------- faixa compacta: passo anterior, atual e próximo, pelas ligações do fluxo
-function vizinhos(id) {
-  const vem = M.fluxo.ligacoes.filter(([, b]) => b === id).map(([a]) => a);
-  const vai = M.fluxo.ligacoes.filter(([a]) => a === id).map(([, b]) => b);
-  const i = ORDEM_PASSOS.indexOf(id);
-  return { antes: vem[0] || ORDEM_PASSOS[i - 1], depois: vai[0] || ORDEM_PASSOS[i + 1] };
-}
-function renderFaixaFluxo() {
-  const el = $('#fluxo-faixa');
-  if (!el) return;
-  const id = S.passoAtual;
-  const v = vizinhos(id);
-  const botao = (pid, rotulo, classe) => pid ? `<button type="button" class="faixa-passo ${classe}" data-acao="ir-passo" data-arg="${pid}"><span class="rotulo-pequeno">${rotulo}</span><span class="faixa-nome">${esc(passoPorId.get(pid).nome)}</span></button>` : `<span class="faixa-passo ${classe} vazio"></span>`;
-  el.innerHTML = `${botao(v.antes, 'Anterior', 'antes')}<div class="faixa-passo atual" aria-current="step"><span class="rotulo-pequeno">Você está aqui</span><span class="faixa-nome">${esc(passoPorId.get(id).nome)}</span></div>${botao(v.depois, 'Próximo', 'depois')}`;
-}
-function definirModoFluxo(modo) {
-  const mudou = F.modo !== modo;
-  F.modo = modo;
-  const bloco = $('#fluxo-bloco');
-  bloco.dataset.modo = S.expandido === 'fluxo' ? 'faixa' : modo;
-  $('#fluxo-faixa').hidden = bloco.dataset.modo !== 'faixa';
-  if (S.expandido !== 'fluxo') $('#fluxo-caixa').hidden = modo !== 'cheio';
-  if (modo === 'cheio' || S.expandido === 'fluxo') ajustarFluxo(mudou || !F.vb);
-}
-
-// ---------- Expandir: a mesma caixa do fluxo vai para a janela grande e volta ao fechar
-ACOES['fluxo-expandir'] = () => {
+// ---------- Mapa completo: a caixa do mapa vai para a janela e volta ao fechar
+ACOES.mapa = () => {
   const caixa = $('#fluxo-caixa');
-  S.expandido = 'fluxo';
   abrirJanela({
-    titulo: 'Fluxo do sistema', largura: 'grande', expansao: true,
-    html: `<div class="expansao-barra"><div class="fluxo-zoom" role="group" aria-label="Zoom do fluxo"><button type="button" class="btn btn-seg btn-icone" data-acao="fluxo-menos" aria-label="Afastar">-</button><button type="button" class="btn btn-seg btn-icone" data-acao="fluxo-mais" aria-label="Aproximar">+</button></div><p class="suave">Toque num passo para ver a tela ou a explicação.</p></div><div class="expansao-fluxo" id="expansao-fluxo"></div>`,
-    aoFechar: () => {
-      S.expandido = null;
-      $('#fluxo-bloco').appendChild(caixa);
-      caixa.hidden = F.modo !== 'cheio';
-      definirModoFluxo(F.modo);
-      ajustarFluxo(true);
-    }
+    titulo: `Mapa completo, passo atual: ${passoPorId.get(S.passoAtual).nome}`, largura: 'grande', fixa: true,
+    html: `<div class="expansao-barra"><div class="fluxo-zoom" role="group" aria-label="Zoom do mapa"><button type="button" class="btn-pagina btn-icone" data-acao="fluxo-menos" aria-label="Afastar">-</button><span class="zoom tabular" id="fluxo-zoom" aria-live="polite"></span><button type="button" class="btn-pagina btn-icone" data-acao="fluxo-mais" aria-label="Aproximar">+</button></div>
+      <p class="suave mapa-dica">Toque num passo para ir até ele. Arraste para andar. A cor da raia é a camada.</p>
+      <ul class="legenda-camadas" aria-label="Camadas">${M.fluxo.camadas.map((c) => `<li class="camada-${c.id}"><span class="amostra-camada" aria-hidden="true"></span>${esc(c.nome)}</li>`).join('')}</ul></div>
+      <div class="expansao-fluxo" id="expansao-fluxo"></div>`,
+    aoMostrar: () => {
+      S.expandido = 'mapa';
+      $('#expansao-fluxo').appendChild(caixa);
+      marcarPassoAtual();
+      requestAnimationFrame(() => ajustarFluxo(true));
+    },
+    aoFechar: () => { S.expandido = null; $('#mapa-guardado').appendChild(caixa); }
   });
-  $('#expansao-fluxo').appendChild(caixa);
-  caixa.hidden = false;
-  definirModoFluxo(F.modo);
-  requestAnimationFrame(() => ajustarFluxo(true));
 };

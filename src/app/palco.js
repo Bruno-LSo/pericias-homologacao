@@ -1,6 +1,7 @@
 // src/app/palco.js
-// Palco: molduras Web, iOS e Android com o aplicativo que funciona. Uma implementação por tela; a largura da moldura decide o desenho.
-// A tela tem cabeça e pé fixos; só o miolo rola, como no aparelho.
+// TELA DO PRODUTO: a mesa com a moldura Web, iOS ou Android e o aplicativo que funciona. Uma implementação por tela;
+// a largura da moldura decide o desenho. A tela tem cabeça e pé fixos; só o miolo rola, como no aparelho.
+// Os controles da página (moldura, "Lado a lado", "Expandir", "Homologar") ficam na borda da mesa, fora da moldura.
 'use strict';
 
 function criarCtx(plat, prefixo = '') {
@@ -9,31 +10,9 @@ function criarCtx(plat, prefixo = '') {
 }
 const alvoPalco = () => (S.expandido === 'palco' && $('#expansao-palco')) || $('#palco');
 
-function renderPalco() {
-  const alvo = alvoPalco();
-  const expandido = alvo.id === 'expansao-palco';
-  // Com a tela expandida, o palco da página mostra só o aviso: a tela existe 1 vez na página.
-  if (expandido || S.expandido === 'palco') $('#palco').innerHTML = '<div class="palco-aviso"><p>A tela está aberta em tamanho grande.</p></div>';
-  if (!expandido && S.expandido === 'palco') return;
-  const guardado = guardarFoco();
-  const rolagens = {};
-  $$('.tela-miolo', alvo).forEach((el) => { rolagens[el.dataset.chave] = el.scrollTop; });
-  $$('[data-rola]', alvo).forEach((el) => { rolagens['r:' + el.closest('[data-chave]')?.dataset.chave + ':' + el.dataset.rola] = el.scrollTop; });
-  const passo = S.rota.tipo === 'passo' ? passoPorId.get(S.rota.id) : null;
-  const n = telaDaRota();
-  S._palcoCartao = !!(passo && !passo.tela);
-  if (S._palcoCartao) {
-    alvo.innerHTML = cartaoPasso(passo);
-    alvo.dataset.modo = 'cartao';
-    S._entrando = false;
-    restaurarFoco(guardado);
-    return;
-  }
-  alvo.dataset.modo = 'telas';
-  const prefixo = expandido ? 'x' : '';
-  const molduras = P.plataformas.filter((pl) => S.plataforma === 'lado' || pl.id === S.plataforma).map((pl) => {
-    const ctx = criarCtx(pl.id, prefixo);
-    return `<figure class="moldura-caixa" data-plat="${pl.id}">
+function molduraHtml(pl, n, prefixo) {
+  const ctx = criarCtx(pl.id, prefixo);
+  return `<figure class="moldura-caixa" data-plat="${pl.id}">
       <figcaption>${esc(pl.nome)}</figcaption>
       <div class="moldura-escala"><div class="moldura moldura-${pl.id}" style="width:${pl.largura}px;height:${pl.altura}px">
         ${barraSistemaTopo(pl.id, n)}
@@ -42,8 +21,30 @@ function renderPalco() {
         ${pl.id === 'ios' ? '<div class="sistema-base ios-base" aria-hidden="true"><span class="indicador"></span></div>' : ''}
       </div></div>
     </figure>`;
-  }).join('');
-  alvo.innerHTML = `<div class="molduras">${molduras}</div>`;
+}
+function renderPalco() {
+  const passo = passoPorId.get(S.passoAtual);
+  S._palcoCartao = !!(S.rota.tipo === 'passo' && passo && !passo.tela);
+  const alvo = alvoPalco();
+  const expandido = alvo.id === 'expansao-palco';
+  // Com a tela ampliada, a mesa mostra só o aviso: a tela existe 1 vez na página.
+  if (S.expandido === 'palco') $('#palco').innerHTML = '<div class="palco-aviso"><p>A tela está aberta em tamanho grande.</p></div>';
+  if (!expandido && S.expandido === 'palco') return;
+  const guardado = guardarFoco();
+  const rolagens = {};
+  $$('.tela-miolo', alvo).forEach((el) => { rolagens[el.dataset.chave] = el.scrollTop; });
+  $$('[data-rola]', alvo).forEach((el) => { rolagens['r:' + el.closest('[data-chave]')?.dataset.chave + ':' + el.dataset.rola] = el.scrollTop; });
+  if (S._palcoCartao && !expandido) {
+    alvo.innerHTML = cartaoPasso(passo);
+    alvo.dataset.modo = 'cartao';
+    S._entrando = false;
+    restaurarFoco(guardado);
+    return;
+  }
+  alvo.dataset.modo = 'telas';
+  const n = telaDaRota();
+  const plats = expandido ? platsExpansao() : plataformasVisiveis();
+  alvo.innerHTML = `<div class="molduras">${plats.map((pl) => molduraHtml(pl, n, expandido ? 'x' : '')).join('')}</div>`;
   aplicarEncaixe(alvo, expandido ? S._encExpansao : L.enc);
   $$('.tela-miolo', alvo).forEach((el) => { if (!S._entrando && rolagens[el.dataset.chave] != null) el.scrollTop = rolagens[el.dataset.chave]; });
   $$('[data-rola]', alvo).forEach((el) => { const k = 'r:' + el.closest('[data-chave]')?.dataset.chave + ':' + el.dataset.rola; if (!S._entrando && rolagens[k] != null) el.scrollTop = rolagens[k]; });
@@ -51,40 +52,56 @@ function renderPalco() {
   restaurarFoco(guardado);
 }
 
-// Barra do palco: escolha da moldura (quando só cabe uma por vez) e "Expandir"
-function renderPalcoBarra(enc) {
-  const barra = $('#palco-barra');
-  const plats = plataformasVisiveis();
-  const seletor = enc && enc.carrossel ? `<div class="seg" role="group" aria-label="Escolher a moldura">${plats.map((pl, i) => `<button type="button" class="btn btn-seg btn-peq" data-acao="carrossel" data-arg="${i}" aria-pressed="${i === S.carrossel}">${esc(pl.nome)}</button>`).join('')}</div>` : '';
-  const rotulo = S._palcoCartao ? `<p class="palco-rotulo">Explicação do passo</p>` : (!seletor ? `<p class="palco-rotulo">${esc(plats.map((p) => p.nome).join(', '))}</p>` : '');
-  barra.innerHTML = `${seletor}${rotulo}<button type="button" class="btn btn-secundario btn-peq btn-expandir" data-acao="palco-expandir" aria-label="Expandir a tela">${icone('expandir')}<span class="rotulo-botao">Expandir</span></button>`;
+// Controles da página na borda da mesa: moldura em uso, "Lado a lado", "Expandir" e "Homologar" com o estado da tela
+function renderMesaControles() {
+  const cartao = S._palcoCartao;
+  $('#mesa-rotulo').textContent = cartao ? 'Sem tela: acontece sozinho' : 'Tela do produto';
+  const seg = cartao ? '' : `<div class="seg-pagina" role="group" aria-label="Moldura em uso">${P.plataformas.map((pl) => `<button type="button" class="btn-pagina" data-acao="moldura" data-arg="${pl.id}" aria-pressed="${!L.lado && pl.id === S.plataforma}">${esc(pl.nome)}</button>`).join('')}
+    <button type="button" class="btn-pagina btn-lado" data-acao="lado-a-lado" aria-pressed="${L.lado}" ${L.ladoCabe ? '' : 'aria-haspopup="dialog"'} aria-label="${L.ladoCabe ? 'Mostrar as 3 lado a lado' : 'Abrir as 3 lado a lado em tamanho grande'}">${icone('lado')}<span class="rotulo-botao">Lado a lado</span></button></div>
+    ${!L.ladoCabe && L.modo === 'largo' ? '<span class="seg-nota">Uma por vez</span>' : ''}`;
+  const expandir = cartao ? '' : `<button type="button" class="btn-pagina" data-acao="palco-expandir" aria-haspopup="dialog" aria-label="Expandir a tela">${icone('expandir')}<span class="rotulo-botao">Expandir</span></button>`;
+  const m = marcaAlvo(alvoAtual());
+  const estado = m ? m.texto : 'sem resposta';
+  const naPagina = L.modo === 'largo';
+  $('#mesa-controles').innerHTML = `${seg}${expandir}<button type="button" class="btn-pagina btn-homologar ${m ? m.classe : ''}" data-acao="homologar" ${naPagina ? `aria-expanded="${!!S.homologarAberto}" aria-controls="homologar"` : 'aria-haspopup="dialog"'}>${icone(m ? m.ico : 'comentar')}<span>Homologar</span><span class="hom-estado">${esc(estado)}</span></button>`;
 }
-ACOES.carrossel = (i) => { S.carrossel = Number(i); renderTudo(); if (S.expandido === 'palco') expansaoRedimensionar(); };
-
-// ---------- Expandir: a tela (ou as 3 lado a lado) numa janela grande, funcionando
-ACOES['palco-expandir'] = () => {
-  S.expandido = 'palco';
-  const passo = S.rota.tipo === 'passo' ? passoPorId.get(S.rota.id) : null;
-  const titulo = passo && !passo.tela ? `Passo ${passo.nome}` : `Tela ${telaDaRota()}, ${telaPorNumero.get(telaDaRota()).nome}`;
-  abrirJanela({
-    titulo, largura: 'grande', expansao: true,
-    html: '<div class="expansao-barra" id="expansao-barra"></div><div class="expansao-palco" id="expansao-palco"></div>',
-    aoFechar: () => { S.expandido = null; S._encExpansao = null; renderTudo(); }
-  });
-  expansaoRedimensionar();
+ACOES.moldura = (id) => { S.plataforma = id; S.lado = false; guardar(); renderTudo(); };
+ACOES['lado-a-lado'] = () => {
+  if (L.ladoCabe) { S.lado = !S.lado; guardar(); renderTudo(); return; }
+  abrirExpandir(true);
 };
+
+// ---------- Expandir: a tela (ou as 3 lado a lado) numa janela grande, funcionando. Dentro dela só existe o seletor.
+ACOES['palco-expandir'] = () => abrirExpandir(L.lado);
+function abrirExpandir(lado) {
+  S.expandido = 'palco';
+  S._exp = { lado, plat: S.plataforma };
+  const t = telaPorNumero.get(telaDaRota());
+  abrirJanela({
+    titulo: `Tela ${t.nome}, ampliada`, largura: 'grande', expansao: true, fixa: true,
+    html: '<div class="expansao-barra" id="expansao-barra"></div><div class="expansao-palco" id="expansao-palco"></div>',
+    aoMostrar: () => expansaoRedimensionar(),
+    aoFechar: () => { S.expandido = null; S._encExpansao = null; S._exp = null; renderTudo(); }
+  });
+}
+function platsExpansao() {
+  const E = S._exp || { lado: false, plat: S.plataforma };
+  return E.lado && !E.naoCabe ? P.plataformas : P.plataformas.filter((p) => p.id === E.plat);
+}
 function expansaoRedimensionar() {
   if (S.expandido !== 'palco' || !$('#expansao-palco')) return;
-  const caixa = $('#expansao-palco');
-  const r = caixa.getBoundingClientRect();
-  const plats = plataformasVisiveis();
-  let enc = encaixar(plats, r.width - 8, r.height - 8);
-  let carrossel = false;
-  if (!enc) { carrossel = true; enc = encaixar([plats[Math.min(S.carrossel, plats.length - 1)]], r.width - 8, r.height - 8); }
-  S._encExpansao = enc;
-  $('#expansao-barra').innerHTML = carrossel ? `<div class="seg" role="group" aria-label="Escolher a moldura">${plats.map((pl, i) => `<button type="button" class="btn btn-seg btn-peq" data-acao="carrossel" data-arg="${i}" aria-pressed="${i === S.carrossel}">${esc(pl.nome)}</button>`).join('')}</div>` : '';
+  const E = S._exp;
+  const r = $('#expansao-palco').getBoundingClientRect();
+  E.naoCabe = E.lado && !encaixar(P.plataformas, r.width - 8, r.height - 8, 12, true);
+  const plats = platsExpansao();
+  S._encExpansao = encaixar(plats, r.width - 8, r.height - 8, 12, plats.length > 1);
+  $('#expansao-barra').innerHTML = `<div class="seg-pagina" role="group" aria-label="Moldura em uso">${P.plataformas.map((pl) => `<button type="button" class="btn-pagina" data-acao="exp-moldura" data-arg="${pl.id}" aria-pressed="${plats.length === 1 && pl.id === E.plat}">${esc(pl.nome)}</button>`).join('')}
+    <button type="button" class="btn-pagina" data-acao="exp-lado" aria-pressed="${plats.length > 1}">${icone('lado')}<span>Lado a lado</span></button></div>
+    ${E.naoCabe ? '<span class="seg-nota">As 3 não cabem com leitura boa nesta janela: uma por vez.</span>' : ''}`;
   renderPalco();
 }
+ACOES['exp-moldura'] = (id) => { S._exp.plat = id; S._exp.lado = false; expansaoRedimensionar(); };
+ACOES['exp-lado'] = () => { S._exp.lado = !S._exp.lado; expansaoRedimensionar(); };
 
 function barraSistemaTopo(plat, n) {
   if (plat === 'web') {
@@ -217,26 +234,3 @@ function estadoForcado(t, estado) {
     <button type="button" class="btn btn-primario" data-acao="tentar-de-novo">Tentar de novo</button></div>`;
 }
 ACOES['tentar-de-novo'] = () => { S.estadoTela = 'normal'; renderTudo(); };
-
-// ---------- explicação do passo sem tela (o nome do passo fica no painel)
-function cartaoPasso(p) {
-  const vem = M.fluxo.ligacoes.filter(([, b]) => b === p.id).map(([a]) => passoPorId.get(a));
-  const vai = M.fluxo.ligacoes.filter(([a]) => a === p.id).map(([, b]) => passoPorId.get(b));
-  const ligar = (lista) => lista.length ? lista.map((x) => `<button type="button" class="chip chip-link" data-acao="ir-passo" data-arg="${x.id}">${esc(x.nome)}</button>`).join(' ') : '<span class="suave">Nenhum</span>';
-  const tabelas = (lista) => lista.length ? lista.map((t) => `<button type="button" class="chip chip-link" data-acao="tabela-abrir" data-arg="${esc(t)}"><code>${esc(t)}</code></button>`).join(' ') : '<span class="suave">Nenhuma</span>';
-  const e = p.explicacao;
-  return `<article class="cartao-passo ${S._entrando && !reduzMovimento() ? 'entrando' : ''}" aria-label="Explicação do passo ${esc(p.nome)}">
-    <dl class="explicacao">
-      <div><dt>O que faz</dt><dd>${esc(e.o_que_faz)}</dd></div>
-      <div><dt>Quando roda</dt><dd>${esc(e.quando_roda)}</dd></div>
-      <div><dt>O que lê</dt><dd>${esc(e.o_que_le)}</dd></div>
-      <div><dt>O que grava</dt><dd>${esc(e.o_que_grava)}</dd></div>
-      <div class="falha"><dt>Se falhar</dt><dd>${esc(e.se_falhar)}</dd></div>
-    </dl>
-    <div class="cartao-rodape">
-      <p><span class="rotulo-pequeno">Tabelas que lê</span> ${tabelas(p.le)}</p>
-      <p><span class="rotulo-pequeno">Tabelas que grava</span> ${tabelas(p.grava)}</p>
-      <p><span class="rotulo-pequeno">Vem de</span> ${ligar(vem)}</p>
-      <p><span class="rotulo-pequeno">Segue para</span> ${ligar(vai)}</p>
-    </div></article>`;
-}
