@@ -70,7 +70,11 @@ function renderCaminho() {
 }
 // Cabe sem rolar: tenta a lista inteira, depois a recolhida, depois o capítulo em partes cada vez menores.
 function ajustarCaminho() {
-  if (L.modo === 'estreito') { ajustarBarra(); return; }
+  if (L.modo === 'estreito') { ajustarBarra(); moverMarcador(); return; }
+  encaixarCaminho();
+  moverMarcador();
+}
+function encaixarCaminho() {
   const lista = $('#caminho-lista');
   const cabe = () => lista.scrollHeight <= lista.clientHeight + 1;
   lista.innerHTML = caminhoHtml('inteira');
@@ -80,8 +84,22 @@ function ajustarCaminho() {
   const n = capituloDoPasso(S.passoAtual).passos.length;
   for (let tam = n - 1; tam >= 1; tam--) {
     lista.innerHTML = caminhoHtml('partida', tam);
-    if (cabe()) return;
+    if (cabe()) break;
   }
+}
+// O marcador do passo atual fica fora da lista e desliza até a linha do passo novo.
+function moverMarcador() {
+  const cam = $('#caminho');
+  let m = $('.caminho-marcador', cam);
+  if (!m) { m = document.createElement('span'); m.className = 'caminho-marcador sem-transicao'; m.setAttribute('aria-hidden', 'true'); cam.appendChild(m); }
+  const b = $('#caminho-lista .caminho-passo.atual');
+  if (L.modo === 'estreito' || !b) { m.classList.remove('visivel'); return; }
+  const rc = cam.getBoundingClientRect(), rb = b.getBoundingClientRect();
+  m.style.transform = `translate(${Math.round(rb.left - rc.left - 10)}px, ${Math.round(rb.top - rc.top)}px)`;
+  m.style.height = Math.round(rb.height) + 'px';
+  m.classList.add('visivel');
+  // a 1ª posição não desliza
+  requestAnimationFrame(() => m.classList.remove('sem-transicao'));
 }
 // Barra do celular em 1 linha: "Capítulo, passo 3 de 9"; se quebra, "Capítulo, 3 de 9"; se ainda quebra, "Passo 3 de 9".
 // O leitor de tela ouve sempre a frase inteira; o nome do capítulo está no Caminho inteiro e no "?" do passo.

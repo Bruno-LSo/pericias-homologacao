@@ -46,7 +46,13 @@ function topoMaisView() {
   return `${perfil}<ul class="lista-simples">${itens.map(([a, t, d]) => `<li><button type="button" class="linha-botao" data-acao="${a}"><span><span class="forte">${esc(t)}</span><br><span class="suave">${esc(d)}</span></span></button></li>`).join('')}</ul><p class="suave">${esc(P.aviso_ficticio)}</p><p class="rodape-autoria">${esc(P.assinatura)}</p>`;
 }
 ACOES['topo-perfil'] = (v) => { S.perfil = v; guardar(); log('perfil: ' + v); renderTudo(); };
-ACOES.tema = () => { S.tema = S.tema === 'escuro' ? 'claro' : 'escuro'; guardar(); renderTudo(); };
+ACOES.tema = () => {
+  const trocar = () => { S.tema = S.tema === 'escuro' ? 'claro' : 'escuro'; guardar(); renderTudo(); };
+  if (!document.startViewTransition || reduzMovimento()) { trocar(); return; }
+  const html = document.documentElement;
+  html.classList.add('vt-tema');
+  document.startViewTransition(trocar).finished.finally(() => html.classList.remove('vt-tema'));
+};
 
 // ---------- molduras: escala entre 11/12 e 2; se a escala mínima não cabe, a moldura fica menor por dentro (como um aparelho menor)
 function plataformasVisiveis() {

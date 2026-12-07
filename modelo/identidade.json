@@ -98,6 +98,12 @@
    "escuro": "rgb(3 6 12 / .62)"
   },
   {
+   "var": "--veu-solido",
+   "papel": "Fundo atrás da janela onde o desfoque não existe",
+   "claro": "rgb(14 23 38 / .72)",
+   "escuro": "rgb(3 6 12 / .85)"
+  },
+  {
    "var": "--sombra-janela",
    "papel": "Sombra da janela",
    "claro": "0 18px 48px rgb(14 23 38 / .22)",

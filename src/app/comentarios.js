@@ -61,7 +61,11 @@ function renderHomologar() {
   el.innerHTML = L.modo === 'largo' && S.homologarAberto ? homologarHtml(true) : '';
 }
 ACOES.homologar = () => {
-  if (L.modo === 'largo') { S.homologarAberto = !S.homologarAberto; guardar(); renderTudo(); return; }
+  if (L.modo === 'largo') {
+    const mesa = $('#mesa');
+    if (!reduzMovimento()) { mesa.classList.add('hom-animando'); clearTimeout(S._homT); S._homT = setTimeout(() => mesa.classList.remove('hom-animando'), 320); }
+    S.homologarAberto = !S.homologarAberto; guardar(); renderTudo(); return;
+  }
   abrirJanela({ titulo: `Homologar: ${alvoAtual().nome}`, largura: 'media', view: () => homologarHtml(false) });
 };
 

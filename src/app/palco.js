@@ -139,12 +139,12 @@ function posRender(raiz) {
   $$('[data-contar]', raiz).forEach((el) => {
     const alvo = Number(el.dataset.contar);
     const chave = el.dataset.chave + ':' + (el.closest('[data-chave]') || { dataset: {} }).dataset.chave;
-    const de = S._entrando ? 0 : (ultimoNumero[chave] != null ? ultimoNumero[chave] : alvo);
+    const de = S._entrando ? alvo : (ultimoNumero[chave] != null ? ultimoNumero[chave] : alvo);
     ultimoNumero[chave] = alvo;
     if (de === alvo || reduzMovimento()) { el.textContent = alvo; return; }
     const t0 = performance.now();
     const passo = (t) => {
-      const k = Math.min(1, (t - t0) / 450);
+      const k = Math.min(1, (t - t0) / 240);
       el.textContent = Math.round(de + (alvo - de) * (1 - Math.pow(1 - k, 3)));
       if (k < 1) requestAnimationFrame(passo);
     };
@@ -164,7 +164,8 @@ function renderApp(ctx, n) {
   const t = telaPorNumero.get(n);
   const perfil = perfilPorId.get(S.perfil);
   const partes = partesTela(ctx, t, n);
-  const entrando = S._entrando && !reduzMovimento() ? ' entrando' : '';
+  // com a transição de vista, a troca de passo já anima a tela; a classe fica só para o navegador sem ela
+  const entrando = S._entrando && !reduzMovimento() && !document.startViewTransition ? ' entrando' : '';
   const corpo = `<div class="tela-corpo">
       ${partes.cabeca ? `<div class="tela-cabeca">${partes.cabeca}</div>` : ''}
       <main class="tela-miolo" data-chave="${ctx.chave}"><div class="tela-conteudo${entrando}">${partes.miolo}</div></main>

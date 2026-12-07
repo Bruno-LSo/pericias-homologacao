@@ -9,11 +9,14 @@ const ICONE_CAMADA = { tribunal: 'tribunais', regras: 'painel', banco: 'leitor',
 
 function renderPorTras() {
   const p = passoPorId.get(S.passoAtual);
-  $('#portras-lista').innerHTML = M.fluxo.camadas.map((c) => {
+  const lista = $('#portras-lista');
+  lista.classList.toggle('acendendo', !!S._animarPorTras && !reduzMovimento());
+  S._animarPorTras = false;
+  lista.innerHTML = M.fluxo.camadas.map((c, i) => {
     const t = p.por_tras[c.id];
     const cab = `<span class="pt-ico" aria-hidden="true">${icone(ICONE_CAMADA[c.id])}</span><span class="pt-nome"><span class="pt-longo">${esc(c.nome)}</span><span class="pt-curto" aria-hidden="true">${esc(c.nome.split(' ')[0])}</span></span>`;
-    if (!t) return `<li class="pt-caixa camada-${c.id} apagada"><div class="pt-conteudo">${cab}<span class="pt-texto">Não participa deste passo</span></div></li>`;
-    return `<li class="pt-caixa camada-${c.id}"><button type="button" class="pt-conteudo" data-acao="portras" data-arg="${c.id}" aria-haspopup="dialog">${cab}<span class="pt-texto">${esc(t)}</span></button></li>`;
+    if (!t) return `<li class="pt-caixa camada-${c.id} apagada" style="--i:${i}"><div class="pt-conteudo">${cab}<span class="pt-texto">Não participa deste passo</span></div></li>`;
+    return `<li class="pt-caixa camada-${c.id}" style="--i:${i}"><button type="button" class="pt-conteudo" data-acao="portras" data-arg="${c.id}" aria-haspopup="dialog">${cab}<span class="pt-texto">${esc(t)}</span></button></li>`;
   }).join('');
 }
 
@@ -47,7 +50,7 @@ const camadaDoPasso = (p) => camadaDaFaixa.get(p.faixa);
 function cartaoPasso(p) {
   const e = p.explicacao;
   const t = telaPorNumero.get(p.percebe_em);
-  return `<article class="cartao-passo ${S._entrando && !reduzMovimento() ? 'entrando' : ''}" aria-label="O que acontece no passo ${esc(p.nome)}">
+  return `<article class="cartao-passo ${S._entrando && !reduzMovimento() && !document.startViewTransition ? 'entrando' : ''}" aria-label="O que acontece no passo ${esc(p.nome)}">
     <p class="cp-tipo">${icone('sozinho')}<span>Acontece sozinho, sem tela</span></p>
     <h2 class="cp-nome">${esc(p.nome)}</h2>
     <dl class="explicacao">

@@ -128,6 +128,7 @@ function abrirJanela({ titulo, view, html, largura, aoFechar, expansao, aoMostra
   const dlg = $('#janela');
   const nivel = { titulo, view: view || (() => html), largura: largura || 'media', aoFechar: aoFechar || null, expansao: !!expansao, aoMostrar: aoMostrar || null, menu: !!menu, fixa: !!fixa };
   if (!dlg.open) {
+    clearTimeout(J.limpar);
     J.pilha = [nivel];
     const o = document.activeElement;
     J.origem = o;
@@ -183,7 +184,9 @@ function fecharTudoMesmo(peloHistorico) {
   const pilha = J.pilha;
   J.pilha = [];
   dlg.close();
-  $('#janela-corpo').innerHTML = '';
+  // o conteúdo sai depois do fim da saída da janela, para ela não sumir vazia
+  clearTimeout(J.limpar);
+  J.limpar = setTimeout(() => { if (!dlg.open) $('#janela-corpo').innerHTML = ''; }, 160);
   pilha.reverse().forEach((n) => n.aoFechar && n.aoFechar());
   if (!peloHistorico && history.state && history.state.janela) { J.voltando = true; history.back(); }
   devolverFoco(J.origem, J.origemSel);
@@ -283,11 +286,24 @@ function aplicarRota(rota, opcoes = {}) {
   if (rota.tipo === 'passo') S.vistas['passo-' + rota.id] = true;
   guardar();
   const mudou = !anterior || anterior.tipo !== rota.tipo || anterior.id !== rota.id;
-  S._entrando = mudou;
-  renderTudo();
-  marcarPassoAtual(mudou);
+  const passoAntes = S._passoDesenhado;
+  S._passoDesenhado = S.passoAtual;
+  S._animarPorTras = mudou && !!passoAntes && passoAntes !== S.passoAtual;
+  const desenhar = () => {
+    S._entrando = mudou;
+    renderTudo();
+    fazerLayout();
+    marcarPassoAtual(mudou);
+  };
+  // a tela sai e a nova entra na direção do avanço; sem a API, ou com movimento reduzido, a troca é imediata
+  if (mudou && passoAntes && usarTransicao()) {
+    document.documentElement.dataset.direcao = ORDEM_PASSOS.indexOf(S.passoAtual) < ORDEM_PASSOS.indexOf(passoAntes) ? 'volta' : 'avanca';
+    document.startViewTransition(desenhar);
+  } else desenhar();
   document.title = `${tituloRota()} | ${P.nome}`;
 }
+// Transição de vista só com a página livre: sem janela aberta, sem tela ampliada e sem movimento reduzido.
+const usarTransicao = () => !!document.startViewTransition && !reduzMovimento() && !janelaAberta();
 function telaDaRota() {
   if (S.rota.tipo === 'tela') return S.rota.id;
   return passoPorId.get(S.rota.id).tela || null;

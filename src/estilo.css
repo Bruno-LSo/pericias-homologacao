@@ -39,6 +39,7 @@
   --acento-suave: #E6ECFD;
   --moldura: #1E2533;
   --veu: rgb(14 23 38 / .42);
+  --veu-solido: rgb(14 23 38 / .72);
   --sombra-janela: 0 18px 48px rgb(14 23 38 / .22);
   --sombra-moldura: 0 8px 24px rgb(14 23 38 / .16);
   --esqueleto: rgb(255 255 255 / .55);
@@ -91,6 +92,7 @@
   --acento-suave: rgb(124 155 255 / .14);
   --moldura: #05080F;
   --veu: rgb(3 6 12 / .62);
+  --veu-solido: rgb(3 6 12 / .85);
   --sombra-janela: 0 18px 48px rgb(0 0 0 / .5);
   --sombra-moldura: 0 8px 24px rgb(0 0 0 / .45);
   --esqueleto: rgb(255 255 255 / .05);
@@ -166,7 +168,7 @@ code { font-family: var(--fonte); font-size: .92em; background: var(--superficie
 /* ---------- botões */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 8px 16px; border-radius: var(--raio); border: 1px solid transparent;
   font-weight: 600; font-size: 14px; line-height: 1.2; cursor: pointer; text-align: center; touch-action: manipulation; white-space: nowrap;
-  transition-property: background-color, border-color, color, transform; transition-duration: .15s; }
+  transition-property: background-color, border-color, color, transform; transition-duration: var(--t-rapido); }
 .btn:active:not(:disabled) { transform: scale(.97); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 .btn-primario { background: var(--primario); color: var(--primario-texto); }
@@ -273,7 +275,9 @@ body[data-modo="estreito"] .caminho { display: none; }
 .contagem { flex: none; font-size: 12px; color: var(--texto-suave); }
 .caminho-cap.aberto { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-peq); padding: 3px; margin: 3px 0; }
 .caminho-cap-titulo { display: flex; gap: 8px; align-items: center; padding: 4px 6px 3px; font-weight: 600; font-size: 13px; }
-.caminho-passo.atual { background: var(--superficie-2); box-shadow: inset 3px 0 0 var(--destaque); font-weight: 600; }
+.caminho-passo.atual { background: var(--acento-suave); font-weight: 600; }
+/* no Caminho em janela o marcador fica parado na própria linha */
+.caminho-na-janela .caminho-passo.atual { box-shadow: inset 3px 0 0 var(--acento); }
 .tipo-passo { flex: none; display: inline-grid; place-items: center; }
 .tipo-passo .ico { width: 16px; height: 16px; }
 .tipo-sozinho { color: var(--texto-suave); }
@@ -818,8 +822,6 @@ mark { color: inherit; border-radius: 4px; padding: 0 3px; }
 .esq-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .esq-cartao { height: 90px; }
 .esq-linha { height: 18px; } .esq-linha.curta { width: 60%; }
-@media (prefers-reduced-motion: no-preference) { .esq { animation: pulso 1.2s ease-in-out infinite alternate; } }
-@keyframes pulso { from { opacity: 1; } to { opacity: .55; } }
 
 /* explicação do passo sem tela */
 /* O cartão cresce com a mesa: ocupa o palco inteiro, o texto cresce com o lado menor da mesa
@@ -889,7 +891,7 @@ mark { color: inherit; border-radius: 4px; padding: 0 3px; }
 .voce-esta-aqui rect { fill: var(--primario); }
 .voce-esta-aqui text { fill: var(--primario-texto); font-size: 12px; font-weight: 600; }
 .voce-esta-aqui path { fill: var(--primario); }
-@media (prefers-reduced-motion: no-preference) { .voce-esta-aqui.aparece { animation: marca-entra .35s cubic-bezier(.2, .8, .2, 1) both; } }
+@media (prefers-reduced-motion: no-preference) { .voce-esta-aqui.aparece { animation: marca-entra var(--t-lento) var(--curva) both; } }
 @keyframes marca-entra { from { opacity: 0; } }
 .legenda-tipos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--texto-suave); }
 .legenda-tipos li { display: flex; gap: 6px; align-items: center; }
@@ -909,7 +911,6 @@ mark { color: inherit; border-radius: 4px; padding: 0 3px; }
 .janela[data-largura="estreita"] { width: 440px; }
 .janela[data-largura="larga"] { width: 860px; }
 .janela[data-largura="grande"] { width: calc(100vw - 24px); height: calc(100dvh - 24px); max-width: none; max-height: none; }
-.janela::backdrop { background: var(--veu); }
 .janela-caixa { background: var(--superficie); border-radius: var(--raio); box-shadow: var(--sombra-janela); display: flex; flex-direction: column; max-height: calc(100dvh - 16px); }
 .janela[data-largura="grande"] .janela-caixa { height: 100%; max-height: none; }
 .janela-topo { flex: none; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--borda); }
@@ -932,14 +933,6 @@ mark { color: inherit; border-radius: 4px; padding: 0 3px; }
 .expansao-palco .molduras { width: 100%; }
 .expansao-fluxo { flex: 1; min-height: 0; position: relative; display: flex; border: 1px solid var(--borda); border-radius: var(--raio); overflow: hidden; container: fluxo / inline-size; }
 .expansao-fluxo .fluxo-caixa { flex: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  /* a caixa entra opaca desde o 1º quadro (só a escala muda); o conteúdo desvanece por dentro, sem deixar a página aparecer */
-  .janela[open] .janela-caixa { animation: janela-entra .18s ease-out; }
-  .janela[open] .janela-caixa > * { animation: fundo-entra .18s ease-out; }
-  .janela[open]::backdrop { animation: fundo-entra .18s ease-out; }
-}
-@keyframes janela-entra { from { transform: translateY(8px) scale(.98); } }
-@keyframes fundo-entra { from { opacity: 0; } }
 
 /* parte técnica e comentários */
 .tec { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -968,13 +961,75 @@ mark { color: inherit; border-radius: 4px; padding: 0 3px; }
 
 /* aviso curto */
 .aviso { position: fixed; left: 50%; bottom: 14px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; display: flex; gap: 12px; align-items: center; max-width: calc(100vw - 24px);
-  background: var(--primario); color: var(--primario-texto); padding: 10px 16px; border-radius: var(--raio); box-shadow: var(--sombra-janela); z-index: 60; transition-property: opacity, transform; transition-duration: .2s; font-size: 14px; }
+  background: var(--primario); color: var(--primario-texto); padding: 10px 16px; border-radius: var(--raio); box-shadow: var(--sombra-janela); z-index: 60; transition-property: opacity, transform; transition-duration: var(--t-medio); font-size: 14px; }
 .aviso.visivel { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 .aviso .btn-texto { color: inherit; }
 
-/* entrada de tela e de item: só quando informa */
-@media (prefers-reduced-motion: no-preference) {
-  .tela-conteudo.entrando { animation: tela-entra .22s ease-out both; }
-  .cartao-passo.entrando { animation: tela-entra .22s ease-out both; }
+/* =====================================================================
+   Efeitos: curtos, só transform e opacity (salvo o realce de foco e o fundo do item de lista), entre 120 e 240 ms.
+   Com movimento reduzido no aparelho, tudo vira troca imediata (fim deste bloco).
+   ===================================================================== */
+/* 1. troca de passo: a tela sai e a nova entra com desvanecer e 8 px na direção do avanço (direita ao avançar, esquerda ao voltar) */
+#palco { view-transition-name: palco; }
+html[data-direcao="volta"] { --dir: -1; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(palco) { animation: vt-sai var(--t-rapido) var(--curva) both; }
+::view-transition-new(palco) { animation: vt-entra var(--t-lento) var(--curva) both; }
+@keyframes vt-sai { to { opacity: 0; transform: translateX(calc(8px * var(--dir, 1))); } }
+@keyframes vt-entra { from { opacity: 0; transform: translateX(calc(-8px * var(--dir, 1))); } }
+/* sem a API de transição de vista: só a entrada */
+.tela-conteudo.entrando, .cartao-passo.entrando { animation: vt-entra var(--t-lento) var(--curva) both; }
+
+/* 8. troca de tema: as cores trocam em 160 ms (a página inteira desvanece de um tema para o outro) */
+html.vt-tema::view-transition-old(root), html.vt-tema::view-transition-old(palco) { animation: vt-some var(--t-tema) var(--curva) both; }
+html.vt-tema::view-transition-new(root), html.vt-tema::view-transition-new(palco) { animation: vt-aparece var(--t-tema) var(--curva) both; }
+@keyframes vt-some { to { opacity: 0; } }
+@keyframes vt-aparece { from { opacity: 0; } }
+
+/* 2. Por trás: cada traço entre as caixas se desenha da esquerda para a direita e cada caixa acende na ordem, 60 ms entre elas */
+.portras-lista.acendendo .pt-caixa { --d: calc(var(--i) * 60ms); }
+.portras-lista.acendendo .pt-caixa::before { transform-origin: left center; animation: pt-traco var(--t-medio) var(--curva) var(--d) both; }
+.portras-lista.acendendo .pt-caixa::after { animation: vt-aparece var(--t-rapido) var(--curva) calc(var(--d) + 120ms) both; }
+.portras-lista.acendendo .pt-caixa:not(.apagada) .pt-conteudo { animation: pt-acende var(--t-lento) var(--curva) var(--d) both; }
+@keyframes pt-traco { from { transform: scaleX(0); } }
+@keyframes pt-acende { from { opacity: .3; } }
+
+/* 3. janela: a caixa entra opaca com escala de 0,98 para 1; o conteúdo desvanece por dentro; o fundo escurece e desfoca de leve.
+   Sai mais rápido (120 ms), e a página atrás não recebe clique enquanto ela some. */
+.janela[open] .janela-caixa { animation: janela-entra var(--t-medio) var(--curva); }
+.janela[open] .janela-caixa > * { animation: vt-aparece var(--t-medio) var(--curva); }
+.janela[open]::backdrop { animation: vt-aparece var(--t-medio) var(--curva); }
+@keyframes janela-entra { from { transform: scale(.98); } }
+.janela::backdrop { background: var(--veu); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+@supports not ((backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px))) { .janela::backdrop { background: var(--veu-solido); } }
+.janela:not([open]) { opacity: 0; pointer-events: none; transition: opacity var(--t-rapido) var(--curva), overlay var(--t-rapido) allow-discrete, display var(--t-rapido) allow-discrete; }
+.janela:not([open])::backdrop { opacity: 0; transition: opacity var(--t-rapido) var(--curva), overlay var(--t-rapido) allow-discrete, display var(--t-rapido) allow-discrete; }
+
+/* 4. Caminho: o marcador do passo atual desliza até o novo passo */
+.caminho { position: relative; }
+.caminho-marcador { position: absolute; left: 10px; top: 0; width: 3px; height: 0; border-radius: 2px; background: var(--acento); pointer-events: none; opacity: 0;
+  transition: transform var(--t-medio) var(--curva), height var(--t-medio) var(--curva), opacity var(--t-rapido) var(--curva); }
+.caminho-marcador.visivel { opacity: 1; }
+.caminho-marcador.sem-transicao { transition: none; }
+body[data-modo="estreito"] .caminho-marcador { display: none; }
+
+/* 6. carregando: varredura lenta e de baixo contraste, só enquanto o esqueleto existe */
+.esq { position: relative; overflow: hidden; }
+.esq::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--esqueleto), transparent); transform: translateX(-100%); animation: varre 1.6s var(--curva) infinite; }
+@keyframes varre { to { transform: translateX(100%); } }
+
+/* 7. controles: realce de foco que cresce de 0 a 2 px; botão que afunda 1 px; item de lista com fundo em 120 ms; faixa Homologar */
+:focus-visible { animation: foco-cresce var(--t-rapido) var(--curva); }
+@keyframes foco-cresce { from { outline-width: 0; outline-offset: 0; } }
+.btn, .btn-pagina, .seg-opcao, .numero-cartao, .linha-botao, .caminho-passo, .caminho-cap-botao, .pt-conteudo { transition-property: background-color, border-color, color, transform; transition-duration: var(--t-rapido); transition-timing-function: var(--curva); }
+.btn:active:not(:disabled), .btn-pagina:active:not(:disabled), .seg-opcao:active, .numero-cartao:active, button.pt-conteudo:active { transform: translateY(1px); }
+.homologar:not([hidden]) { animation: hom-abre var(--t-medio) var(--curva); }
+@keyframes hom-abre { from { opacity: 0; transform: translateY(-6px); } }
+.mesa.hom-animando .moldura { transition: transform var(--t-medio) var(--curva); }
+.mesa.hom-animando .moldura-escala { transition: width var(--t-medio) var(--curva), height var(--t-medio) var(--curva); }
+
+/* movimento reduzido: troca imediata em tudo */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
-@keyframes tela-entra { from { opacity: 0; transform: translateY(6px); } }
