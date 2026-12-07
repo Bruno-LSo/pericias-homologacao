@@ -61,7 +61,7 @@ function renderMesaControles() {
   const cartao = S._palcoCartao;
   $('#mesa-rotulo').textContent = cartao ? 'Sem tela: acontece sozinho' : 'Tela do produto';
   const tela = cartao ? '' : `<div class="mesa-tela-ctl">${seletorAparelho('moldura', S.plataforma, L.lado, L.ladoCabe, 'lado-a-lado')}
-    <button type="button" class="btn-pagina" data-acao="palco-expandir" aria-haspopup="dialog" aria-label="Ampliar a tela${L.ladoCabe ? '' : '; na tela ampliada as 3 aparecem lado a lado'}">${icone('expandir')}<span class="rotulo-botao">Ampliar a tela</span></button></div>`;
+    <button type="button" class="btn-pagina" data-acao="palco-expandir" aria-haspopup="dialog" aria-label="Ampliar a tela${L.ladoCabe ? '' : '; na tela ampliada há a opção Lado a lado'}">${icone('expandir')}<span class="rotulo-botao">Ampliar a tela</span></button></div>`;
   const m = marcaAlvo(alvoAtual());
   const estado = m ? m.texto : 'sem resposta';
   const naPagina = L.modo === 'largo';
@@ -98,7 +98,7 @@ function expansaoRedimensionar() {
   const plats = platsExpansao();
   S._encExpansao = encaixar(plats, r.width - 8, r.height - 8, 12, plats.length > 1);
   $('#expansao-barra').innerHTML = `${seletorAparelho('exp-moldura', E.plat, plats.length > 1, true, 'exp-lado')}
-    ${E.naoCabe ? '<span class="seg-nota">As 3 não cabem com leitura boa nesta janela: uma por vez.</span>' : ''}`;
+    ${E.naoCabe ? '<span class="seg-nota">As 3 não cabem com leitura boa nesta janela. Escolha o aparelho no seletor.</span>' : ''}`;
   renderPalco();
 }
 ACOES['exp-moldura'] = (id) => { S._exp.plat = id; S._exp.lado = false; expansaoRedimensionar(); };

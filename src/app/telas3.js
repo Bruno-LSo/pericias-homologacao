@@ -37,7 +37,7 @@ function telaAgenda(ctx) {
     const celula = (d) => {
       const ev = eventosDoDia(d);
       const fora = d.slice(0, 7) !== A.mes;
-      const marcas = ev.map((e) => `<span class="ag-marca ag-${e.tipo}">${esc(e.tipo === 'vistoria' ? 'Vistoria ' + horaTexto(e.item.hora) : e.tipo === 'prazo' ? 'Prazo' : 'Feriado')}</span>`).join('');
+      const marcas = ev.map((e) => { const t = esc(e.tipo === 'vistoria' ? 'Vistoria ' + horaTexto(e.item.hora) : e.tipo === 'prazo' ? 'Prazo' : 'Feriado'); return `<span class="ag-marca ag-${e.tipo}" role="img" aria-label="${t}"><span class="ag-marca-texto">${t}</span></span>`; }).join('');
       const rotulo = `${R.data(d)}${ev.length ? ': ' + ev.map((e) => e.texto).join('; ') : ''}${noRecesso(d) ? '; prazos suspensos' : ''}`;
       return `<button type="button" class="ag-dia ${fora ? 'fora' : ''} ${d === HOJE ? 'hoje' : ''} ${noRecesso(d) ? 'recesso' : ''}" data-acao="agenda-dia" data-arg="${d}" aria-label="${esc(rotulo)}"><span class="ag-num tabular">${Number(d.slice(8))}</span>${marcas}</button>`;
     };

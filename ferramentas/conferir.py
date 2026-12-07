@@ -1,8 +1,9 @@
 # ferramentas/conferir.py
 # Provas no navegador real (Chromium do Playwright), com 1 navegador só. Rodar pelo ferramentas/na_vez.ps1.
 # Uso: py -3.12 ferramentas/conferir.py [pagina] [caminho] [janelas] [homologar] [parte1] [filtros] [comentarios]
-#      [defeitos] [navegacao] [capturas] [desempenho]
-# Sem argumento roda tudo. Resultado em capturas/conferencia.json e na tela. Capturas em capturas/finais-b2.
+#      [defeitos] [navegacao] [capturas] [identidade] [sequencias] [desempenho]
+# Sem argumento roda tudo. Resultado em capturas/conferencia.json e na tela. Capturas em capturas/finais-b4.
+# Cada medida e cada captura esperam o fim das animações (efeitos da identidade, de 120 a 240 ms).
 # "envio-real" manda 1 comentário de verdade (revisor teste-onda-b); só roda quando pedido pelo nome.
 # Nas outras provas o serviço de comentários é simulado: nenhum pedido sai para a rede.
 import json
@@ -18,7 +19,7 @@ from olhar import ORIGEM, servir  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 CAPTURAS = RAIZ / 'capturas'
-FINAIS = CAPTURAS / 'finais-b2'
+FINAIS = CAPTURAS / 'finais-b4'
 CHAVE = 'pericias-homologacao-v1'
 CHAVE_COM = 'pericias-homologacao-comentarios-v1'
 URL_COM = 'https://jhfqcuabjbcxxftuqnpi.supabase.co/rest/v1/rpc/homologacao_registrar_comentario'
@@ -63,7 +64,16 @@ def contexto(b, con, w, h, simular=True):
     return ctx, pg
 
 
-def abrir(pg, hash_='tela-3', estado=None, consulta='?sem-guia', comentarios=None):
+PARADO = "() => Promise.race([Promise.all(document.getAnimations().map((a) => a.finished.catch(() => 0))), new Promise((r) => setTimeout(r, 1500))]).then(() => true)"
+
+
+def parado(pg):
+    # espera o fim das animações em curso (transição de passo, janela, Por trás)
+    pg.wait_for_timeout(30)
+    pg.evaluate(PARADO)
+
+
+def abrir(pg, hash_='tela-3', estado=None, consulta='?sem-guia', comentarios=None, arquivo='index.html'):
     estado = {'guiaVisto': True, 'tema': 'claro', 'perfil': 'perito', 'plataforma': 'web', **(estado or {})}
     pg.goto('about:blank')
     pg.goto(f'{ORIGEM}/index.html?sem-guia', wait_until='domcontentloaded')
@@ -71,16 +81,18 @@ def abrir(pg, hash_='tela-3', estado=None, consulta='?sem-guia', comentarios=Non
     if comentarios is not None:
         pg.evaluate(f"localStorage.setItem('{CHAVE_COM}', JSON.stringify({json.dumps(comentarios)}))")
     pg.goto('about:blank')
-    pg.goto(f'{ORIGEM}/index.html{consulta}#{hash_}', wait_until='domcontentloaded')
+    pg.goto(f'{ORIGEM}/{arquivo}{consulta}#{hash_}', wait_until='domcontentloaded')
     pg.wait_for_selector('html[data-pronto="1"]')
     pg.evaluate('document.fonts.ready.then(() => true)')
     pg.wait_for_timeout(200)
+    parado(pg)
 
 
 def ir(pg, hash_):
     pg.evaluate(f"location.hash = '{hash_}'")
     pg.wait_for_function(f"location.hash === '#{hash_}'")
     pg.wait_for_timeout(150)
+    parado(pg)
 
 
 def janela_aberta(pg):
@@ -89,6 +101,7 @@ def janela_aberta(pg):
 
 def foto(pg, nome):
     FINAIS.mkdir(parents=True, exist_ok=True)
+    parado(pg)
     pg.screenshot(path=str(FINAIS / f'{nome}.png'))
 
 
@@ -168,8 +181,10 @@ LUZ = r"""() => {
   const lum = (cor) => { const m = cor.match(/[\d.]+/g).map(Number); const c = m.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
   const fundo = (el) => getComputedStyle(el).backgroundColor;
   const pagina = fundo(document.body), mesa = fundo(document.getElementById('mesa'));
-  const a = lum(pagina), b = lum(mesa);
-  return { pagina, mesa, lumPagina: +a.toFixed(4), lumMesa: +b.toFixed(4), diferenca: +Math.abs(a - b).toFixed(4), contraste: +((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toFixed(3) };
+  const borda = getComputedStyle(document.getElementById('mesa')).boxShadow.match(/rgba?\([^)]+\)/)[0]; // contorno da mesa: sombra interna de 1 px
+  const a = lum(pagina), b = lum(mesa), c = lum(borda);
+  const razao = (x, y) => +((Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)).toFixed(3);
+  return { pagina, mesa, borda, lumPagina: +a.toFixed(4), lumMesa: +b.toFixed(4), diferenca: +Math.abs(a - b).toFixed(4), contraste: razao(a, b), bordaSobrePagina: razao(a, c), bordaSobreMesa: razao(b, c) };
 }"""
 
 
@@ -219,7 +234,8 @@ def pagina(b, con, res):
         ctx.close()
     pv.dados = {'combinacoes': len(linhas), 'aprovadas': sum(1 for x in linhas if x['ok']), 'mesa_e_pagina_1366': luz, 'medidas': linhas}
     for tema, v in luz.items():
-        pv.conferir(v['contraste'] >= 1.15, f'mesa e página quase iguais no tema {tema}: {v}')
+        # cores da mesa e da página fixas na paleta (TAREFA-B3); o limite visível é a borda da mesa
+        pv.conferir(v['contraste'] > 1 and min(v['bordaSobrePagina'], v['bordaSobreMesa']) >= 1.5, f'limite da mesa pouco visível no tema {tema}: {v}')
     res[pv.nome] = pv
 
 
@@ -306,7 +322,7 @@ def abrir_janela(pg, chave):
     if chave == 'caminho' and pg.evaluate("L.modo !== 'estreito'"):
         return False
     pg.evaluate(ABRIR_JANELAS[chave])
-    pg.wait_for_timeout(120)
+    parado(pg)
     return janela_aberta(pg)
 
 
@@ -347,6 +363,7 @@ def janelas(b, con, res):
                 pv.conferir(e['abertas'] <= 1 and e['pilha'] <= 2 and e['expandirDentro'] == 0 and e['sobrepostas'] == 0, f'{w} {chave} clique {i}: {e}')
                 pg.keyboard.press('Escape')
                 pg.keyboard.press('Escape')
+                parado(pg)
         d[str(w)] = cont
         # 4 formas de fechar: voltam ao mesmo passo, com a mesma moldura e o foco no botão de origem
         formas = {}
@@ -449,7 +466,9 @@ def homologar(b, con, res):
 # ---------------------------------------------------------------------- itens da parte 1 que não estão na medida geral
 NUMEROS_NA_DOBRA = r"""() => [...document.querySelectorAll('#palco .moldura-caixa:not([hidden])')].map((f) => {
   const app = f.querySelector('.tela-app'); const miolo = app.querySelector('.tela-miolo');
-  const lim = app.getBoundingClientRect();
+  // a dobra termina na barra de baixo do aplicativo, quando ela existe
+  const barra = app.querySelector('.app-barra'); const ra = app.getBoundingClientRect();
+  const lim = { right: ra.right, bottom: barra && barra.checkVisibility() ? Math.min(ra.bottom, barra.getBoundingClientRect().top) : ra.bottom };
   const cartoes = [...app.querySelectorAll('.numero-cartao, .numero-curto')].filter(e => e.checkVisibility());
   const fora = cartoes.filter(e => { const r = e.getBoundingClientRect(); return r.bottom > lim.bottom + 0.5 || r.right > lim.right + 0.5; }).length;
   return { plat: f.dataset.plat, legenda: f.querySelector('figcaption').textContent, cartoes: cartoes.length, fora, rolagem: miolo.scrollTop };
@@ -494,9 +513,14 @@ def parte1(b, con, res):
     ctx, pg = contexto(b, con, 1366, 768)
     con.onde = 'parte1 lado 1366'
     abrir(pg, 'tela-3')
-    lado['1366_nota'] = pg.locator('#mesa-controles .seg-nota').inner_text() if pg.locator('#mesa-controles .seg-nota').count() else ''
-    pg.click('#mesa-controles [data-acao="lado-a-lado"]')
-    pg.wait_for_timeout(250)
+    barra = pg.locator('#mesa-controles')
+    lado['1366_lado_na_barra'] = barra.locator('[data-acao="lado-a-lado"]').count()
+    lado['1366_textos_da_barra'] = [x.strip() for x in barra.locator('button').all_inner_texts()]
+    lado['uma_por_vez_na_pagina'] = 'uma por vez' in pg.evaluate('document.body.innerText').lower()
+    pg.click('#mesa-controles [data-acao="palco-expandir"]')
+    parado(pg)
+    pg.click('#expansao-barra [data-acao="exp-lado"]')
+    parado(pg)
     lado['1366_janela'] = janela_aberta(pg)
     lado['1366_titulo'] = pg.inner_text('#janela-titulo') if lado['1366_janela'] else ''
     lado['1366_molduras_na_janela'] = pg.locator('#janela .moldura-caixa:not([hidden])').count()
@@ -505,8 +529,9 @@ def parte1(b, con, res):
     ctx, pg = contexto(b, con, 1920, 1080)
     con.onde = 'parte1 lado 1920'
     abrir(pg, 'tela-3')
+    lado['1920_textos_da_barra'] = [x.strip() for x in pg.locator('#mesa-controles button').all_inner_texts()]
     pg.click('#mesa-controles [data-acao="lado-a-lado"]')
-    pg.wait_for_timeout(250)
+    parado(pg)
     lado['1920_janela'] = janela_aberta(pg)
     lado['1920_molduras_na_mesa'] = pg.locator('#palco .moldura-caixa:not([hidden])').count()
     m = pg.evaluate(MEDIR)
@@ -523,7 +548,8 @@ def parte1(b, con, res):
     foto(pg, 'parte1-lado-2560')
     ctx.close()
     d['6_7_lado_a_lado'] = lado
-    pv.conferir(lado['1366_nota'] == 'Uma por vez' and lado['1366_janela'] and lado['1366_molduras_na_janela'] == 3, f'lado 1366: {lado}')
+    pv.conferir(lado['1366_lado_na_barra'] == 0 and not lado['uma_por_vez_na_pagina'] and lado['1366_janela'] and lado['1366_molduras_na_janela'] == 3
+                and any(x.startswith('Ampliar a tela') for x in lado['1366_textos_da_barra']) and not any('Expandir' in x for x in lado['1366_textos_da_barra']), f'lado 1366: {lado}')
     pv.conferir(not lado['1920_janela'] and lado['1920_molduras_na_mesa'] == 3 and lado['1920_medida_ok'], f'lado 1920: {lado}')
     pv.conferir(lado['2560_molduras'] == 3 and lado['2560_sobra'] is not None and lado['2560_sobra'] <= 0.15, f'sobra 2560: {lado}')
     # item 4: mapa completo com faixas inteiras, o passo atual à vista, nenhum passo sob a coluna dos rótulos
@@ -794,6 +820,7 @@ def navegacao(b, con, res):
                 cont['sem_permissao'] += pv.conferir(sem, f'tela {t["n"]} {perfil}: devia mostrar sem permissão')
                 continue
             cont['funcionando'] += pv.conferir(not sem and app.locator('.tela-miolo').count() == 1, f'tela {t["n"]} {perfil}: não abriu')
+            cont['holdup_fora_do_lugar'] = cont.get('holdup_fora_do_lugar', 0) + (not pv.conferir('HoldUp' not in pg.evaluate('document.body.innerText') or (t['n'] == 13 and pg.evaluate("S.app.conta.aba === 'sobre'")), f'tela {t["n"]} {perfil}: HoldUp na página'))
             for i in range(app.locator('.numero-cartao:visible, .numero-curto:visible').count()):
                 app.locator('.numero-cartao:visible, .numero-curto:visible').nth(i).click()
                 aberto = janela_aberta(pg) and pg.locator('#janela-corpo').inner_text().strip() != ''
@@ -840,24 +867,26 @@ def navegacao(b, con, res):
 
 # ---------------------------------------------------------------------- capturas para olhar
 TELAS_NOVAS = [7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18]
+PERFIL_DA_TELA = {14: 'admin', 15: 'admin', 16: 'admin', 17: 'admin', 18: 'admin'}
 
 
 def capturas(b, con, res):
     pv = Prova('capturas')
     feitas = 0
-    ctx, pg = contexto(b, con, 1920, 1080)
-    for tema in TEMAS:
+    for (w, h) in [(390, 844), (1366, 768)]:
+        ctx, pg = contexto(b, con, w, h)
         for n in TELAS_NOVAS:
-            perfil = 'admin' if n >= 14 else 'perito'
-            con.onde = f'capturas {tema} tela {n}'
-            abrir(pg, f'tela-{n}', {'tema': tema, 'perfil': perfil, 'lado': True})
-            pv.conferir(pg.locator('#palco .moldura-caixa:not([hidden])').count() == 3, f'tela {n} {tema}: não mostrou as 3 molduras')
-            foto(pg, f'{tema}-1920-tela{n:02d}-topo')
+            perfil = PERFIL_DA_TELA.get(n, 'perito')
+            con.onde = f'capturas {w} tela {n}'
+            abrir(pg, f'tela-{n}', {'tema': 'claro', 'perfil': perfil})
+            m = pg.evaluate(MEDIR)
+            pv.conferir(ok_medida(m), f'tela {n} {w}: {m}')
+            foto(pg, f'claro-{w}-tela{n:02d}-topo')
             pg.evaluate("document.querySelectorAll('#palco .tela-miolo').forEach(e => e.scrollTop = e.scrollHeight)")
             pg.wait_for_timeout(80)
-            foto(pg, f'{tema}-1920-tela{n:02d}-fim')
+            foto(pg, f'claro-{w}-tela{n:02d}-fim')
             feitas += 2
-    ctx.close()
+        ctx.close()
     for (w, h) in [(390, 844), (1366, 768)]:
         ctx, pg = contexto(b, con, w, h)
         for tema in TEMAS:
@@ -875,25 +904,171 @@ def capturas(b, con, res):
     res[pv.nome] = pv
 
 
+# ---------------------------------------------------------------------- identidade: símbolo, seção da Parte técnica, HoldUp só no rodapé
+def identidade(b, con, res):
+    pv = Prova('identidade')
+    d = {}
+    for (w, h) in [(1366, 768), (390, 844)]:
+        ctx, pg = contexto(b, con, w, h)
+        for tema in TEMAS:
+            con.onde = f'identidade {w} {tema}'
+            abrir(pg, 'tela-3', {'tema': tema})
+            pg.evaluate("ACOES.tecnica('identidade')")
+            parado(pg)
+            d[f'titulo_{w}_{tema}'] = pg.inner_text('#janela-titulo')
+            foto(pg, f'identidade-{tema}-{w}-secao')
+            simb = pg.locator('#janela .ident-simbolo-amostra').first
+            if simb.count():
+                simb.scroll_into_view_if_needed()
+                parado(pg)
+                simb.screenshot(path=str(FINAIS / f'identidade-{tema}-{w}-simbolo-16-32-64.png'))
+                d[f'simbolos_{w}_{tema}'] = pg.evaluate("[...document.querySelectorAll('#janela .ident-simbolo-amostra .marca-simbolo')].map(e => Math.round(e.getBoundingClientRect().width))")
+            pv.conferir(d.get(f'simbolos_{w}_{tema}') == [16, 32, 64], f'símbolo {w} {tema}: {d.get(f"simbolos_{w}_{tema}")}')
+            pg.keyboard.press('Escape')
+            parado(pg)
+            # HoldUp: nenhuma na página; 1 no menu "Mais"; 1 em "Minha conta, Sobre"
+            d[f'holdup_pagina_{w}_{tema}'] = pg.evaluate('document.body.innerText.split("HoldUp").length - 1')
+            pg.evaluate("ACOES['topo-mais']()")
+            parado(pg)
+            d[f'holdup_mais_{w}_{tema}'] = pg.evaluate('document.getElementById("janela").innerText.split("HoldUp").length - 1')
+            foto(pg, f'identidade-{tema}-{w}-mais')
+            pg.keyboard.press('Escape')
+            parado(pg)
+            ir(pg, 'tela-13')
+            pg.locator('#palco .tela-app .abas .aba', has_text='Sobre').first.click()
+            parado(pg)
+            d[f'holdup_sobre_{w}_{tema}'] = pg.evaluate('document.querySelector("#palco .tela-app").innerText.split("HoldUp").length - 1')
+            foto(pg, f'identidade-{tema}-{w}-sobre')
+            pv.conferir(d[f'holdup_pagina_{w}_{tema}'] == 0 and d[f'holdup_mais_{w}_{tema}'] == 1 and d[f'holdup_sobre_{w}_{tema}'] == 1, f'HoldUp {w} {tema}: {d}')
+        ctx.close()
+    # os 3 estudos do símbolo e o escolhido em 16, 32 e 64 px nos 2 temas, numa folha
+    ctx, pg = contexto(b, con, 900, 560)
+    con.onde = 'identidade estudos'
+    import base64
+    def uri(nome):
+        return 'data:image/svg+xml;base64,' + base64.b64encode((RAIZ / 'marca' / nome).read_bytes()).decode()
+    estudos = [('A, contorno', 'estudos/estudo-a-contorno.svg'), ('B, cheio (escolhido)', 'estudos/estudo-b-cheio.svg'), ('C, aberto', 'estudos/estudo-c-aberto.svg')]
+    linhas = ''
+    for fundo, cor, arq in [('#F7F8FA', '#0E1726', 'simbolo-claro.svg'), ('#0B111C', '#E7ECF5', 'simbolo-escuro.svg')]:
+        cel = ''.join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="display:flex;gap:18px;align-items:end">' + ''.join(f'<img src="{uri(a)}" width="{s}" height="{s}">' for s in (16, 32, 64)) + f'</div><span>{n}</span></div>' for n, a in estudos)
+        linhas += f'<div style="background:{fundo};color:{cor};padding:22px;display:flex;gap:40px;justify-content:space-around">{cel}</div>'
+        linhas += f'<div style="background:{fundo};color:{cor};padding:6px 22px 22px;display:flex;gap:18px;align-items:end">' + ''.join(f'<img src="{uri(arq)}" width="{s}" height="{s}">' for s in (16, 32, 64)) + f'<span>Escolhido, arquivo {arq}</span></div>'
+    pg.set_content(f'<body style="margin:0;font:14px sans-serif">{linhas}</body>')
+    pg.wait_for_timeout(200)
+    pg.screenshot(path=str(FINAIS / 'identidade-estudos-e-simbolo.png'), full_page=True)
+    ctx.close()
+    pv.dados = d
+    res[pv.nome] = pv
+
+
+# ---------------------------------------------------------------------- 6 quadros da troca de passo e da abertura da janela
+QUADROS = [0, 48, 96, 144, 192, 240]
+
+
+def sequencias(b, con, res):
+    from PIL import Image
+    pv = Prova('sequencias')
+    d = {}
+    ctx, pg = contexto(b, con, 1366, 768)
+    for nome, gatilho in [('troca-de-passo', "document.querySelector('#caminho-pe [data-acao=\"passo-proximo\"], [data-acao=\"passo-proximo\"]').click()"),
+                          ('janela', "ACOES.portras('banco')")]:
+        con.onde = f'sequencia {nome}'
+        abrir(pg, 'tela-3')
+        pg.evaluate(gatilho)
+        pg.wait_for_timeout(30)
+        nomes = pg.evaluate("(() => { const a = document.getAnimations(); a.forEach((x) => x.pause()); return a.map((x) => x.animationName || x.transitionProperty || x.constructor.name); })()")
+        d[nome] = nomes
+        pv.conferir(len(nomes) > 0, f'{nome}: nenhuma animação')
+        arqs = []
+        for t in QUADROS:
+            pg.evaluate(f"document.getAnimations().forEach((x) => {{ x.pause(); x.currentTime = {t}; }})")
+            pg.wait_for_timeout(40)
+            arq = FINAIS / f'sequencia-{nome}-{t:03d}ms.png'
+            pg.screenshot(path=str(arq))
+            arqs.append(arq)
+        pg.evaluate("document.getAnimations().forEach((x) => x.finish())")
+        ims = [Image.open(a).resize((683, 384)) for a in arqs]
+        folha = Image.new('RGB', (683 * 3 + 20, 384 * 2 + 10), 'white')
+        for i, im in enumerate(ims):
+            folha.paste(im, ((i % 3) * 693, (i // 3) * 394))
+        folha.save(FINAIS / f'sequencia-{nome}-6-quadros.png')
+    ctx.close()
+    pv.dados = d
+    res[pv.nome] = pv
+
+
 # ---------------------------------------------------------------------- desempenho
+FPS = r"""() => new Promise((ok) => {
+  const quadros = []; let fim = 0;
+  const laco = (t) => { quadros.push(t); if (t < fim) requestAnimationFrame(laco); else ok(quadros); };
+  requestAnimationFrame((t) => { fim = t + 420; document.querySelector('[data-acao="passo-proximo"]').click(); requestAnimationFrame(laco); });
+})"""
+
+
+def b2_index():
+    # a página da B2, do branch onda-b2, para comparar o tempo até usável
+    import subprocess
+    pasta = CAPTURAS / 'b2'
+    pasta.mkdir(parents=True, exist_ok=True)
+    html = subprocess.run(['git', 'show', 'onda-b2:index.html'], cwd=RAIZ, capture_output=True, check=True).stdout
+    (pasta / 'index.html').write_bytes(html)
+    # a B2 carrega 2 arquivos de marca pelo caminho relativo
+    (pasta / 'marca').mkdir(exist_ok=True)
+    for n in ['holdup-simbolo-cor.svg', 'holdup-simbolo-negativo.svg']:
+        (pasta / 'marca' / n).write_bytes(subprocess.run(['git', 'show', f'onda-b2:marca/{n}'], cwd=RAIZ, capture_output=True, check=True).stdout)
+    return 'capturas/b2/index.html'
+
+
 def desempenho(b, con, res):
     pv = Prova('desempenho')
     html = (RAIZ / 'index.html').read_bytes()
     sem_fontes = re.sub(rb'url\("data:font/[^"]+"\)', b'', html)
-    tempos = []
+    b2 = b2_index()
+    tempos, tempos_b2 = [], []
     ctx, pg = contexto(b, con, 1366, 768)
-    for _ in range(5):
-        con.onde = 'desempenho'
+    # alternado, 9 vezes cada, para o aquecimento valer para as 2
+    for _ in range(9):
+        con.onde = 'desempenho b4'
         abrir(pg, 'tela-3')
         tempos.append(pg.evaluate('window.__usavel'))
+        con.onde = 'desempenho b2'
+        abrir(pg, 'tela-3', arquivo=b2)
+        tempos_b2.append(pg.evaluate('window.__usavel'))
+    # quadros por segundo na troca de passo, 10 trocas
+    fps = []
+    for i in range(10):
+        con.onde = 'desempenho fps'
+        abrir(pg, 'tela-3' if i % 2 == 0 else 'tela-6')
+        q = pg.evaluate(FPS)
+        inter = [b - a for a, b in zip(q, q[1:])]
+        fps.append({'quadros': len(q), 'fps': round((len(q) - 1) / ((q[-1] - q[0]) / 1000), 1), 'maior_intervalo_ms': round(max(inter), 1)})
+        parado(pg)
+    # B2 e B3 lado a lado, mesma tela e mesmo tamanho
+    for tema in TEMAS:
+        abrir(pg, 'tela-3', {'tema': tema}, arquivo=b2)
+        pg.wait_for_timeout(400)
+        pg.screenshot(path=str(FINAIS / f'comparar-b2-{tema}.png'))
+        abrir(pg, 'tela-3', {'tema': tema})
+        foto(pg, f'comparar-b4-{tema}')
+        from PIL import Image
+        a, c = Image.open(FINAIS / f'comparar-b2-{tema}.png'), Image.open(FINAIS / f'comparar-b4-{tema}.png')
+        f = Image.new('RGB', (a.width + c.width + 16, a.height), 'white')
+        f.paste(a, (0, 0)); f.paste(c, (a.width + 16, 0))
+        f.save(FINAIS / f'comparar-b2-e-b4-{tema}.png')
     ctx.close()
-    pv.dados = {'bytes': len(html), 'bytes_sem_fontes': len(sem_fontes), 'usavel_ms': tempos, 'usavel_mediana_ms': sorted(tempos)[len(tempos) // 2]}
+    med = lambda x: sorted(x)[len(x) // 2]
+    pv.dados = {'bytes': len(html), 'bytes_sem_fontes': len(sem_fontes), 'usavel_ms': tempos, 'usavel_mediana_ms': med(tempos),
+                'usavel_b2_ms': tempos_b2, 'usavel_b2_mediana_ms': med(tempos_b2), 'piora_sobre_b2': round(med(tempos) / med(tempos_b2) - 1, 3),
+                'fps_troca_de_passo': fps, 'fps_menor': min(x['fps'] for x in fps)}
     pv.conferir(len(sem_fontes) <= 2 * 1024 * 1024, 'peso acima de 2 MB')
+    pv.conferir(pv.dados['piora_sobre_b2'] <= 0.10, f"usável mais de 10% pior que a B2: {pv.dados['usavel_mediana_ms']} contra {pv.dados['usavel_b2_mediana_ms']} ms")
+    pv.conferir(pv.dados['fps_menor'] >= 55, f'troca de passo abaixo de 55 quadros por segundo: {fps}')
     res[pv.nome] = pv
 
 
 PARTES = {'pagina': pagina, 'caminho': caminho, 'janelas': janelas, 'homologar': homologar, 'parte1': parte1, 'filtros': filtros,
-          'comentarios': comentarios, 'defeitos': defeitos, 'navegacao': navegacao, 'capturas': capturas, 'desempenho': desempenho,
+          'comentarios': comentarios, 'defeitos': defeitos, 'navegacao': navegacao, 'capturas': capturas, 'identidade': identidade,
+          'sequencias': sequencias, 'desempenho': desempenho,
           'envio-real': envio_real}
 
 

@@ -163,6 +163,7 @@ function aplicarEncaixe(raiz, enc) {
     mold.style.transform = `scale(${it.s})`;
     mold.style.setProperty('--s', it.s);
     mold.classList.toggle('compacta', it.h < 600);
+    mold.classList.toggle('baixa', it.h < 460);
     const casca = $('.moldura-escala', fig);
     casca.style.width = Math.round(it.w * it.s) + 'px';
     casca.style.height = Math.round(it.h * it.s) + 'px';

@@ -8,9 +8,9 @@ Todo dado da página é fictício. A perita do exemplo é Ana Beatriz Moreira, C
 
 A página inteira cabe numa tela só, de 280 a 3.840 px, nas 2 orientações. Ela não rola. Só rola o miolo de uma tela ou de uma janela. Ela tem 3 áreas, cada uma com um rótulo fixo.
 
-- Topo: a palavra "Homologação", a versão, o perfil e "Mais" (parte técnica, lista de telas, meus comentários, guia e tema). A marca do produto aparece só dentro da moldura.
+- Topo: "Homologação da Plataforma de Perícias", a versão, o perfil e "Mais" (parte técnica, lista de telas, meus comentários, guia e tema). O fim do menu "Mais" tem a linha de autoria. A marca do produto aparece só dentro da moldura.
 - CAMINHO: o uso do produto em 12 capítulos. Só o capítulo atual fica aberto. Cada passo mostra se tem tela ou se acontece sozinho, e a marca de aprovado, ajuste pedido ou comentado. "Anterior", "Próximo" e as setas do teclado andam na ordem do uso. Se o capítulo não cabe, ele aparece em partes. "Mapa completo" abre o fluxograma inteiro numa janela.
-- TELA DO PRODUTO: a linha do passo (nome, 1 frase e "O dia, passo 1 de 3") e a mesa com a moldura. O seletor Web, iOS e Android fica na borda da mesa. "Lado a lado" mostra as 3 quando elas cabem com leitura boa; senão abre as 3 em tamanho grande. Passo sem tela mostra um cartão: o que acontece, quando e o que a pessoa percebe, com link para a tela.
+- TELA DO PRODUTO: a linha do passo (nome, 1 frase e "O dia, passo 1 de 3") e a mesa com a moldura. A borda da mesa tem 1 seletor de aparelho (Web, iOS, Android e, só quando as 3 cabem com leitura boa, "Lado a lado"), "Ampliar a tela" e, separado à direita, "Homologar". "Ampliar a tela" abre a tela grande numa janela; ali o seletor sempre tem "Lado a lado". Passo sem tela mostra um cartão: o que acontece, quando e o que a pessoa percebe, com link para a tela.
 - POR TRÁS DESTA TELA: 5 caixas, sempre na mesma ordem e cor (Tribunal, Regras e cálculos, Banco, Avisos, Tela). A camada que não participa do passo fica apagada. Cada caixa abre uma janela com a explicação, as tabelas e os passos vizinhos.
 - "Homologar", no canto da mesa, mostra a situação da tela. No modo largo abre uma faixa na mesa, com "Aprovo", "Pedir ajuste", "Comentar" e os registros da tela; no celular abre numa janela. A escolha aberta ou recolhida fica guardada.
 - Celular em pé: barra do Caminho em 1 linha ("Capítulo, passo 3 de 9", setas e "Caminho"), a tela e a linha do Por trás. Celular deitado: Caminho estreito à esquerda, a tela no meio e o Por trás à direita.
@@ -19,7 +19,21 @@ A página inteira cabe numa tela só, de 280 a 3.840 px, nas 2 orientações. El
 - Imposto da parcela calculado pelas regras de `modelo/imposto/parametros.csv`, com memória de cálculo, fonte, versão da regra, "regra em revisão" e recálculo com a diferença.
 - Guia de 3 passos na primeira visita: as 3 áreas, o Caminho e o Homologar.
 
+- Nome de passo e de capítulo em linguagem do cliente, sem código de etapa e sem nome de fornecedor. O código da etapa (E0 a E13) aparece no "?" do passo, na linha "Etapa do processo".
+- Minha conta, "Dados para receber" (perito): banco com busca, agência, conta com dígito, tipo e Pix por tipo, com conferência; depois de salvar, os dados ficam mascarados, com "Mostrar". "Sobre" mostra nome, versão e a linha de autoria.
+
 Cada tela tem endereço próprio (`#tela-3`) e cada passo também (`#passo-e5`).
+
+## Identidade visual
+
+Caráter: instrumento de precisão. Limpo, frio, exato, com muito espaço.
+
+- Um lugar só: `modelo/identidade.json` e o bloco "Identidade" no começo de `src/estilo.css`. O `montar.py` para se o bloco e o json diferem ou se há cor escrita fora do bloco. A Parte técnica tem a aba "Identidade visual", lida do json.
+- Cores em 50 papéis, nos 2 temas. Texto e estado com contraste de 4,5:1 ou mais; borda de controle e ícone com 3:1 ou mais.
+- Fonte IBM Plex Sans 400, 500 e 600 (licença OFL, em `fonts/`). Raio de 10 px em cartão e janela e de 6 px em campo, botão e etiqueta.
+- Símbolo: quadrado cheio com o visto vazado, sobre uma linha de base (`marca/`). Os 3 estudos ficam em `marca/estudos/`.
+- Efeitos de 120 a 240 ms, só com `transform` e `opacity`: troca de passo na direção do avanço, Por trás que acende na ordem, janela com escala e fundo desfocado, marcador do Caminho, números que contam, esqueleto, foco e tema. Com movimento reduzido no aparelho, tudo vira troca imediata.
+- A HoldUp aparece só na linha "Desenvolvido pela HoldUp", no fim do menu "Mais" e em "Minha conta, Sobre".
 
 ## Comentários do revisor
 
@@ -37,7 +51,7 @@ Cada tela tem endereço próprio (`#tela-3`) e cada passo também (`#passo-e5`).
 python montar.py
 ```
 
-O `montar.py` lê o modelo, confere a coerência (telas, passos, ligações, tabelas, perfis, parâmetros fiscais, cálculo da perícia 037) e grava o `index.html`. As fontes Sora entram no arquivo em base64; a página abre direto do disco. Erro no modelo para a montagem com a lista dos problemas.
+O `montar.py` lê o modelo, confere a coerência (telas, passos, ligações, tabelas, perfis, parâmetros fiscais, cálculo da perícia 037) e grava o `index.html`. A fonte IBM Plex Sans e o símbolo entram no arquivo em base64; a página abre direto do disco. Erro no modelo para a montagem com a lista dos problemas.
 
 Para atualizar a lista de municípios do IBGE (usada no cadastro):
 
@@ -53,10 +67,11 @@ Os testes usam o Python 3.12 com pytest e o Node.js para rodar o mesmo `src/regr
 py -3.12 -m pytest -q
 ```
 
-- `testes/test_modelo.py`: coerência do modelo e contagens (18 telas, 65 passos, 73 ligações, 78 tabelas); toda tela tem passo e ajuda em cada seção; os 72 parâmetros fiscais têm ato, link e vigência; todo passo está em 1 dos 12 capítulos; todo passo com tela tem 1 camada além da Tela; nenhum texto de camada passa de 60 caracteres.
-- `testes/test_regras.py`: CPF, CNPJ, telefone, DDD, CEP e estado do prazo.
+- `testes/test_modelo.py`: coerência do modelo e contagens (18 telas, 65 passos, 73 ligações, 78 tabelas); nome de passo e de capítulo sem código de etapa e sem fornecedor; as 14 etapas E0 a E13 no campo `etapa`; toda tela tem passo e ajuda em cada seção; os 72 parâmetros fiscais têm ato, link e vigência; todo passo está em 1 dos 12 capítulos; todo passo com tela tem 1 camada além da Tela; nenhum texto de camada passa de 60 caracteres.
+- `testes/test_regras.py`: CPF, CNPJ, telefone, DDD, CEP, agência, conta, Pix por tipo, máscara e estado do prazo.
 - `testes/test_imposto.py`: exemplos A, B1, B2 e C, conferidos com `modelo/imposto/conferir_exemplos.py`; memória e fonte em cada item; mudar a vigência muda o resultado; nenhum número fiscal no código.
 - `testes/test_pagina.py`: nenhuma tela "em desenho", nenhuma menção ao fornecedor do modelo de linguagem, nenhum segredo, peso sem fontes até 2 MB e 18 telas.
+- `testes/test_identidade.py`: bloco do CSS igual ao json e nenhuma cor fora dele nem no JavaScript; contraste de 41 pares nos 2 temas; fonte única; nenhum arquivo da HoldUp; o nome só na linha de autoria; moldura neutra.
 
 Provas no navegador (Chromium do Playwright, 1 navegador por vez):
 
@@ -66,15 +81,19 @@ powershell -File ferramentas/na_vez.ps1 py -3.12 ferramentas/conferir.py
 
 - `pagina`: 9 tamanhos, 2 temas e 4 alvos (3 telas e 1 passo sem tela): sem rolagem da página, blocos dentro da janela e sem cruzamento, nenhum texto abaixo de 11 px, nenhum texto cortado por um ancestral com `overflow` diferente de `visible`, controles do topo dentro da janela, moldura com 70% ou mais da altura do palco, Caminho sem rolar, os 3 rótulos de área com 11 px ou mais e a diferença de luminosidade entre a mesa e a página.
 - `caminho`: primeiro e último passo de cada um dos 12 capítulos, nos 9 tamanhos; setas do teclado; Caminho em janela no celular.
-- `janelas`: cada tipo de janela em 390 e 1.366 px; clica em tudo o que é clicável dentro dela e confere que nunca há 2 janelas, nem mais de 2 níveis, nem "Expandir" dentro; as 4 formas de fechar voltam ao mesmo passo, com a mesma moldura e o foco na origem; "Voltar" com o nome da origem.
+- `janelas`: cada tipo de janela em 390 e 1.366 px; clica em tudo o que é clicável dentro dela e confere que nunca há 2 janelas, nem mais de 2 níveis, nem "Ampliar a tela" dentro; as 4 formas de fechar voltam ao mesmo passo, com a mesma moldura e o foco na origem; "Voltar" com o nome da origem.
 - `homologar`: recolhida e aberta em 390, 1.366 e 1.920 px, nos 2 temas; a faixa não cobre a tela; a escolha fica guardada.
-- `parte1`: números de Hoje na primeira dobra nas 3 molduras e nos 9 tamanhos; Web estreita em 390 e 280 px; lado a lado em 1.366, 1.920 e 2.560 px; mapa completo com faixas inteiras e o passo atual à vista.
+- `parte1`: números de Hoje na primeira dobra nas 3 molduras e nos 9 tamanhos; Web estreita em 390 e 280 px; barra da mesa e lado a lado em 1.366, 1.920 e 2.560 px; mapa completo com faixas inteiras e o passo atual à vista.
 - `filtros`: 2 filtros, tirar 1, trocar 1, limpar, e a barra fixa ao rolar, em 390 e 1.366 px.
 - `comentarios`: servidor simulado (200, 54000, outro 400, sem conexão), 1 envio por segundo, limite de caracteres, situação no "Homologar" e marca no Caminho.
 - `defeitos`: barra fixa da tela 6 nas 3 molduras, nenhum nome de fornecedor e o código do autenticador.
-- `navegacao`: 18 telas em cada perfil, os 4 estados, cada número, cada aba, cada passo com o Caminho e as 5 caixas.
-- `capturas`: telas 7 a 10 e 12 a 18 nas 3 molduras, nos 2 temas, no topo e no fim do miolo; parte técnica e guia em 390 e 1.366 px.
-- `desempenho`: peso do `index.html` e tempo até a página ficar usável.
+- `navegacao`: 18 telas em cada perfil, os 4 estados, cada número, cada aba, cada passo com o Caminho e as 5 caixas; o nome da HoldUp em nenhuma tela.
+- `capturas`: telas 7 a 10 e 12 a 18 em 390 e 1.366 px, no topo e no fim do miolo; parte técnica e guia em 390 e 1.366 px.
+- `identidade`: seção "Identidade visual", símbolo em 16, 32 e 64 px nos 2 temas, estudos do símbolo e a linha de autoria só em "Mais" e em "Sobre".
+- `sequencias`: 6 quadros da troca de passo e da abertura da janela.
+- `desempenho`: peso do `index.html`, tempo até usável comparado com a página da B2 (branch `onda-b2`), quadros por segundo na troca de passo e as 2 páginas lado a lado.
+
+Cada medida e cada captura esperam o fim das animações.
 - `envio-real`: só roda quando pedido pelo nome; manda 1 comentário de verdade.
 
 O resultado fica em `capturas/conferencia.json`. A pasta `capturas/` não vai para o repositório. O `na_vez.ps1` só roda o comando quando não há outro navegador de teste aberto e há 3 GB de memória livres.
@@ -85,13 +104,14 @@ Um modelo só alimenta a tela, o Caminho, o Por trás, o mapa completo e a parte
 
 | Arquivo | Conteúdo |
 |---|---|
-| `modelo/produto.json` | Nome, versão, perfis com a tela inicial e a barra de cada um, estados com a cor, plataformas e visões |
+| `modelo/produto.json` | Nome, nome curto, linha de autoria, versão, perfis com a tela inicial e a barra de cada um, estados com a cor, plataformas e visões |
+| `modelo/identidade.json` | Caráter, cores dos 2 temas, valores comuns, fonte, tamanhos, forma, símbolo e efeitos |
 | `modelo/telas.json` | 18 telas: nome, parte, endereço, perfis, funcionalidades, ações e seções com a ajuda do "?" |
-| `modelo/fluxo.json` | 6 faixas, 7 tipos, 5 camadas, 12 capítulos, 65 passos (cada um com capítulo e o texto de cada camada; os sem tela com a explicação e a tela em que a pessoa percebe) e 73 ligações |
+| `modelo/fluxo.json` | 6 faixas, 7 tipos, 5 camadas, 12 capítulos, 65 passos (cada um com capítulo, etapa quando houver e o texto de cada camada; os sem tela com a explicação e a tela em que a pessoa percebe) e 73 ligações |
 | `modelo/banco.json` | Regras gerais e 78 tabelas em 9 grupos: para que serve, campos, quem lê e quem grava |
 | `modelo/ecossistema.json` | Serviços com situação e custo, integrações, camadas de leitura, matriz de avisos, requisitos de arquivo e o que falta decidir |
 | `modelo/dados.json` | Dados fictícios da parte 1: referência, perícias, prazos, conexões, documentos e cálculo |
-| `modelo/dados2.json` | Dados fictícios da parte 2: agenda, vistoria, parcelas, modelos, avisos, contas, regras fiscais e exemplos de imposto |
+| `modelo/dados2.json` | Dados fictícios da parte 2: agenda, vistoria, parcelas, modelos, avisos, contas, regras fiscais, exemplos de imposto, 20 bancos e os dados para receber |
 | `modelo/imposto/parametros.csv` | 72 regras fiscais com valor, vigência, ato e link da fonte |
 | `modelo/imposto/conferir_exemplos.py` | Segundo caminho dos exemplos de imposto, em Python |
 | `modelo/referencia/municipios.json` | 5.571 municípios do IBGE |
@@ -102,8 +122,10 @@ Código da página:
 | Arquivo | Papel |
 |---|---|
 | `src/pagina.html` | Esqueleto da página com os marcadores que o `montar.py` preenche |
-| `src/estilo.css` | Cores dos 2 temas, cor fixa de cada estado e de cada camada, as 3 áreas, molduras, telas, filtros, mapa e janela |
-| `src/regras.js` | Regras do cadastro e do prazo; a página e os testes usam o mesmo arquivo |
+| `src/estilo.css` | Bloco "Identidade" (cores dos 2 temas e valores comuns), as 3 áreas, molduras, telas, filtros, mapa, janela e efeitos |
+| `fonts/` | IBM Plex Sans 400, 500 e 600, latin e latin-ext, e a licença OFL |
+| `marca/` | Símbolo claro e escuro, ícone da aba e os 3 estudos |
+| `src/regras.js` | Regras do cadastro, dos dados para receber e do prazo; a página e os testes usam o mesmo arquivo |
 | `src/imposto.js` | Cálculo do imposto da parcela pelas regras vigentes na data; a página e os testes usam o mesmo arquivo |
 | `src/app/base.js` | Estado, janela única com níveis e histórico, rotas |
 | `src/app/componentes.js` | Campo, abas, passos, cartão de número, filtros, lista e estados |
@@ -113,13 +135,13 @@ Código da página:
 | `src/app/telas2.js` | Telas 3 a 6 |
 | `src/app/telas3.js` | Telas 7 e 8: agenda e vistoria |
 | `src/app/dinheiro.js` | Tela 9: parcelas, imposto, recebimentos e fechamento |
-| `src/app/telas4.js` | Telas 10, 12 e 13: modelos, avisos e minha conta |
+| `src/app/telas4.js` | Telas 10, 12 e 13: modelos, avisos e minha conta (com dados para receber e sobre) |
 | `src/app/admin.js` | Telas 14 a 18 do administrador |
 | `src/app/caminho.js` | Caminho, barra do celular, Anterior e Próximo, setas e linha do passo |
 | `src/app/portras.js` | Por trás desta tela: 5 caixas, janela de cada camada e cartão do passo sem tela |
 | `src/app/fluxo.js` | Mapa completo: passo atual, aproximar, afastar e arrastar |
 | `src/app/comentarios.js` | Homologar, comentários, fila no aparelho e "Meus comentários" |
-| `src/app/tecnica.js` | Parte técnica, lista de telas e guia |
+| `src/app/tecnica.js` | Parte técnica (com identidade visual), lista de telas e guia |
 | `src/app/inicio.js` | Liga as partes e abre o endereço pedido |
 
 ## Histórico de versões
@@ -129,3 +151,4 @@ Código da página:
 | 0.1 | 06/12/2026 | Primeira versão da página de homologação, parte 1: telas 1 a 6 e 11, fluxograma, homologação e parte técnica | Bruno-LSO |
 | 0.2 | 06/12/2026 | Parte 2: página numa tela só, telas 7 a 18, imposto por regra vigente, regras fiscais, comentários enviados ao servidor, filtros fixos e correção dos 5 defeitos da parte 1 | Bruno-LSO |
 | 0.3 | 06/12/2026 | Desenho novo em 3 áreas (Caminho, Tela do produto, Por trás desta tela), Homologar recolhida, janela única com níveis e histórico, mapa completo em janela, capítulos e camadas no modelo, rede social retirada do cadastro | Bruno-LSO |
+| 0.4 | 07/12/2026 | Identidade própria (cores, IBM Plex Sans, raio, símbolo) num lugar só, efeitos discretos, nomes de passo em linguagem do cliente, janela opaca, cartão do passo sem tela na mesa inteira, barra da mesa com 1 seletor e "Ampliar a tela", Duplicar em Modelos, dados para receber e Sobre em Minha conta, HoldUp só na linha de autoria | Bruno-LSO |

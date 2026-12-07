@@ -678,6 +678,26 @@ legend { font-weight: 600; font-size: 13px; margin-bottom: 8px; padding: 0; }
 /* moldura baixa (menos de 600 px por dentro): os cartões não cabem na 1ª dobra; vale a faixa compacta */
 .moldura.compacta .numeros-curtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
 .moldura.compacta .numeros-cheios { display: none; }
+/* moldura muito baixa (menos de 460 px por dentro): cada número vira 1 linha curta, número e nome lado a lado */
+.moldura.baixa .numeros-curtos { display: flex; flex-wrap: wrap; gap: 4px; }
+.moldura.baixa .numero-curto { display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 7px; }
+.moldura.baixa .numero-curto .numero { font-size: 15px; font-weight: 600; }
+/* o título e os números dividem as mesmas linhas; a data sai, para os 5 números ficarem acima da barra do aplicativo */
+.moldura.baixa .tela-cabeca:has(.numeros-curtos) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-top: 6px; padding-bottom: 6px; }
+.moldura.baixa .tela-cabeca:has(.numeros-curtos) .tela-titulo-linha { margin-right: 4px; }
+.moldura.baixa .tela-cabeca:has(.numeros-curtos) .tela-titulo-linha p { display: none; }
+.moldura.baixa .tela-cabeca .numeros-curtos { display: contents; }
+/* moldura muito baixa: a barra do sistema, a barra de baixo e a cabeça do aplicativo ficam mais finas, para sobrar lugar para a tela */
+.moldura.baixa .ios-topo { height: 26px; padding-top: 2px; font-size: 12px; }
+.moldura.baixa .ilha { width: 72px; height: 18px; }
+.moldura.baixa .android-topo { height: 22px; font-size: 12px; }
+.moldura.baixa .ios-base { height: 12px; }
+.moldura.baixa .android-base { height: 24px; }
+.moldura.baixa .app-topo { padding-top: 4px; padding-bottom: 4px; }
+/* no celular muito baixo a cabeça com a marca sai; a barra de baixo já diz onde a pessoa está */
+.moldura-ios.baixa .app-topo, .moldura-android.baixa .app-topo { display: none; }
+.moldura.baixa .barra-item { min-height: 40px; padding: 3px 2px 2px; gap: 0; }
+.moldura.baixa .barra-item .ico { width: 18px; height: 18px; }
 @container app (max-width: 700px) {
   .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .numero-cartao { padding: 10px 12px; }
@@ -770,7 +790,8 @@ mark { color: inherit; border-radius: 4px; padding: 0 3px; }
 .amostra-recesso { width: 18px; height: 14px; border-radius: 3px; border: 1px solid var(--borda); background: repeating-linear-gradient(135deg, var(--superficie), var(--superficie) 3px, var(--superficie-2) 3px, var(--superficie-2) 6px); }
 @container app (max-width: 700px) {
   .ag-dia { min-height: 46px; padding: 3px; align-items: center; }
-  .ag-dia .ag-marca { width: 8px; height: 8px; padding: 0; border-radius: 50%; text-indent: 100%; background: currentColor; }
+  .ag-dia .ag-marca { width: 8px; height: 8px; padding: 0; border-radius: 50%; background: currentColor; }
+  .ag-dia .ag-marca-texto { display: none; }
   .ag-dia { flex-direction: row; flex-wrap: wrap; align-content: flex-start; justify-content: center; }
   .ag-num { width: 100%; text-align: center; }
 }
@@ -844,7 +865,7 @@ mark { color: inherit; border-radius: 4px; padding: 0 3px; }
 .cartao-passo .cp-nome { font-size: 1.6em; }
 .cartao-passo .explicacao { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: clamp(8px, 1.6cqmin, 20px); }
 .cartao-passo .explicacao > div { padding: .9em 1em; border-radius: var(--raio); }
-.cartao-passo .explicacao dt { font-size: .72em; margin-bottom: .5em; }
+.cartao-passo .explicacao dt { font-size: max(11px, .72em); margin-bottom: .5em; }
 .cartao-passo .explicacao dd { max-width: 33em; line-height: 1.5; }
 .explicacao { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 .explicacao > div { background: var(--superficie-2); border-radius: var(--raio); padding: 10px 12px; }
@@ -2215,6 +2236,7 @@ function aplicarEncaixe(raiz, enc) {
     mold.style.transform = `scale(${it.s})`;
     mold.style.setProperty('--s', it.s);
     mold.classList.toggle('compacta', it.h < 600);
+    mold.classList.toggle('baixa', it.h < 460);
     const casca = $('.moldura-escala', fig);
     casca.style.width = Math.round(it.w * it.s) + 'px';
     casca.style.height = Math.round(it.h * it.s) + 'px';
@@ -2298,7 +2320,7 @@ function renderMesaControles() {
   const cartao = S._palcoCartao;
   $('#mesa-rotulo').textContent = cartao ? 'Sem tela: acontece sozinho' : 'Tela do produto';
   const tela = cartao ? '' : `<div class="mesa-tela-ctl">${seletorAparelho('moldura', S.plataforma, L.lado, L.ladoCabe, 'lado-a-lado')}
-    <button type="button" class="btn-pagina" data-acao="palco-expandir" aria-haspopup="dialog" aria-label="Ampliar a tela${L.ladoCabe ? '' : '; na tela ampliada as 3 aparecem lado a lado'}">${icone('expandir')}<span class="rotulo-botao">Ampliar a tela</span></button></div>`;
+    <button type="button" class="btn-pagina" data-acao="palco-expandir" aria-haspopup="dialog" aria-label="Ampliar a tela${L.ladoCabe ? '' : '; na tela ampliada há a opção Lado a lado'}">${icone('expandir')}<span class="rotulo-botao">Ampliar a tela</span></button></div>`;
   const m = marcaAlvo(alvoAtual());
   const estado = m ? m.texto : 'sem resposta';
   const naPagina = L.modo === 'largo';
@@ -2335,7 +2357,7 @@ function expansaoRedimensionar() {
   const plats = platsExpansao();
   S._encExpansao = encaixar(plats, r.width - 8, r.height - 8, 12, plats.length > 1);
   $('#expansao-barra').innerHTML = `${seletorAparelho('exp-moldura', E.plat, plats.length > 1, true, 'exp-lado')}
-    ${E.naoCabe ? '<span class="seg-nota">As 3 não cabem com leitura boa nesta janela: uma por vez.</span>' : ''}`;
+    ${E.naoCabe ? '<span class="seg-nota">As 3 não cabem com leitura boa nesta janela. Escolha o aparelho no seletor.</span>' : ''}`;
   renderPalco();
 }
 ACOES['exp-moldura'] = (id) => { S._exp.plat = id; S._exp.lado = false; expansaoRedimensionar(); };
@@ -3449,7 +3471,7 @@ function telaAgenda(ctx) {
     const celula = (d) => {
       const ev = eventosDoDia(d);
       const fora = d.slice(0, 7) !== A.mes;
-      const marcas = ev.map((e) => `<span class="ag-marca ag-${e.tipo}">${esc(e.tipo === 'vistoria' ? 'Vistoria ' + horaTexto(e.item.hora) : e.tipo === 'prazo' ? 'Prazo' : 'Feriado')}</span>`).join('');
+      const marcas = ev.map((e) => { const t = esc(e.tipo === 'vistoria' ? 'Vistoria ' + horaTexto(e.item.hora) : e.tipo === 'prazo' ? 'Prazo' : 'Feriado'); return `<span class="ag-marca ag-${e.tipo}" role="img" aria-label="${t}"><span class="ag-marca-texto">${t}</span></span>`; }).join('');
       const rotulo = `${R.data(d)}${ev.length ? ': ' + ev.map((e) => e.texto).join('; ') : ''}${noRecesso(d) ? '; prazos suspensos' : ''}`;
       return `<button type="button" class="ag-dia ${fora ? 'fora' : ''} ${d === HOJE ? 'hoje' : ''} ${noRecesso(d) ? 'recesso' : ''}" data-acao="agenda-dia" data-arg="${d}" aria-label="${esc(rotulo)}"><span class="ag-num tabular">${Number(d.slice(8))}</span>${marcas}</button>`;
     };
