@@ -172,6 +172,11 @@ def validar(m):
                 erros.append(f"passo {p['id']}: tabela {t} não existe")
         if len(quebrar(p['nome'])) > 3:
             erros.append(f"passo {p['id']}: nome não cabe em 3 linhas")
+        # o código da etapa (E0 a E13) fica no campo "etapa" e aparece no "?"; o nome é para o cliente
+        if re.match(r'^[A-Za-z]\d', p['nome']):
+            erros.append(f"passo {p['id']}: código de etapa no nome; use o campo etapa")
+        if p.get('etapa') and not re.fullmatch(r'E\d{1,2}', p['etapa']):
+            erros.append(f"passo {p['id']}: etapa fora do padrão E0 a E13")
     for n in telas:
         if not any(p['tela'] == n for p in fl['passos']):
             erros.append(f'tela {n}: nenhum passo do fluxo')

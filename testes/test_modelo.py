@@ -50,11 +50,27 @@ def test_nenhuma_ligacao_aponta_para_passo_inexistente():
 
 
 def test_fluxo_cobre_e0_a_e13_e_os_passos_pedidos():
+    # o código da etapa fica no campo "etapa" (aparece no "?"), nunca no nome
+    etapas = sorted(p['etapa'] for p in PASSOS.values() if p.get('etapa'))
+    assert etapas == sorted(f'E{k}' for k in range(14))
     nomes = ' | '.join(p['nome'] for p in PASSOS.values())
-    for k in range(14):
-        assert f'E{k} ' in nomes, f'E{k} falta'
-    for termo in ['Conectar tribunal', 'Pedido de código', 'Leitura diária', 'DJEN', 'Fila de avisos', 'formato do tribunal']:
+    for termo in ['Conectar o tribunal', 'Pedido de código', 'Leitura diária', 'Diário da Justiça', 'Fila de avisos', 'formato do tribunal']:
         assert termo in nomes, termo
+
+
+# nome de fornecedor ou de serviço de fora não entra no nome de passo nem de capítulo
+FORNECEDORES = ['viacep', 'djen', 'comunica', 'eproc', 'pje', 'esaj', 'projudi', 'supabase', 'claude', 'openai', 'google', 'apple',
+                'firebase', 'onesignal', 'github', 'cloudflare', 'stripe', 'holdup', 'api']
+
+
+def test_nome_de_passo_e_de_capitulo_em_linguagem_do_cliente():
+    import re
+    nomes = [p['nome'] for p in PASSOS.values()] + [c['nome'] for c in M['fluxo']['capitulos']]
+    for n in nomes:
+        assert not re.match(r'^[A-Za-z]\d', n), f'código de etapa no nome: {n}'
+        palavras = set(re.findall(r'[a-zà-ú]+', n.lower()))
+        assert not palavras & set(FORNECEDORES), f'fornecedor no nome: {n}'
+    assert len(PASSOS) == 65
 
 
 def test_telas_da_parte_1_e_da_parte_2():

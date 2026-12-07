@@ -145,6 +145,7 @@ function sobrePassoView() {
   const i = infoPasso();
   const estados = [['normal', 'Normal'], ['carregando', 'Carregando'], ['vazio', 'Vazio'], ['erro', 'Erro'], ['sem_permissao', 'Sem permissão']];
   const linhas = [['Onde está', textoPosicao(S.passoAtual)], ['Tipo', i.tela ? `Tela ${i.tela.numero}, ${i.tela.nome}` : `Acontece sozinho (${M.fluxo.tipos[i.p.tipo]})`]];
+  if (i.p.etapa) linhas.push(['Etapa do processo', i.p.etapa]);
   if (i.tela) linhas.push(['Perfis que veem', i.tela.perfis.map((x) => perfilPorId.get(x).nome).join(', ')]);
   return `<p>${esc(i.tela ? i.tela.descricao : i.p.explicacao.o_que_faz)}</p>
     <dl class="resumo">${linhas.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>

@@ -66,7 +66,8 @@
    "id": "e0",
    "faixa": "telas",
    "col": 1,
-   "nome": "E0 Cadastro do perito",
+   "nome": "Cadastro do perito",
+   "etapa": "E0",
    "tipo": "tela",
    "tela": 2,
    "le": [
@@ -96,7 +97,7 @@
    "id": "viacep",
    "faixa": "fontes",
    "col": 1,
-   "nome": "ViaCEP",
+   "nome": "Endereço pelo CEP",
    "tipo": "fonte",
    "tela": null,
    "le": [],
@@ -119,7 +120,7 @@
    "id": "regras-cadastro",
    "faixa": "regras",
    "col": 1,
-   "nome": "Regras do cadastro",
+   "nome": "Conferência do cadastro",
    "tipo": "regra",
    "tela": null,
    "le": [
@@ -147,7 +148,7 @@
    "id": "referencia",
    "faixa": "banco",
    "col": 1,
-   "nome": "Tabelas de referência",
+   "nome": "Listas prontas do cadastro",
    "tipo": "tabela",
    "tela": null,
    "le": [
@@ -178,7 +179,7 @@
    "id": "conectar",
    "faixa": "telas",
    "col": 2,
-   "nome": "Conectar tribunal",
+   "nome": "Conectar o tribunal",
    "tipo": "tela",
    "tela": 2,
    "le": [
@@ -201,7 +202,7 @@
    "id": "testar",
    "faixa": "leitura",
    "col": 2,
-   "nome": "Testar acesso",
+   "nome": "Teste do acesso",
    "tipo": "integracao",
    "tela": null,
    "le": [
@@ -231,7 +232,7 @@
    "id": "cofre",
    "faixa": "banco",
    "col": 2,
-   "nome": "Cofre de segredos",
+   "nome": "Cofre de senhas",
    "tipo": "tabela",
    "tela": null,
    "le": [
@@ -345,7 +346,7 @@
    "id": "tribunais",
    "faixa": "telas",
    "col": 3,
-   "nome": "Tribunais",
+   "nome": "Tribunais conectados",
    "tipo": "tela",
    "tela": 11,
    "le": [
@@ -431,7 +432,8 @@
    "id": "diaria",
    "faixa": "leitura",
    "col": 5,
-   "nome": "E1 Leitura diária do tribunal",
+   "nome": "Leitura diária do tribunal",
+   "etapa": "E1",
    "tipo": "rotina",
    "tela": null,
    "le": [
@@ -465,7 +467,7 @@
    "id": "djen-fonte",
    "faixa": "fontes",
    "col": 5,
-   "nome": "DJEN e Comunica API",
+   "nome": "Diário da Justiça nacional",
    "tipo": "fonte",
    "tela": null,
    "le": [],
@@ -488,7 +490,7 @@
    "id": "djen",
    "faixa": "leitura",
    "col": 6,
-   "nome": "Conferência diária do DJEN",
+   "nome": "Conferência diária do Diário",
    "tipo": "rotina",
    "tela": null,
    "le": [
@@ -519,7 +521,7 @@
    "id": "planilha",
    "faixa": "fontes",
    "col": 6,
-   "nome": "Planilha exportada pelo tribunal",
+   "nome": "Planilha do tribunal",
    "tipo": "fonte",
    "tela": null,
    "le": [],
@@ -573,7 +575,7 @@
    "id": "processos",
    "faixa": "banco",
    "col": 7,
-   "nome": "Processos, eventos e intimações",
+   "nome": "Guarda dos processos e intimações",
    "tipo": "tabela",
    "tela": null,
    "le": [
@@ -607,7 +609,7 @@
    "id": "conciliacao",
    "faixa": "regras",
    "col": 8,
-   "nome": "Conciliação: lida e conferida",
+   "nome": "Conferência da leitura",
    "tipo": "regra",
    "tela": null,
    "le": [
@@ -743,7 +745,8 @@
    "id": "e2",
    "faixa": "regras",
    "col": 10,
-   "nome": "E2 Leitura da nomeação",
+   "nome": "Leitura da nomeação",
+   "etapa": "E2",
    "tipo": "regra",
    "tela": null,
    "le": [
@@ -777,7 +780,7 @@
    "id": "envio",
    "faixa": "avisos",
    "col": 10,
-   "nome": "Envio em 3 canais",
+   "nome": "Envio do aviso",
    "tipo": "aviso",
    "tela": null,
    "le": [
@@ -807,7 +810,7 @@
    "id": "pericia-tabelas",
    "faixa": "banco",
    "col": 11,
-   "nome": "Perícias, quesitos e evidências",
+   "nome": "Guarda da perícia e dos quesitos",
    "tipo": "tabela",
    "tela": null,
    "le": [
@@ -1001,7 +1004,7 @@
    "id": "documentos-tabelas",
    "faixa": "banco",
    "col": 13,
-   "nome": "Modelos e documentos",
+   "nome": "Guarda dos modelos e documentos",
    "tipo": "tabela",
    "tela": null,
    "le": [
@@ -1088,7 +1091,8 @@
    "id": "e3",
    "faixa": "telas",
    "col": 15,
-   "nome": "E3 Honorários",
+   "nome": "Proposta de honorários",
+   "etapa": "E3",
    "tipo": "tela",
    "tela": 5,
    "le": [
@@ -1140,7 +1144,8 @@
    "id": "e4",
    "faixa": "telas",
    "col": 16,
-   "nome": "E4 Depósito e adiantamento",
+   "nome": "Depósito e adiantamento",
+   "etapa": "E4",
    "tipo": "tela",
    "tela": 9,
    "le": [
@@ -1163,7 +1168,7 @@
    "id": "dinheiro-tabelas",
    "faixa": "banco",
    "col": 16,
-   "nome": "Honorários e lançamentos",
+   "nome": "Guarda dos honorários e lançamentos",
    "tipo": "tabela",
    "tela": null,
    "le": [
@@ -1196,7 +1201,8 @@
    "id": "e5",
    "faixa": "telas",
    "col": 17,
-   "nome": "E5 Agendamento da vistoria",
+   "nome": "Agendamento da vistoria",
+   "etapa": "E5",
    "tipo": "tela",
    "tela": 7,
    "le": [
@@ -1218,7 +1224,8 @@
    "id": "e6",
    "faixa": "telas",
    "col": 18,
-   "nome": "E6 Preparação",
+   "nome": "Preparação da vistoria",
+   "etapa": "E6",
    "tipo": "tela",
    "tela": 8,
    "le": [
@@ -1238,7 +1245,8 @@
    "id": "e7",
    "faixa": "telas",
    "col": 19,
-   "nome": "E7 Vistoria",
+   "nome": "Vistoria",
+   "etapa": "E7",
    "tipo": "tela",
    "tela": 8,
    "le": [
@@ -1260,7 +1268,8 @@
    "id": "e8",
    "faixa": "regras",
    "col": 20,
-   "nome": "E8 Coleta e cálculos",
+   "nome": "Coleta e cálculos",
+   "etapa": "E8",
    "tipo": "regra",
    "tela": null,
    "le": [
@@ -1289,7 +1298,8 @@
    "id": "e9",
    "faixa": "telas",
    "col": 21,
-   "nome": "E9 Laudo",
+   "nome": "Laudo",
+   "etapa": "E9",
    "tipo": "tela",
    "tela": 6,
    "le": [
@@ -1312,7 +1322,8 @@
    "id": "e10",
    "faixa": "telas",
    "col": 22,
-   "nome": "E10 Laudo complementar",
+   "nome": "Laudo complementar",
+   "etapa": "E10",
    "tipo": "tela",
    "tela": 6,
    "le": [
@@ -1334,7 +1345,8 @@
    "id": "e11",
    "faixa": "telas",
    "col": 23,
-   "nome": "E11 Audiência",
+   "nome": "Audiência",
+   "etapa": "E11",
    "tipo": "tela",
    "tela": 7,
    "le": [
@@ -1354,7 +1366,8 @@
    "id": "e12",
    "faixa": "telas",
    "col": 24,
-   "nome": "E12 Recebimento do saldo",
+   "nome": "Recebimento do saldo",
+   "etapa": "E12",
    "tipo": "tela",
    "tela": 9,
    "le": [
@@ -1379,7 +1392,8 @@
    "id": "e13",
    "faixa": "telas",
    "col": 25,
-   "nome": "E13 Encerramento",
+   "nome": "Encerramento",
+   "etapa": "E13",
    "tipo": "tela",
    "tela": 4,
    "le": [
@@ -1479,7 +1493,7 @@
    "id": "trilha-admin",
    "faixa": "telas",
    "col": 5,
-   "nome": "Trilha",
+   "nome": "Trilha de ações",
    "tipo": "tela",
    "tela": 18,
    "le": [
@@ -1570,7 +1584,7 @@
    "id": "imposto-tabelas",
    "faixa": "banco",
    "col": 25,
-   "nome": "Regras fiscais e cálculos",
+   "nome": "Guarda das regras fiscais",
    "tipo": "tabela",
    "tela": null,
    "le": [
