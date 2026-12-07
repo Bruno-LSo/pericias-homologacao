@@ -14,7 +14,7 @@ function telaModelos(ctx) {
     const cfg = { chave: 'modelos', busca: 'Nome do modelo', lista: [{ id: 'tipo', rotulo: 'Tipo', opcoes: D.modelos_tipos.map((t) => [t.id, t.nome]) }, { id: 'alterado', rotulo: 'Origem', opcoes: [['sim', 'Alterado por você'], ['nao', 'Igual ao padrão']] }] };
     const vis = aplicarFiltros('modelos', Mo.lista, { tipo: (m) => m.tipo, alterado: (m) => (m.alterado ? 'sim' : 'nao') }, (m) => m.nome);
     conteudo = `${tituloSecao(10, 'biblioteca')}${filtros(ctx, { ...cfg, total: Mo.lista.length, vistos: vis.length })}
-      ${vis.length ? `<ul class="lista-linhas">${vis.map((m) => linhaLista({ titulo: esc(m.nome), sub: `${esc(nomeTipoModelo(m.tipo))}. Versão ${m.versao}, de ${R.data(m.atualizado)}. Usado em ${plural(m.aprovados, 'documento aprovado', 'documentos aprovados')}.`,
+      ${vis.length ? `<ul class="lista-linhas">${vis.map((m) => linhaLista({ titulo: esc(m.nome), sub: `${esc(nomeTipoModelo(m.tipo))}. Versão ${m.versao}, de ${R.data(m.atualizado)}. ${m.aprovados ? `Usado em ${plural(m.aprovados, 'documento aprovado', 'documentos aprovados')}.` : 'Ainda sem documento aprovado.'}`,
         lado: `${m.alterado ? chip('Alterado por você') : chip('Igual ao padrão')}<button type="button" class="btn btn-secundario btn-peq" data-acao="modelo-abrir" data-arg="${m.id}">Abrir</button>` })).join('')}</ul>` : semItens('Nenhum modelo com esse filtro.')}`;
   } else {
     const e = Mo.estilo;
@@ -47,9 +47,20 @@ function modeloView(id) {
        <div class="janela-acoes"><button type="button" class="btn btn-texto" data-acao="modelo-cancelar">Cancelar</button><button type="button" class="btn btn-primario" data-acao="modelo-salvar" data-arg="${id}">Salvar versão ${m.versao + 1}</button></div>`
     : `<p class="previa-texto">${esc(textoModelo(m))}</p>
        <dl class="resumo"><div><dt>Versão</dt><dd>${m.versao}, de ${R.data(m.atualizado)}</dd></div><div><dt>Padrão da plataforma</dt><dd>${pad ? `Versão ${pad.versao}, de ${R.data(pad.vigencia)}. Fonte: ${esc(pad.fonte)}` : 'Sem padrão'}</dd></div></dl>
-       <div class="janela-acoes">${m.alterado ? `<button type="button" class="btn btn-texto" data-acao="modelo-padrao" data-arg="${id}">Voltar ao padrão</button>` : ''}<button type="button" class="btn btn-secundario" data-acao="modelo-editar" data-arg="${id}">Editar</button><button type="button" class="btn btn-primario" data-acao="modelo-usar" data-arg="${id}">Usar numa perícia</button></div>`;
+       <div class="janela-acoes">${m.alterado ? `<button type="button" class="btn btn-texto" data-acao="modelo-padrao" data-arg="${id}">Voltar ao padrão</button>` : ''}<button type="button" class="btn btn-secundario" data-acao="modelo-duplicar" data-arg="${id}">Duplicar</button><button type="button" class="btn btn-secundario" data-acao="modelo-editar" data-arg="${id}">Alterar</button><button type="button" class="btn btn-primario" data-acao="modelo-usar" data-arg="${id}">Usar numa perícia</button></div>`;
   return corpo;
 }
+// Duplicar cria um modelo novo, versão 1, a partir deste; o original e os documentos aprovados não mudam.
+ACOES['modelo-duplicar'] = (id) => {
+  const L2 = S.app.modelos.lista;
+  const m = L2.find((x) => x.id === id);
+  const n = L2.filter((x) => x.copia_de === id).length + 1;
+  const copia = { ...clone(m), id: `${id}-copia-${n}`, nome: `${m.nome}, cópia ${n}`, versao: 1, alterado: true, aprovados: 0, atualizado: HOJE, copia_de: id };
+  L2.splice(L2.indexOf(m) + 1, 0, copia);
+  fecharTudo();
+  renderTudo();
+  avisar(`Cópia criada: ${copia.nome}.`, () => { L2.splice(L2.indexOf(copia), 1); renderTudo(); });
+};
 ACOES['modelo-editar'] = (id) => { S._modeloEd = S.app.modelos.lista.find((m) => m.id === id).texto; atualizarJanela(); };
 ACOES['modelo-cancelar'] = () => { S._modeloEd = null; atualizarJanela(); };
 CAMPOS['modelo.texto'] = (el) => { S._modeloEd = el.value; };
