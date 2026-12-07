@@ -93,12 +93,16 @@ function platsExpansao() {
 function expansaoRedimensionar() {
   if (S.expandido !== 'palco' || !$('#expansao-palco')) return;
   const E = S._exp;
-  const r = $('#expansao-palco').getBoundingClientRect();
+  const barra = () => { const plats = platsExpansao(); $('#expansao-barra').innerHTML = `${seletorAparelho('exp-moldura', E.plat, plats.length > 1, true, 'exp-lado')}
+    ${E.naoCabe ? '<span class="seg-nota">As 3 não cabem com leitura boa nesta janela. Escolha o aparelho no seletor.</span>' : ''}`; };
+  // a barra entra antes da medida: a altura dela tira espaço do palco; se a nota aparece ou some, mede de novo
+  barra();
+  let r = $('#expansao-palco').getBoundingClientRect();
+  const antes = E.naoCabe;
   E.naoCabe = E.lado && !encaixar(P.plataformas, r.width - 8, r.height - 8, 12, true);
+  if (E.naoCabe !== antes) { barra(); r = $('#expansao-palco').getBoundingClientRect(); }
   const plats = platsExpansao();
   S._encExpansao = encaixar(plats, r.width - 8, r.height - 8, 12, plats.length > 1);
-  $('#expansao-barra').innerHTML = `${seletorAparelho('exp-moldura', E.plat, plats.length > 1, true, 'exp-lado')}
-    ${E.naoCabe ? '<span class="seg-nota">As 3 não cabem com leitura boa nesta janela. Escolha o aparelho no seletor.</span>' : ''}`;
   renderPalco();
 }
 ACOES['exp-moldura'] = (id) => { S._exp.plat = id; S._exp.lado = false; expansaoRedimensionar(); };

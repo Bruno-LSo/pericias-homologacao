@@ -88,7 +88,8 @@ function escolherPasso(id) {
 // ---------- escala e janela de visão
 const escalaMin = () => { const a = areaFluxo(); return Math.min(1, Math.max(0.12, Math.min(a.width / F.cont.w, a.height / F.cont.h))); };
 // Escala inicial: as 6 raias inteiras na altura da janela, sem passar de 2x.
-function escalaInicial() { const a = areaFluxo(); return Math.min(2, a.height / F.cont.h); }
+// abre com as faixas na altura da área, mas nunca abaixo da escala em que o nome do passo fica legível
+function escalaInicial() { const a = areaFluxo(); return Math.min(2, Math.max(a.height / F.cont.h, (LEGIVEL + 0.05) / FONTE_NOME)); }
 function zoomEm(nova, px, py) {
   const c = areaFluxo();
   if (!c.width) return;

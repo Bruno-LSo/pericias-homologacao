@@ -947,10 +947,13 @@ def identidade(b, con, res):
     import base64
     def uri(nome):
         return 'data:image/svg+xml;base64,' + base64.b64encode((RAIZ / 'marca' / nome).read_bytes()).decode()
+    def inline(nome, s):
+        return (RAIZ / 'marca' / nome).read_text(encoding='utf-8').replace('<svg ', f'<svg width="{s}" height="{s}" ', 1)
     estudos = [('A, contorno', 'estudos/estudo-a-contorno.svg'), ('B, cheio (escolhido)', 'estudos/estudo-b-cheio.svg'), ('C, aberto', 'estudos/estudo-c-aberto.svg')]
     linhas = ''
     for fundo, cor, arq in [('#F7F8FA', '#0E1726', 'simbolo-claro.svg'), ('#0B111C', '#E7ECF5', 'simbolo-escuro.svg')]:
-        cel = ''.join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="display:flex;gap:18px;align-items:end">' + ''.join(f'<img src="{uri(a)}" width="{s}" height="{s}">' for s in (16, 32, 64)) + f'</div><span>{n}</span></div>' for n, a in estudos)
+        # os estudos usam currentColor: dentro de <img> ficam pretos; embutido, herdam a cor do tema
+        cel = ''.join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="display:flex;gap:18px;align-items:end">' + ''.join(inline(a, s) for s in (16, 32, 64)) + f'</div><span>{n}</span></div>' for n, a in estudos)
         linhas += f'<div style="background:{fundo};color:{cor};padding:22px;display:flex;gap:40px;justify-content:space-around">{cel}</div>'
         linhas += f'<div style="background:{fundo};color:{cor};padding:6px 22px 22px;display:flex;gap:18px;align-items:end">' + ''.join(f'<img src="{uri(arq)}" width="{s}" height="{s}">' for s in (16, 32, 64)) + f'<span>Escolhido, arquivo {arq}</span></div>'
     pg.set_content(f'<body style="margin:0;font:14px sans-serif">{linhas}</body>')
