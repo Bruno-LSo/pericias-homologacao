@@ -836,10 +836,12 @@ mark { color: inherit; border-radius: 4px; padding: 0 3px; }
 .expansao-fluxo { flex: 1; min-height: 0; position: relative; display: flex; border: 1px solid var(--borda); border-radius: var(--raio); overflow: hidden; container: fluxo / inline-size; }
 .expansao-fluxo .fluxo-caixa { flex: 1; }
 @media (prefers-reduced-motion: no-preference) {
+  /* a caixa entra opaca desde o 1º quadro (só a escala muda); o conteúdo desvanece por dentro, sem deixar a página aparecer */
   .janela[open] .janela-caixa { animation: janela-entra .18s ease-out; }
+  .janela[open] .janela-caixa > * { animation: fundo-entra .18s ease-out; }
   .janela[open]::backdrop { animation: fundo-entra .18s ease-out; }
 }
-@keyframes janela-entra { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@keyframes janela-entra { from { transform: translateY(8px) scale(.98); } }
 @keyframes fundo-entra { from { opacity: 0; } }
 
 /* parte técnica e comentários */
