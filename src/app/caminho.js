@@ -17,7 +17,7 @@ function marcaAlvo(alvo) {
   const dec = decisaoDe(alvo);
   if (dec && dec.tipo === 'aprovo') return { classe: 'marca-aprovo', ico: 'ok', texto: 'aprovada' };
   if (dec && dec.tipo === 'ajuste') return { classe: 'marca-ajuste', ico: 'alerta', texto: 'ajuste pedido' };
-  const n = C.lista.filter((c) => c.alvo_tipo === alvo.tipo && c.alvo_id === alvo.id && c.tipo === 'comentario').length;
+  const n = meusItens().filter((c) => c.alvo_tipo === alvo.tipo && c.alvo_id === alvo.id && c.tipo === 'comentario').length;
   if (n) return { classe: 'marca-comentado', ico: 'comentar', texto: plural(n, 'comentário', 'comentários'), n };
   return null;
 }

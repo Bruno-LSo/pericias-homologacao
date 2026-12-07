@@ -2,7 +2,7 @@
   "nome": "Plataforma de Perícias",
   "nome_curto": "Perícias",
   "assinatura": "Desenvolvido pela HoldUp",
-  "versao": "0.4",
+  "versao": "0.5",
   "data": "07/12/2026",
   "hoje": "2026-12-06",
   "aviso_ficticio": "Todos os nomes, processos, datas e valores desta página são fictícios.",
@@ -14,7 +14,8 @@
     "intervalo_envio_ms": 1000,
     "reenvio_ms": 60000,
     "reenvio_max_ms": 900000,
-    "espera_frequencia_ms": 2000
+    "espera_frequencia_ms": 2000,
+    "revisores": {"rafa": "Rafa Fabris", "elaine": "Elaine"}
   },
   "perfis": [
     {"id": "perito", "nome": "Perito", "quem": "Dono da conta", "tela_inicial": 3,

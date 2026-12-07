@@ -39,7 +39,7 @@ function topoMaisView() {
   const itens = [
     ['tecnica', 'Parte técnica', 'Tabelas, ecossistema, integração, perfis e o que falta decidir'],
     ['lista-telas', 'Lista de telas', `${vistas} de ${M.telas.length} vistas neste navegador`],
-    ['meus-comentarios', `Meus comentários (${C.lista.length})`, 'O que você comentou, aprovou ou pediu'],
+    ['meus-comentarios', `Meus comentários (${meusItens().length})`, 'O que você comentou, aprovou ou pediu'],
     ['guia', 'Guia', 'Como usar esta página, em 3 passos'],
     ['tema', S.tema === 'escuro' ? 'Tema claro' : 'Tema escuro', 'Troca as cores da página e das telas']
   ];

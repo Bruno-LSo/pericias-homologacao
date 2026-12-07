@@ -733,6 +733,83 @@ def comentarios(b, con, res):
     res[pv.nome] = pv
 
 
+# ---------------------------------------------------------------------- 2 revisores (B5): quem registra, corpo enviado e capturas
+B5 = CAPTURAS / 'b5'
+# linha "Registrando como" e "Não sou eu" dentro da caixa visível, sem cruzar outro texto, sem texto abaixo de 11 px
+MEDIR_QUEM = r"""(sel) => {
+  const el = document.querySelector(sel); if (!el || !el.checkVisibility()) return { visivel: false };
+  const b = el.getBoundingClientRect(); const btn = el.querySelector('[data-acao="nao-sou-eu"]').getBoundingClientRect();
+  let p = el.parentElement, corte = null;
+  while (p && p !== document.body) { const s = getComputedStyle(p); if (s.overflowX !== 'visible' || s.overflowY !== 'visible') { corte = p.getBoundingClientRect(); break; } p = p.parentElement; }
+  const dentro = (r) => !corte || (r.left >= corte.left - 0.5 && r.right <= corte.right + 0.5);
+  const irmaos = [...el.parentElement.children].filter((x) => x !== el && x.checkVisibility()).map((x) => x.getBoundingClientRect());
+  const cruza = irmaos.some((r) => b.left < r.right - 0.5 && r.left < b.right - 0.5 && b.top < r.bottom - 0.5 && r.top < b.bottom - 0.5);
+  return { visivel: true, texto: el.innerText, dentro: dentro(b) && dentro(btn), cruza, px: parseFloat(getComputedStyle(el).fontSize),
+    sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight, W: innerWidth, H: innerHeight,
+    corpoRolaX: (() => { const c = document.getElementById('janela-corpo'); return c && c.checkVisibility() ? c.scrollWidth > c.clientWidth + 1 : false; })() };
+}"""
+
+
+def revisores(b, con, res):
+    pv = Prova('revisores')
+    B5.mkdir(parents=True, exist_ok=True)
+    d = {}
+    # prova 3: aprova 1 tela e pede ajuste em outra; o corpo enviado leva o revisor do endereço
+    for r in ['elaine', 'rafa']:
+        ctx = servir(b.new_context(viewport={'width': 1366, 'height': 768}))
+        pg = ctx.new_page()
+        con.ligar(pg)
+        con.onde = f'revisores envio {r}'
+        corpos = []
+
+        def responder(route):
+            corpos.append(json.loads(route.request.post_data or '{}'))
+            route.fulfill(status=200, content_type='application/json', body=str(5000 + len(corpos)))
+        pg.route(URL_COM, responder)  # noqa: B023 (o contexto fecha antes da volta seguinte)
+        abrir(pg, 'tela-3', {'homologarAberto': True}, consulta=f'?sem-guia&r={r}')
+        for tela, tipo, texto in [('tela-3', 'aprovo', ''), ('tela-4', 'ajuste', 'Teste simulado de ajuste.')]:
+            ir(pg, tela)
+            pg.click(f'#homologar [data-acao="comentar"][data-arg="{tipo}"]')
+            pg.wait_for_function("document.getElementById('janela').open")
+            if texto:
+                pg.fill('#com-texto', texto)
+            pg.click('#janela [type="submit"]')
+            pg.wait_for_selector('#janela .alerta-ok')
+            pg.click('#janela-fechar')
+        d[f'envio_{r}'] = [{k: c.get(k) for k in ('p_revisor', 'p_alvo_id', 'p_tipo')} for c in corpos]
+        pv.conferir(len(corpos) == 2 and all(c.get('p_revisor') == r for c in corpos), f'{r}: corpo {corpos}')
+        ctx.close()
+    # prova 4: capturas com "Registrando como Elaine"
+    casos = [(280, 480, 'claro'), (390, 844, 'claro'), (1366, 768, 'claro'), (1366, 768, 'escuro')]
+    for (w, h, tema) in casos:
+        ctx, pg = contexto(b, con, w, h)
+        con.onde = f'revisores capturas {w} {tema}'
+        abrir(pg, 'tela-3', {'tema': tema, 'homologarAberto': True}, consulta='?sem-guia&r=elaine')
+        if w < 900:
+            pg.click('#mesa-controles [data-acao="homologar"]')
+            pg.wait_for_function("document.getElementById('janela').open")
+        parado(pg)
+        m1 = pg.evaluate(MEDIR_QUEM, '.hom-quem')
+        if w >= 900:
+            m1['pagina'] = ok_medida(pg.evaluate(MEDIR))
+        foto_b5 = lambda nome: (parado(pg), pg.screenshot(path=str(B5 / f'{nome}.png')))
+        foto_b5(f'homologar-{w}-{tema}')
+        sel = '#janela [data-acao="comentar"][data-arg="aprovo"]' if w < 900 else '#homologar [data-acao="comentar"][data-arg="aprovo"]'
+        pg.click(sel)
+        pg.wait_for_selector('#janela .com-quem')
+        parado(pg)
+        m2 = pg.evaluate(MEDIR_QUEM, '#janela .com-quem')
+        foto_b5(f'comentario-{w}-{tema}')
+        d[f'{w}-{tema}'] = {'painel': m1, 'janela': m2}
+        for nome, m in (('painel', m1), ('janela', m2)):
+            ok = (m.get('visivel') and m['texto'].startswith('Registrando como Elaine.') and 'Não sou eu' in m['texto'] and m['dentro']
+                  and not m['cruza'] and m['px'] >= 11 and m['sw'] == m['W'] and m['sh'] == m['H'] and not m['corpoRolaX'] and m.get('pagina', True))
+            pv.conferir(ok, f'{w} {tema} {nome}: {m}')
+        ctx.close()
+    pv.dados = d
+    res[pv.nome] = pv
+
+
 def envio_real(b, con, res):
     pv = Prova('envio_real')
     ctx = servir(b.new_context(viewport={'width': 1366, 'height': 768}))
@@ -1071,7 +1148,7 @@ def desempenho(b, con, res):
 
 PARTES = {'pagina': pagina, 'caminho': caminho, 'janelas': janelas, 'homologar': homologar, 'parte1': parte1, 'filtros': filtros,
           'comentarios': comentarios, 'defeitos': defeitos, 'navegacao': navegacao, 'capturas': capturas, 'identidade': identidade,
-          'sequencias': sequencias, 'desempenho': desempenho,
+          'sequencias': sequencias, 'desempenho': desempenho, 'revisores': revisores,
           'envio-real': envio_real}
 
 

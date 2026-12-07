@@ -40,6 +40,11 @@ Caráter: instrumento de precisão. Limpo, frio, exato, com muito espaço.
 "Aprovo", "Pedir ajuste" e "Comentar" usam o mesmo caminho. A janela pergunta "Sobre o quê": as 3 versões, Web, iOS ou Android.
 
 - O revisor vem do endereço (`?r=codigo`) e fica guardado. Sem ele, a página pede o nome 1 vez.
+- Cada revisora tem o próprio link: Rafa Fabris com `?r=rafa` e Elaine com `?r=elaine`. A lista de revisores conhecidos fica em `modelo/produto.json`, em `comentarios.revisores`.
+- O painel "Homologar" e a janela de comentário mostram "Registrando como" com o nome, antes do 1º registro. Código conhecido mostra o nome; código desconhecido ou nome digitado mostra o próprio texto. Ao banco vai o código (`rafa`, `elaine`) ou o nome digitado, no campo `p_revisor`.
+- "Não sou eu", ao lado do nome, pede "Seu nome" na janela única. Os registros seguintes saem com esse nome.
+- Cada registro guarda o revisor. No mesmo navegador, "registros seus", a situação da tela, a marca no Caminho, "Meus comentários", a contagem e "Copiar meus comentários" mostram só os registros do revisor atual. Registro antigo sem revisor recebe o revisor guardado no navegador.
+- A fila reenvia cada registro com o revisor do próprio registro.
 - O envio vai para a função `homologacao_registrar_comentario` do Supabase, com a chave pública do projeto. A resposta mostra o número do comentário.
 - Sem conexão, o comentário fica guardado no aparelho e é reenviado ao abrir a página e a cada 60 segundos, com espera crescente.
 - Limite de 2.000 caracteres e de 1 envio por segundo.
@@ -71,6 +76,7 @@ py -3.12 -m pytest -q
 - `testes/test_regras.py`: CPF, CNPJ, telefone, DDD, CEP, agência, conta, Pix por tipo, máscara e estado do prazo.
 - `testes/test_imposto.py`: exemplos A, B1, B2 e C, conferidos com `modelo/imposto/conferir_exemplos.py`; memória e fonte em cada item; mudar a vigência muda o resultado; nenhum número fiscal no código.
 - `testes/test_pagina.py`: nenhuma tela "em desenho", nenhuma menção ao fornecedor do modelo de linguagem, nenhum segredo, peso sem fontes até 2 MB e 18 telas.
+- `testes/test_revisores.py` (Chromium do Playwright, envio simulado): nome de exibição de `rafa` e `elaine`; registros separados por revisor no mesmo navegador; fila reenviada com o revisor do registro; "Não sou eu" no painel e na janela; migração do registro antigo sem revisor; sem revisor, o nome é pedido 1 vez.
 - `testes/test_identidade.py`: bloco do CSS igual ao json e nenhuma cor fora dele nem no JavaScript; contraste de 41 pares nos 2 temas; fonte única; nenhum arquivo da HoldUp; o nome só na linha de autoria; moldura neutra.
 
 Provas no navegador (Chromium do Playwright, 1 navegador por vez):
@@ -94,6 +100,7 @@ powershell -File ferramentas/na_vez.ps1 py -3.12 ferramentas/conferir.py
 - `desempenho`: peso do `index.html`, tempo até usável comparado com a página da B2 (branch `onda-b2`), quadros por segundo na troca de passo e as 2 páginas lado a lado.
 
 Cada medida e cada captura esperam o fim das animações.
+- `revisores`: com `?r=elaine` e com `?r=rafa`, aprova 1 tela e pede ajuste em outra, e confere o `p_revisor` enviado; capturas do painel e da janela com "Registrando como Elaine" em 280, 390 e 1.366 px, claro e escuro em 1.366 px, em `capturas/b5/`.
 - `envio-real`: só roda quando pedido pelo nome; manda 1 comentário de verdade.
 
 O resultado fica em `capturas/conferencia.json`. A pasta `capturas/` não vai para o repositório. O `na_vez.ps1` só roda o comando quando não há outro navegador de teste aberto e há 3 GB de memória livres.
@@ -152,3 +159,4 @@ Código da página:
 | 0.2 | 06/12/2026 | Parte 2: página numa tela só, telas 7 a 18, imposto por regra vigente, regras fiscais, comentários enviados ao servidor, filtros fixos e correção dos 5 defeitos da parte 1 | Bruno-LSO |
 | 0.3 | 06/12/2026 | Desenho novo em 3 áreas (Caminho, Tela do produto, Por trás desta tela), Homologar recolhida, janela única com níveis e histórico, mapa completo em janela, capítulos e camadas no modelo, rede social retirada do cadastro | Bruno-LSO |
 | 0.4 | 07/12/2026 | Identidade própria (cores, IBM Plex Sans, raio, símbolo) num lugar só, efeitos discretos, nomes de passo em linguagem do cliente, janela opaca, cartão do passo sem tela na mesa inteira, barra da mesa com 1 seletor e "Ampliar a tela", Duplicar em Modelos, dados para receber e Sobre em Minha conta, HoldUp só na linha de autoria; tela ampliada e legenda do celular sem corte, mapa abre com nome legível | Bruno-LSO |
+| 0.5 | 07/12/2026 | 2ª revisora (Elaine, `?r=elaine`): "Registrando como" com o nome e "Não sou eu" no Homologar e na janela de comentário; nomes dos revisores no modelo; registros, situação, contagem e cópia separados por revisor no mesmo navegador; fila reenviada com o revisor de cada registro | Bruno-LSO |
