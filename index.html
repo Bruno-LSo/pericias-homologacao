@@ -264,7 +264,7 @@ body[data-modo="estreito"] .mesa-controles [data-acao="palco-expandir"] { order:
 .mesa.homologar-lado .mesa-corpo { grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: minmax(0, 1fr); }
 body[data-modo="estreito"] .mesa-corpo, body[data-modo="deitado"] .mesa-corpo { padding: 0 6px 6px; }
 .palco { min-width: 0; min-height: 0; position: relative; overflow: hidden; }
-.palco[data-modo="cartao"] { display: grid; align-content: safe center; overflow-y: auto; overscroll-behavior: contain; }
+.palco[data-modo="cartao"] { display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; }
 .palco-aviso { height: 100%; display: grid; place-items: center; color: var(--texto-suave); border: 1px dashed var(--borda-forte); border-radius: var(--raio); padding: 12px; text-align: center; }
 
 /* Homologar: faixa na própria mesa (a mesa reduz); no celular abre em janela */
@@ -736,7 +736,18 @@ mark { color: inherit; border-radius: 4px; padding: 0 3px; }
 @keyframes pulso { from { opacity: 1; } to { opacity: .55; } }
 
 /* explicação do passo sem tela */
-.cartao-passo { width: min(100%, 900px); margin: 0 auto; background: var(--superficie); border-radius: 14px; padding: clamp(12px, 2.5vw, 22px); box-shadow: var(--sombra); display: grid; gap: 12px; }
+/* O cartão cresce com a mesa: ocupa o palco inteiro, o texto cresce com o lado menor da mesa
+   e cada parte tem no máximo cerca de 66 caracteres por linha (33em). */
+.palco[data-modo="cartao"] { container-type: size; }
+.cartao-passo { flex: 1 0 auto; width: 100%; margin: 0 auto; background: var(--superficie); border-radius: 14px; box-shadow: var(--sombra);
+  display: grid; grid-template-rows: auto auto 1fr; align-content: start;
+  font-size: clamp(14px, calc(6px + 1.7cqmin + .35cqw), 28px); padding: clamp(12px, 3cqmin, 40px); gap: clamp(10px, 2cqmin, 24px); }
+.cartao-passo .cp-tipo { font-size: .8em; display: flex; gap: .4em; align-items: center; color: var(--texto-suave); font-weight: 600; }
+.cartao-passo .cp-nome { font-size: 1.6em; }
+.cartao-passo .explicacao { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: clamp(8px, 1.6cqmin, 20px); }
+.cartao-passo .explicacao > div { padding: .9em 1em; border-radius: 10px; }
+.cartao-passo .explicacao dt { font-size: .72em; margin-bottom: .5em; }
+.cartao-passo .explicacao dd { max-width: 33em; line-height: 1.5; }
 .explicacao { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 .explicacao > div { background: var(--superficie-2); border-radius: 10px; padding: 10px 12px; }
 .explicacao dt { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-suave); margin-bottom: 4px; }

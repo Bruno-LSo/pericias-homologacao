@@ -36,7 +36,7 @@ def main():
             pg = ctx.new_page()
             pg.on('console', lambda m: erros.append(f'{m.type}: {m.text}') if m.type in ('error', 'warning') else None)
             pg.on('pageerror', lambda e: erros.append(f'pageerror: {e}'))
-            pg.add_init_script(f"localStorage.setItem('pericias-homologacao-v1', JSON.stringify({{tema:'{tema}'}}))")
+            pg.add_init_script(f"localStorage.setItem('pericias-homologacao-v1', JSON.stringify({{tema:'{tema}',guiaVisto:true}}))")
             pg.goto(f'{ORIGEM}/index.html#{hash_}', wait_until='domcontentloaded')
             pg.wait_for_selector('html[data-pronto="1"]')
             pg.evaluate('document.fonts.ready.then(() => true)')
