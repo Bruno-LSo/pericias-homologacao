@@ -1,6 +1,6 @@
 {
  "regras_gerais": [
-  "Postgres no Supabase, com permissão por linha pelo papel do membro.",
+  "Postgres, com permissão por linha pelo papel do membro.",
   "Toda tabela de dado do cliente tem a conta. Uma conta por perito ou escritório.",
   "Dinheiro em centavos inteiros.",
   "Identificador (CPF, CNPJ, CEP, código de município, número do processo) é texto normalizado.",

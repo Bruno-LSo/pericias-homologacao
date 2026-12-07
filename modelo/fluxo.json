@@ -87,7 +87,7 @@
    ],
    "capitulo": "entrar",
    "por_tras": {
-    "tribunal": "Busca o endereço do CEP no ViaCEP",
+    "tribunal": "Busca o endereço pela consulta de CEP",
     "regras": "Confere CPF, CNPJ, telefone, CEP e conselho",
     "banco": "Grava os dados profissionais e o regime",
     "tela": "Cadastro em passos curtos"
@@ -111,7 +111,7 @@
    },
    "capitulo": "entrar",
    "por_tras": {
-    "tribunal": "O ViaCEP devolve UF, município, bairro e rua",
+    "tribunal": "A consulta de CEP devolve UF, município, bairro e rua",
     "tela": "Preenche o endereço no cadastro"
    },
    "percebe_em": 2
@@ -2113,7 +2113,7 @@
     "fontes",
     "leitura"
    ],
-   "o_que_e": "O que vem de fora da plataforma: o sistema do tribunal, o DJEN, o ViaCEP e as fontes fiscais oficiais, e o robô que lê cada um."
+   "o_que_e": "O que vem de fora da plataforma: o sistema do tribunal, o DJEN, a consulta de CEP e as fontes fiscais oficiais, e o robô que lê cada um."
   },
   {
    "id": "regras",

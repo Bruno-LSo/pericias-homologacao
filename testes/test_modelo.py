@@ -73,6 +73,31 @@ def test_nome_de_passo_e_de_capitulo_em_linguagem_do_cliente():
     assert len(PASSOS) == 65
 
 
+# fornecedor nosso só aparece na Parte técnica, aba Ecossistema; nome de sistema do tribunal (eproc, PJe, DJEN) pode aparecer
+NOSSOS = ['viacep', 'supabase', 'claude', 'openai', 'google', 'apple', 'firebase', 'onesignal', 'github', 'cloudflare', 'stripe']
+
+
+def test_fornecedor_nosso_so_no_ecossistema():
+    import re
+    achados = []
+
+    def andar(v, onde):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                if k != 'id':
+                    andar(x, f'{onde}.{k}')
+        elif isinstance(v, list):
+            for i, x in enumerate(v):
+                andar(x, f'{onde}[{i}]')
+        elif isinstance(v, str) and v not in PASSOS and '://' not in v:
+            if set(re.findall(r'[a-zà-ú]+', v.lower())) & set(NOSSOS):
+                achados.append(f'{onde}: {v[:80]}')
+    for chave, valor in M.items():
+        if chave != 'ecossistema':
+            andar(valor, chave)
+    assert not achados, achados
+
+
 def test_telas_da_parte_1_e_da_parte_2():
     assert sorted(n for n, t in TELAS.items() if t['parte'] == 1) == [1, 2, 3, 4, 5, 6, 11]
     assert sorted(n for n, t in TELAS.items() if t['parte'] == 2) == [7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18]
