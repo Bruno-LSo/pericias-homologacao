@@ -910,7 +910,6 @@ mark { color: inherit; border-radius: 4px; padding: 0 3px; }
 .fluxo-svg .tipo { font-size: 11px; font-weight: 600; letter-spacing: .06em; fill: var(--texto-suave); }
 .fluxo-svg .tag-tela { font-size: 11px; font-weight: 600; fill: var(--texto); }
 .fluxo-svg .nome { font-size: 13px; font-weight: 600; fill: var(--texto); }
-.fluxo-svg.sem-detalhe .tipo, .fluxo-svg.sem-detalhe .tag-tela, .fluxo-svg.sem-nome .nome { display: none; }
 .fluxo-svg .tipo-tela .caixa { stroke: var(--primario); stroke-width: 1.6; }
 .fluxo-svg .tipo-tabela .caixa { fill: var(--variavel-fundo); }
 .fluxo-svg .tipo-regra .caixa { fill: var(--calculado-fundo); }
@@ -4713,6 +4712,8 @@ const FONTE_NOME = 13; // px do nome do passo na escala 1
 const FONTE_TIPO = 11; // px do tipo e da etiqueta da tela na escala 1
 const LEGIVEL = 11;
 const areaFluxo = () => $('#fluxo-desenho').getBoundingClientRect();
+// tamanho sem a escala da abertura da janela: a conta do zoom não pode medir a caixa no meio da animação
+const tamFluxo = () => { const el = $('#fluxo-desenho'); return { width: el.clientWidth, height: el.clientHeight }; };
 
 function ligarFluxo() {
   const caixa = $('#fluxo-desenho');
@@ -4790,14 +4791,16 @@ function escolherPasso(id) {
 }
 
 // ---------- escala e janela de visão
-const escalaMin = () => { const a = areaFluxo(); return Math.min(1, Math.max(0.12, Math.min(a.width / F.cont.w, a.height / F.cont.h))); };
-// Escala inicial: as 6 raias inteiras na altura da janela, sem passar de 2x.
-// abre com as faixas na altura da área, mas nunca abaixo da escala em que o nome do passo fica legível
-function escalaInicial() { const a = areaFluxo(); return Math.min(2, Math.max(a.height / F.cont.h, (LEGIVEL + 0.05) / FONTE_NOME)); }
+// O conteúdo do cartão nunca some: o zoom mínimo é a escala em que o menor texto (tipo e etiqueta da tela) tem 11 px.
+// A folga de 0,05 px cobre o arredondamento do viewBox. O mapa maior que a janela anda por arrasto.
+const ZOOM_MAX = 2;
+const escalaMin = () => (LEGIVEL + 0.05) / Math.min(FONTE_TIPO, FONTE_NOME);
+// Escala inicial: as 6 raias inteiras na altura da janela, sem passar de 2x e nunca abaixo do mínimo legível.
+function escalaInicial() { const a = tamFluxo(); return Math.min(ZOOM_MAX, Math.max(a.height / F.cont.h, escalaMin())); }
 function zoomEm(nova, px, py) {
-  const c = areaFluxo();
+  const c = tamFluxo();
   if (!c.width) return;
-  nova = Math.min(2, Math.max(escalaMin(), nova));
+  nova = Math.min(ZOOM_MAX, Math.max(escalaMin(), nova));
   if (px == null) { px = c.width / 2; py = c.height / 2; }
   const sx = F.vb.x + px / F.escala, sy = F.vb.y + py / F.escala;
   F.escala = nova;
@@ -4823,8 +4826,6 @@ function aplicarVB() {
   const svg = $('#fluxo-svg');
   if (!F.vb) return;
   svg.setAttribute('viewBox', `${F.vb.x.toFixed(1)} ${F.vb.y.toFixed(1)} ${F.vb.w.toFixed(1)} ${F.vb.h.toFixed(1)}`);
-  svg.classList.toggle('sem-detalhe', FONTE_TIPO * F.escala < LEGIVEL);
-  svg.classList.toggle('sem-nome', FONTE_NOME * F.escala < LEGIVEL);
   const marca = $('#voce-esta-aqui', svg);
   if (marca && marca.dataset.x) marca.setAttribute('transform', `translate(${marca.dataset.x} ${marca.dataset.y}) scale(${(1 / F.escala).toFixed(3)})`);
   const caixa = $('#fluxo-faixas');
@@ -4836,10 +4837,14 @@ function aplicarVB() {
   });
   const z = $('#fluxo-zoom');
   if (z) z.textContent = Math.round(F.escala * 100) + '%';
+  // no limite, o botão daquele lado fica desabilitado
+  const menos = $('[data-acao="fluxo-menos"]'), mais = $('[data-acao="fluxo-mais"]');
+  if (menos) menos.disabled = F.escala <= escalaMin() + 0.001;
+  if (mais) mais.disabled = F.escala >= ZOOM_MAX - 0.001;
 }
 function ajustarFluxo(recentrar) {
   if (!F.iniciado) return;
-  const c = areaFluxo();
+  const c = tamFluxo();
   if (!c.width || !c.height) return;
   if (!F.vb || recentrar) {
     F.escala = escalaInicial();
@@ -4872,7 +4877,10 @@ function centralizarPasso(id, animar) {
     const k = Math.max(0, Math.floor(F.vb.x / F.cont.col));
     F.vb.x = k * F.cont.col;
     // o passo atual continua inteiro à vista
-    if (c.x + F.cont.col / 2 > F.vb.x + F.vb.w) F.vb.x += F.cont.col;
+    // se a borda direita não cabe, a borda esquerda vai para a coluna do próprio cartão
+    // (meio cartão: a coluna menos a margem dos 2 lados, dividida por 2)
+    const meio = (F.cont.col - 2 * F.cont.esq) / 2;
+    if (c.x + meio > F.vb.x + F.vb.w) F.vb.x = Math.floor((c.x - meio) / F.cont.col) * F.cont.col;
     limitarVB();
   }
   const alvo = { x: F.vb.x, y: F.vb.y };

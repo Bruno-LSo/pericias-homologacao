@@ -900,7 +900,6 @@ mark { color: inherit; border-radius: 4px; padding: 0 3px; }
 .fluxo-svg .tipo { font-size: 11px; font-weight: 600; letter-spacing: .06em; fill: var(--texto-suave); }
 .fluxo-svg .tag-tela { font-size: 11px; font-weight: 600; fill: var(--texto); }
 .fluxo-svg .nome { font-size: 13px; font-weight: 600; fill: var(--texto); }
-.fluxo-svg.sem-detalhe .tipo, .fluxo-svg.sem-detalhe .tag-tela, .fluxo-svg.sem-nome .nome { display: none; }
 .fluxo-svg .tipo-tela .caixa { stroke: var(--primario); stroke-width: 1.6; }
 .fluxo-svg .tipo-tabela .caixa { fill: var(--variavel-fundo); }
 .fluxo-svg .tipo-regra .caixa { fill: var(--calculado-fundo); }

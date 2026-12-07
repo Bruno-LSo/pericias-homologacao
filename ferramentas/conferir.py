@@ -571,7 +571,10 @@ def parte1(b, con, res):
         foto(pg, f'parte1-mapa-{w}')
         pv.conferir(mapa[str(w)]['atual_visivel'] and mapa[str(w)]['passos_sob_rotulos'] == 0, f'mapa {w}: {mapa[str(w)]}')
         if w == 1366:
-            pv.conferir(mapa[str(w)]['faixas_inteiras'], f'mapa {w}: faixas cortadas {mapa[str(w)]}')
+            # desde a 0.5 o zoom nunca fica abaixo da escala legível: faixas inteiras só quando cabem nela
+            cabem = pg.evaluate('F.cont.h * escalaMin() <= areaFluxo().height + 1')
+            mapa[str(w)]['faixas_cabem_na_escala_legivel'] = cabem
+            pv.conferir(mapa[str(w)]['faixas_inteiras'] or not cabem, f'mapa {w}: faixas cortadas {mapa[str(w)]}')
             # clicar num passo do mapa fecha a janela e leva ao passo
             pg.evaluate("escolherPasso('hoje')")
             pg.wait_for_timeout(300)
@@ -805,6 +808,36 @@ def revisores(b, con, res):
             ok = (m.get('visivel') and m['texto'].startswith('Registrando como Elaine.') and 'Não sou eu' in m['texto'] and m['dentro']
                   and not m['cruza'] and m['px'] >= 11 and m['sw'] == m['W'] and m['sh'] == m['H'] and not m['corpoRolaX'] and m.get('pagina', True))
             pv.conferir(ok, f'{w} {tema} {nome}: {m}')
+        ctx.close()
+    pv.dados = d
+    res[pv.nome] = pv
+
+
+# ---------------------------------------------------------------------- mapa completo (B5): capturas no zoom mínimo, inicial e máximo
+def mapa_zoom(b, con, res):
+    pv = Prova('mapa-zoom')
+    B5.mkdir(parents=True, exist_ok=True)
+    d = {}
+    for (w, h) in [(1366, 768), (390, 844), (280, 480)]:
+        ctx, pg = contexto(b, con, w, h)
+        con.onde = f'mapa-zoom {w}'
+        abrir(pg, 'passo-cofre')
+        pg.evaluate('ACOES.mapa()')
+        pg.wait_for_timeout(400)
+        parado(pg)
+        niveis = {'inicial': pg.evaluate('F.escala')}
+        pg.screenshot(path=str(B5 / f'mapa-{w}-inicial.png'))
+        for nome, acao in (('minimo', 'fluxo-menos'), ('maximo', 'fluxo-mais')):
+            while not pg.evaluate(f"document.querySelector('#janela [data-acao=\"{acao}\"]').disabled"):
+                pg.click(f'#janela [data-acao="{acao}"]')
+                pg.wait_for_timeout(80)
+            parado(pg)
+            pg.wait_for_timeout(350)
+            niveis[nome] = pg.evaluate('F.escala')
+            pg.screenshot(path=str(B5 / f'mapa-{w}-{nome}.png'))
+        niveis['zoom_min_px_do_tipo'] = pg.evaluate('escalaMin() * FONTE_TIPO')
+        d[str(w)] = niveis
+        pv.conferir(niveis['minimo'] <= niveis['inicial'] <= niveis['maximo'] and niveis['zoom_min_px_do_tipo'] >= 11, f'{w}: {niveis}')
         ctx.close()
     pv.dados = d
     res[pv.nome] = pv
@@ -1148,7 +1181,7 @@ def desempenho(b, con, res):
 
 PARTES = {'pagina': pagina, 'caminho': caminho, 'janelas': janelas, 'homologar': homologar, 'parte1': parte1, 'filtros': filtros,
           'comentarios': comentarios, 'defeitos': defeitos, 'navegacao': navegacao, 'capturas': capturas, 'identidade': identidade,
-          'sequencias': sequencias, 'desempenho': desempenho, 'revisores': revisores,
+          'sequencias': sequencias, 'desempenho': desempenho, 'revisores': revisores, 'mapa-zoom': mapa_zoom,
           'envio-real': envio_real}
 
 

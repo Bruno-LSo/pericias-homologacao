@@ -10,6 +10,7 @@ A página inteira cabe numa tela só, de 280 a 3.840 px, nas 2 orientações. El
 
 - Topo: "Homologação da Plataforma de Perícias", a versão, o perfil e "Mais" (parte técnica, lista de telas, meus comentários, guia e tema). O fim do menu "Mais" tem a linha de autoria. A marca do produto aparece só dentro da moldura.
 - CAMINHO: o uso do produto em 12 capítulos. Só o capítulo atual fica aberto. Cada passo mostra se tem tela ou se acontece sozinho, e a marca de aprovado, ajuste pedido ou comentado. "Anterior", "Próximo" e as setas do teclado andam na ordem do uso. Se o capítulo não cabe, ele aparece em partes. "Mapa completo" abre o fluxograma inteiro numa janela.
+- Mapa completo: em qualquer zoom (botão, roda com Ctrl, pinça e janela redimensionada), todo cartão mostra o conteúdo inteiro, com o nome e o detalhe. O zoom vai de 100% a 200%: 100% é a escala em que o menor texto do cartão tem 11 px. No limite, "Afastar" ou "Aproximar" fica desabilitado, com o percentual à vista. O mapa maior que a janela anda por arrasto. Quando as 6 faixas não cabem na altura em 100%, o mapa abre em 100% e as faixas restantes se alcançam arrastando.
 - TELA DO PRODUTO: a linha do passo (nome, 1 frase e "O dia, passo 1 de 3") e a mesa com a moldura. A borda da mesa tem 1 seletor de aparelho (Web, iOS, Android e, só quando as 3 cabem com leitura boa, "Lado a lado"), "Ampliar a tela" e, separado à direita, "Homologar". "Ampliar a tela" abre a tela grande numa janela; ali o seletor sempre tem "Lado a lado". Passo sem tela mostra um cartão: o que acontece, quando e o que a pessoa percebe, com link para a tela.
 - POR TRÁS DESTA TELA: 5 caixas, sempre na mesma ordem e cor (Tribunal, Regras e cálculos, Banco, Avisos, Tela). A camada que não participa do passo fica apagada. Cada caixa abre uma janela com a explicação, as tabelas e os passos vizinhos.
 - "Homologar", no canto da mesa, mostra a situação da tela. No modo largo abre uma faixa na mesa, com "Aprovo", "Pedir ajuste", "Comentar" e os registros da tela; no celular abre numa janela. A escolha aberta ou recolhida fica guardada.
@@ -77,6 +78,7 @@ py -3.12 -m pytest -q
 - `testes/test_imposto.py`: exemplos A, B1, B2 e C, conferidos com `modelo/imposto/conferir_exemplos.py`; memória e fonte em cada item; mudar a vigência muda o resultado; nenhum número fiscal no código.
 - `testes/test_pagina.py`: nenhuma tela "em desenho", nenhuma menção ao fornecedor do modelo de linguagem, nenhum segredo, peso sem fontes até 2 MB e 18 telas.
 - `testes/test_revisores.py` (Chromium do Playwright, envio simulado): nome de exibição de `rafa` e `elaine`; registros separados por revisor no mesmo navegador; fila reenviada com o revisor do registro; "Não sou eu" no painel e na janela; migração do registro antigo sem revisor; sem revisor, o nome é pedido 1 vez.
+- `testes/test_mapa_zoom.py` (Chromium do Playwright): Mapa completo em 1.366x768, 390x844 e 280x480; afasta até o limite e aproxima até o limite pelo botão; em cada nível, todo cartão à vista tem nome e detalhe visíveis, com 11 px ou mais na tela, dentro do cartão e sem sobrepor; botões desabilitados no limite; passo atual e "Você está aqui" à vista ao abrir; roda com Ctrl e janela redimensionada não passam do mínimo; arrastar anda pelo mapa.
 - `testes/test_identidade.py`: bloco do CSS igual ao json e nenhuma cor fora dele nem no JavaScript; contraste de 41 pares nos 2 temas; fonte única; nenhum arquivo da HoldUp; o nome só na linha de autoria; moldura neutra.
 
 Provas no navegador (Chromium do Playwright, 1 navegador por vez):
@@ -89,7 +91,7 @@ powershell -File ferramentas/na_vez.ps1 py -3.12 ferramentas/conferir.py
 - `caminho`: primeiro e último passo de cada um dos 12 capítulos, nos 9 tamanhos; setas do teclado; Caminho em janela no celular.
 - `janelas`: cada tipo de janela em 390 e 1.366 px; clica em tudo o que é clicável dentro dela e confere que nunca há 2 janelas, nem mais de 2 níveis, nem "Ampliar a tela" dentro; as 4 formas de fechar voltam ao mesmo passo, com a mesma moldura e o foco na origem; "Voltar" com o nome da origem.
 - `homologar`: recolhida e aberta em 390, 1.366 e 1.920 px, nos 2 temas; a faixa não cobre a tela; a escolha fica guardada.
-- `parte1`: números de Hoje na primeira dobra nas 3 molduras e nos 9 tamanhos; Web estreita em 390 e 280 px; barra da mesa e lado a lado em 1.366, 1.920 e 2.560 px; mapa completo com faixas inteiras e o passo atual à vista.
+- `parte1`: números de Hoje na primeira dobra nas 3 molduras e nos 9 tamanhos; Web estreita em 390 e 280 px; barra da mesa e lado a lado em 1.366, 1.920 e 2.560 px; mapa completo com faixas inteiras (quando cabem em 100%) e o passo atual à vista.
 - `filtros`: 2 filtros, tirar 1, trocar 1, limpar, e a barra fixa ao rolar, em 390 e 1.366 px.
 - `comentarios`: servidor simulado (200, 54000, outro 400, sem conexão), 1 envio por segundo, limite de caracteres, situação no "Homologar" e marca no Caminho.
 - `defeitos`: barra fixa da tela 6 nas 3 molduras, nenhum nome de fornecedor e o código do autenticador.
@@ -101,6 +103,7 @@ powershell -File ferramentas/na_vez.ps1 py -3.12 ferramentas/conferir.py
 
 Cada medida e cada captura esperam o fim das animações.
 - `revisores`: com `?r=elaine` e com `?r=rafa`, aprova 1 tela e pede ajuste em outra, e confere o `p_revisor` enviado; capturas do painel e da janela com "Registrando como Elaine" em 280, 390 e 1.366 px, claro e escuro em 1.366 px, em `capturas/b5/`.
+- `mapa-zoom`: Mapa completo no zoom mínimo, no inicial e no máximo, em 1.366, 390 e 280 px, com captura em `capturas/b5/`.
 - `envio-real`: só roda quando pedido pelo nome; manda 1 comentário de verdade.
 
 O resultado fica em `capturas/conferencia.json`. A pasta `capturas/` não vai para o repositório. O `na_vez.ps1` só roda o comando quando não há outro navegador de teste aberto e há 3 GB de memória livres.
@@ -159,4 +162,4 @@ Código da página:
 | 0.2 | 06/12/2026 | Parte 2: página numa tela só, telas 7 a 18, imposto por regra vigente, regras fiscais, comentários enviados ao servidor, filtros fixos e correção dos 5 defeitos da parte 1 | Bruno-LSO |
 | 0.3 | 06/12/2026 | Desenho novo em 3 áreas (Caminho, Tela do produto, Por trás desta tela), Homologar recolhida, janela única com níveis e histórico, mapa completo em janela, capítulos e camadas no modelo, rede social retirada do cadastro | Bruno-LSO |
 | 0.4 | 07/12/2026 | Identidade própria (cores, IBM Plex Sans, raio, símbolo) num lugar só, efeitos discretos, nomes de passo em linguagem do cliente, janela opaca, cartão do passo sem tela na mesa inteira, barra da mesa com 1 seletor e "Ampliar a tela", Duplicar em Modelos, dados para receber e Sobre em Minha conta, HoldUp só na linha de autoria; tela ampliada e legenda do celular sem corte, mapa abre com nome legível | Bruno-LSO |
-| 0.5 | 07/12/2026 | 2ª revisora (Elaine, `?r=elaine`): "Registrando como" com o nome e "Não sou eu" no Homologar e na janela de comentário; nomes dos revisores no modelo; registros, situação, contagem e cópia separados por revisor no mesmo navegador; fila reenviada com o revisor de cada registro | Bruno-LSO |
+| 0.5 | 07/12/2026 | 2ª revisora (Elaine, `?r=elaine`): "Registrando como" com o nome e "Não sou eu" no Homologar e na janela de comentário; nomes dos revisores no modelo; registros, situação, contagem e cópia separados por revisor no mesmo navegador; fila reenviada com o revisor de cada registro. Mapa completo: o conteúdo do cartão nunca some com o zoom (mínimo de 100%, em que o menor texto tem 11 px), botões desabilitados no limite e passo atual à vista na abertura em tela estreita | Bruno-LSO |
